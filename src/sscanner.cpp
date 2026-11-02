@@ -3,9 +3,7 @@
 #include <iostream>
 
 namespace scanpp {
-    sscanner::sscanner(std::string_view view) : _size(view.size()), curPos(0), buffer(view) {
-        std::cout << "view: " << view << std::endl;
-    }
+    sscanner::sscanner(std::string_view view) : _size(view.size()), curPos(0), buffer(view) {}
 
     size_t sscanner::size() {
         return _size;
@@ -20,13 +18,9 @@ namespace scanpp {
     }
 
     std::string sscanner::getFirst() {
-        std::cout << "buffer.size(): " << buffer.size() << std::endl;
-        std::cout << "\"" << buffer << "\"" << std::endl;
-
         curPos = 0;
         std::string token = "";
         while (std::iswspace(buffer[curPos]) && curPos < _size) {
-            std::cout << "incrementing: " << curPos << std::endl;
             curPos++;
         }
 
@@ -35,8 +29,6 @@ namespace scanpp {
             curPos++;
         }
 
-        std::cout << "Returning: \"" << token << "\"" <<  std::endl;
-
         return token;
     }
 
@@ -44,8 +36,6 @@ namespace scanpp {
         if (curPos >= _size) {
             return "";
         }
-
-        std::cout << "getNext: " << buffer[curPos] << std::endl;
 
         std::string token = "";
         while (!std::iswspace(buffer[curPos]) && curPos > 0) {
@@ -72,10 +62,56 @@ namespace scanpp {
             curPos--;
         }
 
-        // while (!std::iswspace(buffer[curPos]) && curPos > 0) {
-        //     token.
-        // }
+        while (!std::iswspace(buffer[curPos]) && curPos > 0) {
+            curPos--;
+        }
 
-        return "";
+        if (std::iswspace(buffer[curPos])) {
+            curPos++;
+        }
+
+        size_t prevPos = curPos;
+
+        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
+            token.push_back(buffer[curPos]);
+            curPos++;
+        }
+
+        curPos = prevPos;
+
+        return token;
+    }
+
+    std::string sscanner::getPrev() {
+        curPos -= 2;
+
+        while (std::iswspace(buffer[curPos]) && curPos > 0) {
+            curPos--;
+        }
+
+        if (curPos <= 0) {
+            return "";
+        }
+
+        std::string token = "";
+
+        while (!std::iswspace(buffer[curPos]) && curPos > 0) {
+            curPos--;
+        }
+
+        while (std::iswspace(buffer[curPos])) {
+            curPos++;
+        }
+
+        size_t prevPos = curPos;
+
+        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
+            token.push_back(buffer[curPos]);
+            curPos++;
+        }
+
+        curPos = prevPos;
+
+        return token;
     }
 }
