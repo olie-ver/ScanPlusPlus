@@ -9,8 +9,10 @@ namespace scanpp {
         return _size;
     }
 
-    void sscanner::seekg(size_t pos) {
-        curPos = std::clamp(pos, 0UL, _size);
+    void sscanner::seekg(long long pos) {
+        curPos = std::clamp(pos, 0LL, static_cast<long long>(_size));
+        tokenStart = curPos;
+        tokenEnd = curPos;
     }
 
     size_t sscanner::tellg() {
@@ -32,10 +34,6 @@ namespace scanpp {
         }
 
         tokenEnd = curPos;
-
-        // std::string_view view(buffer.begin() + tokenStart, buffer.begin() + tokenEnd);
-        // std::cout << view << std::endl;
-
         readForward = true;
 
         return token;
@@ -43,14 +41,11 @@ namespace scanpp {
 
     std::string sscanner::getNext() {
         if (!readForward) {
-            std::cout << "moving curPos\n";
-            std::cout << "tokenEnd: " << tokenEnd << std::endl;
             curPos = tokenEnd;
         }
 
-        std::cout << "curPos: " << curPos << std::endl;
-
         if (curPos >= _size) {
+            std::cout << "returning empty\n";
             curPos = _size;
             tokenStart = _size;
             tokenEnd = _size;
@@ -74,12 +69,6 @@ namespace scanpp {
         }
 
         tokenEnd = curPos;
-
-        std::string_view view(buffer.begin() + tokenStart, buffer.begin() + tokenEnd);
-        std::cout << view << std::endl;
-        std::cout << "tokenStart: " << tokenStart << std::endl;
-        std::cout << "tokenEnd: " << tokenEnd << std::endl;
-
         readForward = true;
 
         return token;
@@ -109,12 +98,7 @@ namespace scanpp {
         }
 
         tokenEnd = curPos;
-
         curPos = tokenStart;
-
-        // std::string_view view(buffer.begin() + tokenStart, buffer.begin() + tokenEnd);
-        // std::cout << view << std::endl;
-
         readForward = false;
 
         return token;
@@ -156,9 +140,7 @@ namespace scanpp {
         }
 
         tokenEnd = curPos;
-
         curPos = tokenStart;
-
         readForward = false;
 
         return token;

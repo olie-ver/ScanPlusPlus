@@ -18,7 +18,7 @@ namespace scanpp {
 
             /// @brief Allows you to randomly access the buffer.
             ///     Does not allow you to seek outside buffer boundaries
-            void seekg(size_t pos);
+            void seekg(long long pos);
 
             /// @brief Gets the current position of the buffer
             size_t tellg();

@@ -1,0 +1,35 @@
+#include <testpp/testpp.hpp>
+
+#include "../../include/sscanner.hpp"
+
+TEST(sscanner, seekg) {
+    std::string str = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
+    scanpp::sscanner scanner(str);
+
+    scanner.seekg(5);
+    ASSERT_EQ(scanner.tellg(), 5);
+
+    scanner.seekg(1000);
+    ASSERT_EQ(scanner.tellg(), scanner.size());
+
+    scanner.seekg(-100);
+    ASSERT_EQ(scanner.tellg(), 0);
+}
+
+TEST(sscanner, getsWholeTokenWhenSeekedInMiddle) {
+    std::string str(50, 'A');
+    scanpp::sscanner scanner(str);
+    scanner.seekg(20);
+
+    ASSERT_EQ(scanner.getFirst(), str);
+    ASSERT_EQ(scanner.getLast(), str);
+
+    scanpp::sscanner scanner2(str);
+    scanner2.seekg(20);
+
+    ASSERT_EQ(scanner2.getNext(), str);
+
+    scanpp::sscanner scanner3(str);
+    scanner3.seekg(20);
+    ASSERT_EQ(scanner3.getPrev(), str);
+}
