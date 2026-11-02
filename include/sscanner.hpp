@@ -14,7 +14,7 @@ namespace scanpp {
 
             /// @brief Consstructor for std::array<char>
             template <size_t T>
-            inline sscanner(std::array<char, T> view) : _size(T), curPos(0), buffer(std::begin(view), std::end(view)) {};
+            inline sscanner(std::array<char, T> view) : tokenStart(0), tokenEnd(0), _size(T), curPos(0), buffer(std::begin(view), std::end(view)) {};
 
             /// @brief Allows you to randomly access the buffer.
             ///     Does not allow you to seek outside buffer boundaries
@@ -43,8 +43,16 @@ namespace scanpp {
             std::string getPrev();
 
         private:
+            /// @brief This value is either true or false.
+            /// A value of true means that the scanner continue reading forwards
+            /// A value of false means that scanner is reading backwards
+            bool readForward = true;
+
+            size_t tokenStart = 0;
+            size_t tokenEnd = 0;
+
             size_t _size;
-            size_t curPos;
+            long long curPos;
             std::string buffer;
     };
 }

@@ -1,0 +1,37 @@
+#include <testpp/testpp.hpp>
+
+#include "../../include/sscanner.hpp"
+
+TEST(scanner, mixGetFirst_GetPrev) {
+    std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
+    scanpp::sscanner scan1(str1);
+    ASSERT_EQ(scan1.getFirst(), "Lorem");
+    ASSERT_EQ(scan1.getPrev(), "");
+}
+
+TEST(scanner, mixGetLast_GetNext) {
+    std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
+    scanpp::sscanner scan1(str1);
+    ASSERT_EQ(scan1.getLast(), "egestas.");
+    ASSERT_EQ(scan1.getNext(), ""); 
+}
+
+TEST(scanner, mixGetNext_GetPrev) {
+    std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
+    scanpp::sscanner scan1(str1);
+    ASSERT_EQ(scan1.getFirst(), "Lorem");
+    ASSERT_EQ(scan1.getNext(), "ipsum");
+    ASSERT_EQ(scan1.getPrev(), "Lorem");
+    ASSERT_EQ(scan1.getPrev(), "");
+    ASSERT_EQ(scan1.getNext(), "Lorem");
+}
+
+TEST(scanner, mixGetPrev_GetNext) {
+    std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
+    scanpp::sscanner scan1(str1);
+    ASSERT_EQ(scan1.getLast(), "egestas.");
+    ASSERT_EQ(scan1.getPrev(), "Integer");
+    ASSERT_EQ(scan1.getNext(), "egestas.");
+    ASSERT_EQ(scan1.getNext(), "");
+    ASSERT_EQ(scan1.getPrev(), "egestas.");
+}
