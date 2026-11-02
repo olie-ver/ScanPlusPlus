@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef SCANPP_SCANNER_H
-#define SCANPP_SCANNER_H
+#ifndef SCANPP_FILE_SCANNER
+#define SCANPP_FILE_SCANNER
 
 #define BUFFERSIZE 1024UL
 
