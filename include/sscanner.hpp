@@ -86,21 +86,39 @@ namespace scanpp {
             /// This modifies curPos to point after the first token in the buffer.
             std::string getFirst();
 
+            std::string peekFirst();
+
             /// @brief gets the next token in the buffer
             /// @return returns the empty string if you read past the buffer
             std::string getNext();
+
+            std::string peekNext();
 
             /// @brief gets the last token in the buffer
             /// This modifies curPos to point before the last token in the buffer.
             std::string getLast();
 
+            std::string peekLast();
+
             /// @brief gets the previous token in the buffer
             /// @return returns the empty string if you read past the buffer
             std::string getPrev();
 
+            std::string peekPrev();
+
         private:
-            void findNext(std::string& token, long long from);
-            void findPrev(std::string& token, long long from);
+            struct Token {
+                size_t tokenStart;
+                size_t tokenEnd;
+                std::string token;
+
+                constexpr bool empty() noexcept { return token.empty(); }
+
+                constexpr void clear() noexcept { token.clear(); }
+            };
+
+            Token findNext(long long from);
+            Token findPrev(long long from);
 
             /// @brief This value is either true or false.
             /// A value of true means that the scanner continue reading forwards
@@ -114,8 +132,8 @@ namespace scanpp {
             long long curPos;
             std::string buffer;
 
-            std::string next;
-            std::string prev;
+            Token next;
+            Token prev;
     };
 }
 

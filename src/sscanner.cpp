@@ -23,9 +23,13 @@ namespace scanpp {
     }
 
     std::string sscanner::getFirst() {
-        std::string token;
-        findNext(token, 0);
-        return token;
+        Token token = findNext(0);
+
+        curPos = token.tokenEnd;
+        tokenEnd = token.tokenEnd;
+        tokenStart = token.tokenStart;
+
+        return token.token;
     }
 
     std::string sscanner::getNext() {
@@ -34,21 +38,24 @@ namespace scanpp {
         }
 
         if (!next.empty()) {
-            std::string token = std::move(next);
+            std::string token = std::move(next.token);
             next.clear();
+            prev.clear();
+
+            curPos = next.tokenEnd;
+            tokenEnd = next.tokenEnd;
+            tokenStart = next.tokenStart;
+
             return token;
         }
 
-        if (curPos >= _size) {
-            curPos = _size;
-            tokenStart = _size;
-            tokenEnd = _size;
-            return "";
-        }
+        Token token = findNext(curPos);
+        curPos = token.tokenEnd;
+        tokenEnd = token.tokenEnd;
+        tokenStart = token.tokenStart;
 
-        std::string token;
-        findNext(token, curPos);
-        return token;
+        prev.clear();
+        return token.token;
     }
 
     bool sscanner::hasNext() {
@@ -58,23 +65,23 @@ namespace scanpp {
         }
 
         if (from >= _size) {
-            curPos = _size;
-            tokenStart = _size;
-            tokenEnd = _size;
+            next.clear();
             return false;
         }
 
-        std::string token;
-        findNext(token, from);
-        next = std::move(token);
-        token.clear();
+        next = findNext(from);
+        curPos = from;
         return !next.empty();
     }
 
     std::string sscanner::getLast() {
-        std::string token;
-        findPrev(token, _size - 1);
-        return token;
+        Token token = findPrev(_size - 1);
+
+        curPos = token.tokenStart;
+        tokenStart = token.tokenStart;
+        tokenEnd = token.tokenEnd;
+
+        return token.token;
     }
 
     std::string sscanner::getPrev() {
@@ -83,21 +90,24 @@ namespace scanpp {
         }
 
         if (!prev.empty()) {
-            std::string token = std::move(prev);
+            std::string token = std::move(prev.token);
             prev.clear();
+            next.clear();
+
+            curPos = prev.tokenStart;
+            tokenStart = prev.tokenStart;
+            tokenEnd = prev.tokenEnd;
+
             return token;
         }
 
-        if (curPos <= 0) {
-            curPos = 0;
-            tokenStart = 0;
-            tokenEnd = 0;
-            return "";
-        }
+        Token token = findPrev(curPos);
+        curPos = token.tokenStart;
+        tokenStart = token.tokenStart;
+        tokenEnd = token.tokenEnd;
 
-        std::string token;
-        findPrev(token, curPos);
-        return token;
+        next.clear();
+        return token.token;
     }
 
     bool sscanner::hasPrev() {
@@ -107,16 +117,11 @@ namespace scanpp {
         }
 
         if (from <= 0) {
-            curPos = 0;
-            tokenStart = 0;
-            tokenEnd = 0;
             return false;
         }
 
-        std::string token;
-        findNext(token, from);
-        next = std::move(token);
-        token.clear();
-        return !next.empty();
+        prev = findPrev(from);
+        curPos = from;
+        return !prev.empty();
     }
 }
