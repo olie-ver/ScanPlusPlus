@@ -1,27 +1,6 @@
-#include "../include/sscanner.hpp"
-
-#include <iostream>
+#include "../../include/sscanner.hpp"
 
 namespace scanpp {
-    sscanner::sscanner(std::string_view view) : tokenStart(0), tokenEnd(0), _size(view.size()), curPos(0), buffer(view) {}
-
-    size_t sscanner::size() {
-        return _size;
-    }
-
-    void sscanner::seekg(long long pos) {
-        curPos = std::clamp(pos, 0LL, static_cast<long long>(_size));
-        tokenStart = curPos;
-        tokenEnd = curPos;
-
-        next.clear();
-        prev.clear();
-    }
-
-    size_t sscanner::tellg() {
-        return curPos;
-    }
-
     std::string sscanner::getFirst() {
         Token token = findNext(0);
 
@@ -58,22 +37,6 @@ namespace scanpp {
         return token.token;
     }
 
-    bool sscanner::hasNext() {
-        long long from = curPos;
-        if (!readForward) {
-            from = tokenEnd;
-        }
-
-        if (from >= _size) {
-            next.clear();
-            return false;
-        }
-
-        next = findNext(from);
-        curPos = from;
-        return !next.empty();
-    }
-
     std::string sscanner::getLast() {
         Token token = findPrev(_size - 1);
 
@@ -108,20 +71,5 @@ namespace scanpp {
 
         next.clear();
         return token.token;
-    }
-
-    bool sscanner::hasPrev() {
-        long long from = curPos;
-        if (readForward) {
-            from = tokenStart;
-        }
-
-        if (from <= 0) {
-            return false;
-        }
-
-        prev = findPrev(from);
-        curPos = from;
-        return !prev.empty();
     }
 }
