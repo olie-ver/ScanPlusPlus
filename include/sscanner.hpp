@@ -26,6 +26,12 @@ namespace scanpp {
             /// @brief gets the size of the underlying contents
             size_t size();
 
+            /// @brief returns true if there's another token that can be consumed from the back
+            bool hasNext();
+
+            /// @brief returns true if there's another token that can be consumed from the front
+            bool hasPrev();
+
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.
             std::string getFirst();
@@ -54,6 +60,9 @@ namespace scanpp {
             size_t _size;
             long long curPos;
             std::string buffer;
+
+            std::string next;
+            std::string prev;
     };
 }
 
