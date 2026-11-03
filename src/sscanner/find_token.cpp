@@ -25,8 +25,7 @@ namespace scanpp {
 
     void sscanner::findPrev(std::string& token, long long from) {
         curPos = from;
-
-        curPos -= 2;
+        curPos--;
 
         while (std::iswspace(buffer[curPos]) && curPos > 0) {
             curPos--;

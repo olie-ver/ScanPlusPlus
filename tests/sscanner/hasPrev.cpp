@@ -36,3 +36,20 @@ TEST(sscanner, hasPrevReturnsFalse) {
     ASSERT_FALSE(scanner.hasPrev());
     ASSERT_EQ(scanner.getPrev(), "");
 }
+
+TEST(sscanner, mixHasPrev_HasNext) {
+    std::string str = "Lorem ipsum dolor";
+    scanpp::sscanner scanner(str);
+
+    ASSERT_EQ(scanner.getLast(), "dolor");
+    ASSERT_TRUE(scanner.hasPrev());
+    ASSERT_EQ(scanner.getNext(), "");
+    ASSERT_EQ(scanner.getPrev(), "dolor");
+
+    scanpp::sscanner scanner2(str);
+    ASSERT_EQ(scanner2.getNext(), "Lorem");
+    ASSERT_EQ(scanner2.getNext(), "ipsum");
+    ASSERT_TRUE(scanner2.hasNext());
+    ASSERT_EQ(scanner2.getPrev(), "Lorem");
+    ASSERT_EQ(scanner2.getNext(), "ipsum");
+}

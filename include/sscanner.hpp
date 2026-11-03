@@ -77,6 +77,11 @@ namespace scanpp {
             bool hasNextLongDouble();
             bool hasPrevLongDouble();
 
+            /*
+                The getFirst/Next/Last/Prev methods need peek() versions that will save the state of curPos, tokenStart, etc.
+                    and restore them after the call
+            */
+
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.
             std::string getFirst();
