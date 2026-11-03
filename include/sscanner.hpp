@@ -32,6 +32,51 @@ namespace scanpp {
             /// @brief returns true if there's another token that can be consumed from the front
             bool hasPrev();
 
+            bool hasNextLine();
+            bool hasPrevLine();
+
+            bool hasNextBool();
+            bool hasPrevBool();
+
+            bool hasNextChar();
+            bool hasPrevChar();
+
+            bool hasNextUChar();
+            bool hasPrevUChar();
+
+            bool hasNextShort();
+            bool hasPrevShort();
+
+            bool hasNextUShort();
+            bool hasPrevUShort();
+
+            bool hasNextInt();
+            bool hasPrevInt();
+
+            bool hasNextUInt();
+            bool hasPrevUInt();
+
+            bool hasNextLong();
+            bool hasPrevLong();
+
+            bool hasNextULong();
+            bool hasPrevULong();
+
+            bool hasNextLongLong();
+            bool hasPrevLongLong();
+
+            bool hasNextULongLong();
+            bool hasPrevULongLong();
+
+            bool hasNextFloat();
+            bool hasPrevFloat();
+
+            bool hasNextDouble();
+            bool hasPrevDouble();
+
+            bool hasNextLongDouble();
+            bool hasPrevLongDouble();
+
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.
             std::string getFirst();
@@ -49,6 +94,9 @@ namespace scanpp {
             std::string getPrev();
 
         private:
+            void findNext(std::string& token, long long from);
+            void findPrev(std::string& token, long long from);
+
             /// @brief This value is either true or false.
             /// A value of true means that the scanner continue reading forwards
             /// A value of false means that scanner is reading backwards

@@ -30,6 +30,6 @@ TEST(sscanner, hasNextReturnsFalse) {
     ASSERT_EQ(scanner.getFirst(), "Lorem");
     ASSERT_TRUE(scanner.hasNext());
     ASSERT_EQ(scanner.getNext(), "ipsum");
-    ASSERT_FALSE(scanner.hasNext());
-    ASSERT_EQ(scanner.getNext(), "");
+    EXPECT_FALSE(scanner.hasNext());
+    EXPECT_EQ(scanner.getNext(), "");
 }

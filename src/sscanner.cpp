@@ -13,6 +13,9 @@ namespace scanpp {
         curPos = std::clamp(pos, 0LL, static_cast<long long>(_size));
         tokenStart = curPos;
         tokenEnd = curPos;
+
+        next.clear();
+        prev.clear();
     }
 
     size_t sscanner::tellg() {
@@ -20,22 +23,8 @@ namespace scanpp {
     }
 
     std::string sscanner::getFirst() {
-        curPos = 0;
-        std::string token = "";
-        while (std::iswspace(buffer[curPos]) && curPos < _size) {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-
-        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
-            token.push_back(buffer[curPos]);
-            curPos++;
-        }
-
-        tokenEnd = curPos;
-        readForward = true;
-
+        std::string token;
+        findNext(token, 0);
         return token;
     }
 
@@ -57,97 +46,39 @@ namespace scanpp {
             return "";
         }
 
-        std::string token = "";
-        while (!std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
-        while (std::iswspace(buffer[curPos]) && curPos < _size) {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-
-        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
-            token.push_back(buffer[curPos]);
-            curPos++;
-        }
-
-        tokenEnd = curPos;
-        readForward = true;
-
+        std::string token;
+        findNext(token, curPos);
         return token;
     }
 
     bool sscanner::hasNext() {
+        long long from = curPos;
         if (!readForward) {
-            curPos = tokenEnd;
+            from = tokenEnd;
         }
 
-        if (curPos >= _size) {
+        if (from >= _size) {
             curPos = _size;
             tokenStart = _size;
             tokenEnd = _size;
             return false;
         }
 
-        std::string token = "";
-        while (!std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
-        while (std::iswspace(buffer[curPos]) && curPos < _size) {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-
-        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
-            token.push_back(buffer[curPos]);
-            curPos++;
-        }
-
-        tokenEnd = curPos;
-        readForward = true;
-
+        std::string token;
+        findNext(token, from);
         next = std::move(token);
         token.clear();
-        
         return !next.empty();
     }
 
     std::string sscanner::getLast() {
-        curPos = _size - 1;
-        std::string token = "";
-
-        while (std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
-        while (!std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
-        if (std::iswspace(buffer[curPos]) && curPos < _size) {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-
-        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
-            token.push_back(buffer[curPos]);
-            curPos++;
-        }
-
-        tokenEnd = curPos;
-        curPos = tokenStart;
-        readForward = false;
-
+        std::string token;
+        findPrev(token, _size - 1);
         return token;
     }
 
     std::string sscanner::getPrev() {
-        if (readForward) { //If we were last reading forward, need to move backwards one token
+        if (readForward) {
             curPos = tokenStart;
         }
 
@@ -157,12 +88,6 @@ namespace scanpp {
             return token;
         }
 
-        curPos -= 2;
-
-        while (std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
         if (curPos <= 0) {
             curPos = 0;
             tokenStart = 0;
@@ -170,72 +95,28 @@ namespace scanpp {
             return "";
         }
 
-        std::string token = "";
-
-        while (!std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
-        while (std::iswspace(buffer[curPos]) && curPos < _size) {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-
-        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
-            token.push_back(buffer[curPos]);
-            curPos++;
-        }
-
-        tokenEnd = curPos;
-        curPos = tokenStart;
-        readForward = false;
-
+        std::string token;
+        findPrev(token, curPos);
         return token;
     }
 
     bool sscanner::hasPrev() {
-        if (readForward) { //If we were last reading forward, need to move backwards one token
-            curPos = tokenStart;
+        long long from = curPos;
+        if (readForward) {
+            from = tokenStart;
         }
 
-        curPos -= 2;
-
-        while (std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
-        if (curPos <= 0) {
+        if (from <= 0) {
             curPos = 0;
             tokenStart = 0;
             tokenEnd = 0;
             return false;
         }
 
-        std::string token = "";
-
-        while (!std::iswspace(buffer[curPos]) && curPos > 0) {
-            curPos--;
-        }
-
-        while (std::iswspace(buffer[curPos]) && curPos < _size) {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-
-        while (!std::iswspace(buffer[curPos]) && curPos < _size) {
-            token.push_back(buffer[curPos]);
-            curPos++;
-        }
-
-        tokenEnd = curPos;
-        curPos = tokenStart;
-        readForward = false;
-
-        prev = std::move(token);
+        std::string token;
+        findNext(token, from);
+        next = std::move(token);
         token.clear();
-
-        return !prev.empty();
+        return !next.empty();
     }
 }
