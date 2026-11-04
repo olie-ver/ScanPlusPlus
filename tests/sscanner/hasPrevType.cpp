@@ -30,7 +30,7 @@ TEST(sscanner, hasPrevInt) {
     scanner.getPrev();
     ASSERT_TRUE(scanner.hasPrevInt());
 
-    std::string str2 = "123 hi -500 .";
+    std::string str2 = "hi123 123bye 123 hi -500 .";
     scanpp::sscanner scanner2(str2);
 
     scanner2.getLast();
@@ -39,6 +39,10 @@ TEST(sscanner, hasPrevInt) {
     ASSERT_FALSE(scanner2.hasPrevInt());
     scanner2.getPrev();
     ASSERT_TRUE(scanner2.hasPrevInt());
+    scanner2.getPrev();
+    ASSERT_FALSE(scanner2.hasPrevInt());
+    scanner2.getPrev();
+    ASSERT_FALSE(scanner2.hasPrevInt());
 }
 
 TEST(sscanner, hasPrevUInt) {
@@ -56,5 +60,33 @@ TEST(sscanner, hasPrevUInt) {
 }
 
 TEST(sscanner, hasPrevLong) {
-    
+    std::string str = "123 hi -500 9147483647 0x50 .";
+
+    scanpp::sscanner scanner(str);
+    scanner.getLast();
+    ASSERT_TRUE(scanner.hasPrevLong());
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevLong());
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevLong());
+    scanner.getPrev();
+    ASSERT_FALSE(scanner.hasPrevLong());
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevLong());
 }
+
+// TEST(sscanner, hasPrevULong) {
+//     std::string str = "123 hi -500 9147483647 0x50 .";
+
+//     scanpp::sscanner scanner(str);
+//     scanner.getLast();
+//     ASSERT_TRUE(scanner.hasPrevULong());
+//     scanner.getPrev();
+//     ASSERT_TRUE(scanner.hasPrevULong());
+//     scanner.getPrev();
+//     ASSERT_FALSE(scanner.hasPrevULong());
+//     scanner.getPrev();
+//     ASSERT_FALSE(scanner.hasPrevULong());
+//     scanner.getPrev();
+//     ASSERT_TRUE(scanner.hasPrevULong());
+// }

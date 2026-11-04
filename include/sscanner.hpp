@@ -47,29 +47,29 @@ namespace scanpp {
             bool hasNextUChar();
             bool hasPrevUChar();
 
-            bool hasNextShort();
-            bool hasPrevShort();
+            bool hasNextShort(int base = 0);
+            bool hasPrevShort(int base = 0);
 
-            bool hasNextUShort();
-            bool hasPrevUShort();
+            bool hasNextUShort(int base = 0);
+            bool hasPrevUShort(int base = 0);
 
-            bool hasNextInt();
-            bool hasPrevInt();
+            bool hasNextInt(int base = 0);
+            bool hasPrevInt(int base = 0);
 
-            bool hasNextUInt();
-            bool hasPrevUInt();
+            bool hasNextUInt(int base = 0);
+            bool hasPrevUInt(int base = 0);
 
-            bool hasNextLong();
-            bool hasPrevLong();
+            bool hasNextLong(int base = 0);
+            bool hasPrevLong(int base = 0);
 
-            bool hasNextULong();
-            bool hasPrevULong();
+            bool hasNextULong(int base = 0);
+            bool hasPrevULong(int base = 0);
 
-            bool hasNextLongLong();
-            bool hasPrevLongLong();
+            bool hasNextLongLong(int base = 0);
+            bool hasPrevLongLong(int base = 0);
 
-            bool hasNextULongLong();
-            bool hasPrevULongLong();
+            bool hasNextULongLong(int base = 0);
+            bool hasPrevULongLong(int base = 0);
 
             bool hasNextFloat();
             bool hasPrevFloat();
