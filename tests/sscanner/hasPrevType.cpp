@@ -20,6 +20,34 @@ TEST(sscanner, hasPrevUChar) {
     ASSERT_TRUE(scanner.hasPrevUChar());
 }
 
+TEST(sscanner, hasPrevBool) {
+    std::string str = "TRUE TrUe FALSE fAlSe T F 0 1 what's up 001 .";
+    scanpp::sscanner scanner(str);
+
+    scanner.getLast();
+    ASSERT_FALSE(scanner.hasPrevBool()); //001
+    scanner.getPrev();
+    ASSERT_FALSE(scanner.hasPrevBool()); //up
+    scanner.getPrev();
+    ASSERT_FALSE(scanner.hasPrevBool()); //what's
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //1
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //0
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //F
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //T
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //fAlSe
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //FALSE
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //TrUe
+    scanner.getPrev();
+    ASSERT_TRUE(scanner.hasPrevBool()); //TRUE
+}
+
 TEST(sscanner, hasPrevShort) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 -9147483647 .";
     scanpp::sscanner scanner(str);

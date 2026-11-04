@@ -20,6 +20,33 @@ TEST(sscanner, hasNextUChar) {
     ASSERT_FALSE(scanner.hasNextUChar());
 }
 
+TEST(sscanner, hasNextBool) {
+    std::string str = "TRUE TrUe FALSE fAlSe T F 0 1 what's up 001";
+    scanpp::sscanner scanner(str);
+
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_TRUE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_FALSE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_FALSE(scanner.hasNextBool());
+    scanner.getNext();
+    ASSERT_FALSE(scanner.hasNextBool());
+}
+
 TEST(sscanner, hasNextShort) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 -9147483647";
     scanpp::sscanner scanner(str);

@@ -1,6 +1,6 @@
 #include "../../include/sscanner.hpp"
 
-#include <limits>
+#include <limits.h>
 #include <iostream>
 
 //Update these to use base 0 to automatically differentiate between different bases eg 15, 015 (octal), 0x15, and try to get binary support as well
@@ -20,6 +20,52 @@ namespace scanpp {
 
     bool sscanner::hasPrevUChar() {
         return curPos > 0;
+    }
+
+    bool sscanner::hasNextBool() {
+        if (!next.empty()) {
+            //return true/false whether or not the next token can be interpreted as "true" or "false", "T", "F", 1, or 0
+            //  case insensitive
+
+            std::string token = next.token;
+            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
+            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
+
+            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
+        }
+
+        if (hasNext()) {
+            std::string token = next.token;
+            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
+            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
+
+            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
+        }
+
+        return false;
+    }
+
+    bool sscanner::hasPrevBool() {
+        if (!prev.empty()) {
+            //return true/false whether or not the next token can be interpreted as "true" or "false", "T", "F", 1, or 0
+            //  case insensitive
+
+            std::string token = prev.token;
+            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
+            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
+
+            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
+        }
+
+        if (hasPrev()) {
+            std::string token = prev.token;
+            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
+            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
+
+            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
+        }
+
+        return false;
     }
 
     bool sscanner::hasNextShort(int base) {
@@ -587,23 +633,4 @@ namespace scanpp {
         }
         return false;
     }
-
-    // bool sscanner::hasNextBool() {
-    //     if (!next.empty()) {
-    //         //return true/false whether or not the next token can be interpreted as "true" or "false", "T", "F", 1, or 0
-    //         //  case insensitive
-
-    //         std::string token = next.token;
-    //         std::transform(token.begin(), token.end(), token.begin(), [](unsigned char c) { return std::towlower(c); });
-
-    //         return (token == "T" || token == "F" || token == "1" || token == "0" || token == "true" || token == "false");
-    //     }
-
-    //     next = findNext(curPos);
-
-    //     std::string token = next.token;
-    //     std::transform(token.begin(), token.end(), token.begin(), [](unsigned char c) { return std::towlower(c); });
-
-    //     return (token == "T" || token == "F" || token == "1" || token == "0" || token == "true" || token == "false");
-    // }
 }
