@@ -22,6 +22,122 @@ namespace scanpp {
         return curPos > 0;
     }
 
+    bool sscanner::hasNextShort(int base) {
+        if (!next.empty()) {
+            try {
+                size_t pos;
+                int val = std::stoi(next.token, &pos, base);
+                if (val > SHRT_MAX || val < SHRT_MIN) {
+                    return false;
+                }
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasNext()) {
+            try {
+                size_t pos;
+                int val = std::stoi(next.token, &pos, base);
+                if (val > SHRT_MAX || val < SHRT_MIN) {
+                    return false;
+                }
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasPrevShort(int base) {
+        if (!prev.empty()) {
+            try {
+                size_t pos;
+                int val = std::stoi(prev.token, &pos, base);
+                if (val > SHRT_MAX || val < SHRT_MIN) {
+                    return false;
+                }
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasPrev()) {
+            try {
+                size_t pos;
+                int val = std::stoi(prev.token, &pos, base);
+                if (val > SHRT_MAX || val < SHRT_MIN) {
+                    return false;
+                }
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasNextUShort(int base) {
+        if (!next.empty()) {
+            try {
+                size_t pos;
+                int val = std::stoi(next.token, &pos, base);
+                if (val > USHRT_MAX || val < 0) {
+                    return false;
+                }
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasNext()) {
+            try {
+                size_t pos;
+                int val = std::stoi(next.token, &pos, base);
+                if (val > USHRT_MAX || val < 0) {
+                    return false;
+                }
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasPrevUShort(int base) {
+        if (!prev.empty()) {
+            try {
+                size_t pos;
+                int val = std::stoi(prev.token, &pos, base);
+                if (val > USHRT_MAX || val < 0) {
+                    return false;
+                }
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasPrev()) {
+            try {
+                size_t pos;
+                int val = std::stoi(prev.token, &pos, base);
+                if (val > USHRT_MAX || val < 0) {
+                    return false;
+                }
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
     bool sscanner::hasNextInt(int base) {
         if (!next.empty()) { 
             try {
@@ -59,7 +175,7 @@ namespace scanpp {
         if (hasPrev()) {
             try {
                 size_t pos;
-                std::stoi(prev.token, &pos, base);
+                int i = std::stoi(prev.token, &pos, base);
                 return pos == prev.token.size();
             } catch (...) {
                 return false;
@@ -139,10 +255,8 @@ namespace scanpp {
 
         if (hasNext()) {
             try {
-                std::cout << "next: " << next.token << std::endl;
                 size_t pos;
                 std::stol(next.token, &pos, base);
-                std::cout << "pos: " << pos << std::endl;
                 return pos == next.token.size();
             } catch (...) {
                 return false;
@@ -176,20 +290,26 @@ namespace scanpp {
 
     bool sscanner::hasNextULong(int base) {
         if (!next.empty()) { 
+            if (next.token.starts_with('-')) {
+                return false;
+            }
             try {
                 size_t pos;
                 std::stoul(next.token, &pos, base);
-                return true;
+                return pos == next.token.size();
             } catch (...) {
                 return false;
             }
         }
 
         if (hasNext()) {
+            if (next.token.starts_with('-')) {
+                return false;
+            }
             try {
                 size_t pos;
                 std::stoul(next.token, &pos, base);
-                return true;
+                return pos == next.token.size();
             } catch (...) {
                 return false;
             }
@@ -198,11 +318,63 @@ namespace scanpp {
     }
 
     bool sscanner::hasPrevULong(int base) {
-        if (!prev.empty()) { 
+        if (!prev.empty()) {
+            if (prev.token.starts_with('-')) {
+                return false;
+            }
             try {
                 size_t pos;
                 std::stoul(prev.token, &pos, base);
-                return true;
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasPrev()) {
+            if (prev.token.starts_with('-')) {
+                return false;
+            }
+            try {
+                size_t pos;
+                std::stoul(prev.token, &pos, base);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasNextLongLong(int base) {
+        if (!next.empty()) { 
+            try {
+                size_t pos;
+                std::stoll(next.token, &pos, base);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasNext()) {
+            try {
+                size_t pos;
+                std::stoll(next.token, &pos, base);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasPrevLongLong(int base) {
+        if (!prev.empty()) { 
+            try {
+                size_t pos;
+                std::stoll(prev.token, &pos, base);
+                return pos == prev.token.size();
             } catch (...) {
                 return false;
             }
@@ -211,8 +383,204 @@ namespace scanpp {
         if (hasPrev()) {
             try {
                 size_t pos;
+                std::stoll(prev.token, &pos, base);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasNextULongLong(int base) {
+        if (!next.empty()) { 
+            if (next.token.starts_with('-')) {
+                return false;
+            }
+            try {
+                size_t pos;
+                std::stoull(next.token, &pos, base);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasNext()) {
+            if (next.token.starts_with('-')) {
+                return false;
+            }
+            try {
+                size_t pos;
+                std::stoull(next.token, &pos, base);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasPrevULongLong(int base) {
+        if (!prev.empty()) {
+            if (prev.token.starts_with('-')) {
+                return false;
+            }
+            try {
+                size_t pos;
+                std::stoull(prev.token, &pos, base);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasPrev()) {
+            if (prev.token.starts_with('-')) {
+                return false;
+            }
+            try {
+                size_t pos;
                 std::stoul(prev.token, &pos, base);
-                return true;
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasNextFloat() {
+        if (!next.empty()) {
+            try {
+                size_t pos;
+                std::stof(next.token, &pos);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasNext()) {
+            try {
+                size_t pos;
+                std::stof(next.token, &pos);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasPrevFloat() {
+        if (!prev.empty()) {
+            try {
+                size_t pos;
+                std::stof(prev.token, &pos);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasPrev()) {
+            try {
+                size_t pos;
+                std::stof(prev.token, &pos);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasNextDouble() {
+        if (!next.empty()) {
+            try {
+                size_t pos;
+                std::stod(next.token, &pos);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasNext()) {
+            try {
+                size_t pos;
+                std::stod(next.token, &pos);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasPrevDouble() {
+        if (!prev.empty()) {
+            try {
+                size_t pos;
+                std::stod(prev.token, &pos);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasPrev()) {
+            try {
+                size_t pos;
+                std::stod(prev.token, &pos);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasNextLongDouble() {
+        if (!next.empty()) {
+            try {
+                size_t pos;
+                std::stold(next.token, &pos);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasNext()) {
+            try {
+                size_t pos;
+                std::stold(next.token, &pos);
+                return pos == next.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    bool sscanner::hasPrevLongDouble() {
+        if (!prev.empty()) {
+            try {
+                size_t pos;
+                std::stold(prev.token, &pos);
+                return pos == prev.token.size();
+            } catch (...) {
+                return false;
+            }
+        }
+
+        if (hasPrev()) {
+            try {
+                size_t pos;
+                std::stold(prev.token, &pos);
+                return pos == prev.token.size();
             } catch (...) {
                 return false;
             }

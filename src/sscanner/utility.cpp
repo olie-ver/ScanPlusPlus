@@ -9,6 +9,9 @@ namespace scanpp {
         curPos = 0;
         _size = view.size();
         buffer = view;
+        
+        next.clear();
+        prev.clear();
     }
 
     size_t sscanner::size() {
