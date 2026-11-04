@@ -115,8 +115,20 @@ namespace scanpp {
                 constexpr void clear() noexcept { token.clear(); }
             };
 
+            struct Line {
+                size_t lineStart;
+                size_t lineEnd;
+                bool valid;
+
+                constexpr bool empty() noexcept { return valid; }
+                constexpr void clear() noexcept { valid = false; }
+            };
+
             Token findNext(long long from);
             Token findPrev(long long from);
+
+            Line findNextLine(long long from);
+            Line findPrevLine(long long from);
 
             /// @brief This value is either true or false.
             /// A value of true means that the scanner continue reading forwards
@@ -132,6 +144,9 @@ namespace scanpp {
 
             Token next;
             Token prev;
+
+            Line nextLine;
+            Line prevLine;
     };
 }
 
