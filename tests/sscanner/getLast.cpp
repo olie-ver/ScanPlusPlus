@@ -31,6 +31,10 @@ TEST(sscanner, getLast) {
     char str6[] = {'\0', 'L', 'o', 'r', 'e', 'm', ' ', 'l', 'e', 'o', '.', '\0'};
     scanpp::sscanner scan6(str6);
     ASSERT_EQ(scan6.getLast(), "");
+
+    std::string str7 = "Hi there .";
+    scanpp::sscanner scan7(str7);
+    ASSERT_EQ(scan7.getLast(), ".");
 }
 
 TEST(sscanner, getLastResetsPosition) {

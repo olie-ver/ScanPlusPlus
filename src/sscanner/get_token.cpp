@@ -38,7 +38,7 @@ namespace scanpp {
     }
 
     std::string sscanner::getLast() {
-        Token token = findPrev(_size - 1);
+        Token token = findPrev(_size);
 
         curPos = token.tokenStart;
         tokenStart = token.tokenStart;

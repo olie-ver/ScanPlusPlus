@@ -26,6 +26,9 @@ namespace scanpp {
             /// @brief gets the size of the underlying contents
             size_t size();
 
+            /// @brief Allows you to change the contents of the sscanner
+            void swap(std::string_view view);
+
             /// @brief returns true if there's another token that can be consumed from the back
             bool hasNext();
 
@@ -76,11 +79,6 @@ namespace scanpp {
 
             bool hasNextLongDouble();
             bool hasPrevLongDouble();
-
-            /*
-                The getFirst/Next/Last/Prev methods need peek() versions that will save the state of curPos, tokenStart, etc.
-                    and restore them after the call
-            */
 
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.

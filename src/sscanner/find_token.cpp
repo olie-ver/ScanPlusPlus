@@ -40,10 +40,6 @@ namespace scanpp {
 
         from--;
 
-        // while (from >= 0 && std::iswspace(buffer[from])) {
-        //     from--;
-        // }
-
         while (from > 0 && std::iswspace(buffer[from])) {
             from--;
         }
