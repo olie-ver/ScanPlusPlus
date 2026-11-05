@@ -44,8 +44,8 @@ namespace scanpp {
             bool hasNextBool();
             bool hasPrevBool();
 
-            bool getNextBool();
-            bool getPrevBool();
+            std::optional<bool> getNextBool();
+            std::optional<bool> getPrevBool();
 
             bool hasNextChar();
             bool hasPrevChar();
@@ -62,68 +62,68 @@ namespace scanpp {
             bool hasNextShort(int base = 0);
             bool hasPrevShort(int base = 0);
 
-            bool getNextShort(int base = 0);
-            bool getPrevShort(int base = 0);
+            std::optional<short> getNextShort(int base = 0);
+            std::optional<short> getPrevShort(int base = 0);
 
             bool hasNextUShort(int base = 0);
             bool hasPrevUShort(int base = 0);
 
-            bool getNextUShort(int base = 0);
-            bool getPrevUShort(int base = 0);
+            std::optional<unsigned short> getNextUShort(int base = 0);
+            std::optional<unsigned short> getPrevUShort(int base = 0);
 
             bool hasNextInt(int base = 0);
             bool hasPrevInt(int base = 0);
 
-            bool getNextInt(int base = 0);
-            bool getPrevInt(int base = 0);
+            std::optional<int> getNextInt(int base = 0);
+            std::optional<int> getPrevInt(int base = 0);
 
             bool hasNextUInt(int base = 0);
             bool hasPrevUInt(int base = 0);
 
-            bool getNextUInt(int base = 0);
-            bool getPrevUInt(int base = 0);
+            std::optional<unsigned int> getNextUInt(int base = 0);
+            std::optional<unsigned int> getPrevUInt(int base = 0);
 
             bool hasNextLong(int base = 0);
             bool hasPrevLong(int base = 0);
 
-            bool getNextLong(int base = 0);
-            bool getPrevLong(int base = 0);
+            std::optional<long> getNextLong(int base = 0);
+            std::optional<long> getPrevLong(int base = 0);
 
             bool hasNextULong(int base = 0);
             bool hasPrevULong(int base = 0);
 
-            bool getNextULong(int base = 0);
-            bool getPrevULong(int base = 0);
+            std::optional<unsigned long> getNextULong(int base = 0);
+            std::optional<unsigned long> getPrevULong(int base = 0);
 
             bool hasNextLongLong(int base = 0);
             bool hasPrevLongLong(int base = 0);
 
-            bool getNextLongLong(int base = 0);
-            bool getPrevLongLong(int base = 0);
+            std::optional<long long> getNextLongLong(int base = 0);
+            std::optional<long long> getPrevLongLong(int base = 0);
 
             bool hasNextULongLong(int base = 0);
             bool hasPrevULongLong(int base = 0);
 
-            bool getNextULongLong(int base = 0);
-            bool getPrevULongLong(int base = 0);
+            std::optional<unsigned long long> getNextULongLong(int base = 0);
+            std::optional<unsigned long long> getPrevULongLong(int base = 0);
 
             bool hasNextFloat();
             bool hasPrevFloat();
 
-            bool getNextFloat();
-            bool getPrevFloat();
+            std::optional<float> getNextFloat();
+            std::optional<float> getPrevFloat();
 
             bool hasNextDouble();
             bool hasPrevDouble();
 
-            bool getNextDouble();
-            bool getPrevDouble();
+            std::optional<double> getNextDouble();
+            std::optional<double> getPrevDouble();
 
             bool hasNextLongDouble();
             bool hasPrevLongDouble();
 
-            bool getNextLongDouble();
-            bool getPrevLongDouble();
+            std::optional<long double> getNextLongDouble();
+            std::optional<long double> getPrevLongDouble();
 
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.
@@ -176,10 +176,10 @@ namespace scanpp {
             Line findPrevLine(long long from);
 
             template <typename T, typename Parser>
-            inline std::optional<T> parseToken(const std::string& token, int base, Parser parser) {
+            inline std::optional<T> parseToken(const std::string& token, Parser parser) {
                 try {
                     size_t pos = 0;
-                    T value = parser(token, &pos, base);
+                    T value = parser(token, &pos);
 
                     if (pos != token.size()) {
                         return std::nullopt;
@@ -188,6 +188,18 @@ namespace scanpp {
                 } catch (...) {
                     return std::nullopt;
                 }
+            }
+
+            inline std::pair<bool, bool> isBool(std::string& token) {
+                size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
+                std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
+
+                if (token == "t" || token == "1" || token == "true") {
+                    return std::make_pair<bool, bool>(true, true);
+                } else if (token == "f" || token == "0" || token == "false") {
+                    return std::make_pair<bool, bool>(true, false);
+                }
+                return std::make_pair<bool, bool>(false, false);
             }
 
             /// @brief This value is either true or false.

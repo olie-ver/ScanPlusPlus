@@ -1,7 +1,5 @@
 #include "../../include/sscanner.hpp"
 
-#include <iostream>
-
 namespace scanpp {
     bool sscanner::hasNext() {
         if (!next.empty()) {
@@ -19,7 +17,6 @@ namespace scanpp {
         }
 
         next = findNext(from);
-        curPos = from;
         return !next.empty();
     }
 
@@ -33,12 +30,11 @@ namespace scanpp {
             from = tokenStart;
         }
 
-        if (from <= 0) {
+        if (from < 0) {
             return false;
         }
 
         prev = findPrev(from);
-        curPos = from;
         return !prev.empty();
     }
 }

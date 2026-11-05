@@ -1,7 +1,5 @@
 #include "../../include/sscanner.hpp"
 
-#include <iostream>
-
 namespace scanpp {
     sscanner::Token sscanner::findNext(long long from) {
         Token token;
@@ -39,11 +37,11 @@ namespace scanpp {
 
         from--;
 
-        while (from > 0 && std::iswspace(buffer[from])) {
+        while (from >= 0 && std::iswspace(buffer[from])) {
             from--;
         }
 
-        if (from <= 0) {
+        if (from < 0) {
             token.tokenStart = 0;
             token.tokenEnd = 0;
             token.token = "";
