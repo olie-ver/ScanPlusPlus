@@ -1,7 +1,13 @@
 #include "../../include/sscanner.hpp"
 
+#include <iostream>
+
 namespace scanpp {
     bool sscanner::hasNext() {
+        if (!next.empty()) {
+            return true;
+        }
+
         long long from = curPos;
         if (!readForward) {
             from = tokenEnd;
@@ -18,6 +24,10 @@ namespace scanpp {
     }
 
     bool sscanner::hasPrev() {
+        if (!prev.empty()) {
+            return true;
+        }
+
         long long from = curPos;
         if (readForward) {
             from = tokenStart;

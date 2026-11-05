@@ -33,3 +33,15 @@ TEST(sscanner, hasNextReturnsFalse) {
     ASSERT_FALSE(scanner.hasNext());
     ASSERT_EQ(scanner.getNext(), "");
 }
+
+TEST(sscanner, multipleHasNextWorks) {
+    std::string str = "Lorem ipsum";
+    scanpp::sscanner scanner(str);
+
+    ASSERT_TRUE(scanner.hasNext());
+    ASSERT_EQ(scanner.peekNext(), "Lorem");
+    ASSERT_TRUE(scanner.hasNext());
+    ASSERT_EQ(scanner.peekNext(), "Lorem");
+    ASSERT_TRUE(scanner.hasNext());
+    ASSERT_EQ(scanner.peekNext(), "Lorem");
+}

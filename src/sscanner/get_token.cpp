@@ -33,6 +33,7 @@ namespace scanpp {
         tokenEnd = token.tokenEnd;
         tokenStart = token.tokenStart;
 
+        next.clear();
         prev.clear();
         return token.token;
     }
@@ -69,6 +70,7 @@ namespace scanpp {
         tokenStart = token.tokenStart;
         tokenEnd = token.tokenEnd;
 
+        prev.clear();
         next.clear();
         return token.token;
     }

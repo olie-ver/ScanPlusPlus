@@ -53,3 +53,16 @@ TEST(sscanner, mixHasPrev_HasNext) {
     ASSERT_EQ(scanner2.getPrev(), "Lorem");
     ASSERT_EQ(scanner2.getNext(), "ipsum");
 }
+
+TEST(sscanner, multipleHasPrevWorks) {
+    std::string str = "Lorem ipsum";
+    scanpp::sscanner scanner(str);
+
+    scanner.getLast();
+    ASSERT_TRUE(scanner.hasPrev());
+    ASSERT_EQ(scanner.peekPrev(), "Lorem");
+    ASSERT_TRUE(scanner.hasPrev());
+    ASSERT_EQ(scanner.peekPrev(), "Lorem");
+    ASSERT_TRUE(scanner.hasPrev());
+    ASSERT_EQ(scanner.peekPrev(), "Lorem");
+}

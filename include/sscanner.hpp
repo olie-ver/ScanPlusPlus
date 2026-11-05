@@ -175,6 +175,21 @@ namespace scanpp {
             Line findNextLine(long long from);
             Line findPrevLine(long long from);
 
+            template <typename T, typename Parser>
+            inline std::optional<T> parseToken(const std::string& token, Parser parser) {
+                try {
+                    size_t pos = 0;
+                    T value = parser(token, pos);
+
+                    if (pos != token.size()) {
+                        return std::nullopt;
+                    }
+                    return value;
+                } catch (...) {
+                    return std::nullopt;
+                }
+            }
+
             /// @brief This value is either true or false.
             /// A value of true means that the scanner continue reading forwards
             /// A value of false means that scanner is reading backwards
