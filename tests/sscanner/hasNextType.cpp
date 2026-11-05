@@ -7,7 +7,7 @@ TEST(sscanner, hasNextChar) {
     scanpp::sscanner scanner(str);
 
     ASSERT_TRUE(scanner.hasNextChar());
-    scanner.seekg(str.size());
+    scanner.seekg(str.size() - 1);
     ASSERT_FALSE(scanner.hasNextChar());
 } 
 

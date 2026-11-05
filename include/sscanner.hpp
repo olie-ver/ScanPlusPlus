@@ -38,47 +38,92 @@ namespace scanpp {
             bool hasNextLine();
             bool hasPrevLine();
 
+            std::string getNextLine();
+            std::string getPrevLine();
+
             bool hasNextBool();
             bool hasPrevBool();
+
+            bool getNextBool();
+            bool getPrevBool();
 
             bool hasNextChar();
             bool hasPrevChar();
 
+            char getNextChar();
+            char getPrevChar();
+
             bool hasNextUChar();
             bool hasPrevUChar();
+
+            unsigned char getNextUChar();
+            unsigned char getPrevUChar();
 
             bool hasNextShort(int base = 0);
             bool hasPrevShort(int base = 0);
 
+            bool getNextShort(int base = 0);
+            bool getPrevShort(int base = 0);
+
             bool hasNextUShort(int base = 0);
             bool hasPrevUShort(int base = 0);
+
+            bool getNextUShort(int base = 0);
+            bool getPrevUShort(int base = 0);
 
             bool hasNextInt(int base = 0);
             bool hasPrevInt(int base = 0);
 
+            bool getNextInt(int base = 0);
+            bool getPrevInt(int base = 0);
+
             bool hasNextUInt(int base = 0);
             bool hasPrevUInt(int base = 0);
+
+            bool getNextUInt(int base = 0);
+            bool getPrevUInt(int base = 0);
 
             bool hasNextLong(int base = 0);
             bool hasPrevLong(int base = 0);
 
+            bool getNextLong(int base = 0);
+            bool getPrevLong(int base = 0);
+
             bool hasNextULong(int base = 0);
             bool hasPrevULong(int base = 0);
+
+            bool getNextULong(int base = 0);
+            bool getPrevULong(int base = 0);
 
             bool hasNextLongLong(int base = 0);
             bool hasPrevLongLong(int base = 0);
 
+            bool getNextLongLong(int base = 0);
+            bool getPrevLongLong(int base = 0);
+
             bool hasNextULongLong(int base = 0);
             bool hasPrevULongLong(int base = 0);
+
+            bool getNextULongLong(int base = 0);
+            bool getPrevULongLong(int base = 0);
 
             bool hasNextFloat();
             bool hasPrevFloat();
 
+            bool getNextFloat();
+            bool getPrevFloat();
+
             bool hasNextDouble();
             bool hasPrevDouble();
 
+            bool getNextDouble();
+            bool getPrevDouble();
+
             bool hasNextLongDouble();
             bool hasPrevLongDouble();
+
+            bool getNextLongDouble();
+            bool getPrevLongDouble();
 
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.

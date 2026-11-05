@@ -1,25 +1,22 @@
 #include "../../include/sscanner.hpp"
 
 #include <limits.h>
-#include <iostream>
-
-//Update these to use base 0 to automatically differentiate between different bases eg 15, 015 (octal), 0x15, and try to get binary support as well
 
 namespace scanpp {
     bool sscanner::hasNextChar() {
-        return curPos < _size;
+        return curPos + 1 < _size;
     }
 
     bool sscanner::hasNextUChar() {
-        return curPos < _size;
+        return curPos + 1 < _size;
     }
 
     bool sscanner::hasPrevChar() {
-        return curPos > 0;
+        return curPos - 1 >= 0;
     }
 
     bool sscanner::hasPrevUChar() {
-        return curPos > 0;
+        return curPos - 1 >= 0;
     }
 
     bool sscanner::hasNextBool() {
