@@ -3,11 +3,11 @@
 #include <limits.h>
 
 namespace scanpp {
-    bool sscanner::hasNextChar() {
-        return curPos + 1 < _size;
+    bool sscanner::hasFirstChar() {
+        return _size > 0;
     }
 
-    bool sscanner::hasNextUChar() {
+    bool sscanner::hasNextChar() {
         return curPos + 1 < _size;
     }
 
@@ -15,8 +15,24 @@ namespace scanpp {
         return curPos - 1 >= 0;
     }
 
+    bool sscanner::hasLastChar() {
+        return _size > 0;
+    }
+
+    bool sscanner::hasFirstUChar() {
+        return _size > 0;
+    }
+
+    bool sscanner::hasNextUChar() {
+        return curPos + 1 < _size;
+    }
+
     bool sscanner::hasPrevUChar() {
         return curPos - 1 >= 0;
+    }
+
+    bool sscanner::hasLastUChar() {
+        return _size > 0;
     }
 
     bool sscanner::hasNextBool() {

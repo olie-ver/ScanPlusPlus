@@ -2,6 +2,50 @@
 
 #include "../../include/sscanner.hpp"
 
+TEST(sscanner, getChar) {
+    std::string str = "Hi hi";
+    scanpp::sscanner scanner(str);
+
+    ASSERT_EQ(*scanner.getFirstChar(), 'H');
+    ASSERT_EQ(*scanner.getNextChar(), 'i');
+    ASSERT_EQ(*scanner.getNextChar(), ' ');
+    ASSERT_EQ(*scanner.getNextChar(), 'h');
+    ASSERT_EQ(*scanner.getNextChar(), 'i');
+    ASSERT_EQ(scanner.getNextChar(), std::nullopt);
+
+    scanner.seekg(0);
+
+    scanner.getFirstChar();
+    ASSERT_EQ(scanner.getNext(), "Hi");
+    ASSERT_EQ(scanner.getNextChar(), 'h');
+    ASSERT_EQ(scanner.getNext(), "hi");
+
+    ASSERT_EQ(*scanner.getLastChar(), 'i');
+    ASSERT_EQ(*scanner.getPrevChar(), 'h');
+    ASSERT_EQ(*scanner.getPrevChar(), ' ');
+    ASSERT_EQ(*scanner.getPrevChar(), 'i');
+    ASSERT_EQ(*scanner.getPrevChar(), 'H');
+    ASSERT_EQ(scanner.getPrevChar(), std::nullopt);
+
+    scanner.getLastChar();
+
+    ASSERT_EQ(scanner.getPrev(), "hi");
+    ASSERT_EQ(scanner.getPrevChar(), ' ');
+    ASSERT_EQ(scanner.getPrev(), "Hi");
+
+    scanner.getFirstChar();
+    ASSERT_EQ(scanner.getPrev(), "");
+    scanner.getFirstChar();
+    scanner.getNextChar();
+    ASSERT_EQ(scanner.getPrev(), "Hi");
+
+    char f = *scanner.getFirstChar();
+    char c = *scanner.getNextChar();
+    scanner.getNextChar();
+    ASSERT_EQ(*scanner.getPrevChar(), c);
+    ASSERT_EQ(*scanner.getPrevChar(), f);
+}
+
 TEST(sscanner, getBool) {
     std::string str = "1 0 tRuE fAlsE T F 9 .";
     scanpp::sscanner scanner(str);

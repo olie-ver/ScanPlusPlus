@@ -47,17 +47,26 @@ namespace scanpp {
             std::optional<bool> getNextBool();
             std::optional<bool> getPrevBool();
 
+            bool hasFirstChar();
             bool hasNextChar();
             bool hasPrevChar();
+            bool hasLastChar();
 
-            char getNextChar();
-            char getPrevChar();
+            std::optional<char> getFirstChar();
+            std::optional<char> getNextChar();
+            std::optional<char> getPrevChar();
+            std::optional<char> getLastChar();
 
+            bool hasFirstUChar();
             bool hasNextUChar();
             bool hasPrevUChar();
+            bool hasLastUChar();
 
-            unsigned char getNextUChar();
-            unsigned char getPrevUChar();
+            std::optional<unsigned char> getFirstUChar();
+            std::optional<unsigned char> getNextUChar();
+            std::optional<unsigned char> getPrevUChar();
+            std::optional<unsigned char> getLastUChar();
+
 
             bool hasNextShort(int base = 0);
             bool hasPrevShort(int base = 0);
