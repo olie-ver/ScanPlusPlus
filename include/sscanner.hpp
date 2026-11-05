@@ -176,10 +176,10 @@ namespace scanpp {
             Line findPrevLine(long long from);
 
             template <typename T, typename Parser>
-            inline std::optional<T> parseToken(const std::string& token, Parser parser) {
+            inline std::optional<T> parseToken(const std::string& token, int base, Parser parser) {
                 try {
                     size_t pos = 0;
-                    T value = parser(token, pos);
+                    T value = parser(token, &pos, base);
 
                     if (pos != token.size()) {
                         return std::nullopt;

@@ -2,6 +2,8 @@
 
 #include <limits.h>
 
+#include <iostream>
+
 namespace scanpp {
     bool sscanner::hasNextChar() {
         return curPos + 1 < _size;
@@ -20,614 +22,314 @@ namespace scanpp {
     }
 
     bool sscanner::hasNextBool() {
-        if (!next.empty()) {
-            //return true/false whether or not the next token can be interpreted as "true" or "false", "T", "F", 1, or 0
-            //  case insensitive
-
-            std::string token = next.token;
-            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
-            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
-
-            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            std::string token = next.token;
-            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
-            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
+        std::string token = next.token;
+        size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
+        std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
 
-            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
-        }
-
-        return false;
+        return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
     }
 
     bool sscanner::hasPrevBool() {
-        if (!prev.empty()) {
-            //return true/false whether or not the next token can be interpreted as "true" or "false", "T", "F", 1, or 0
-            //  case insensitive
-
-            std::string token = prev.token;
-            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
-            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
-
-            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            std::string token = prev.token;
-            size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
-            std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
+        std::string token = prev.token;
+        size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
+        std::transform(token.begin(), token.begin() + size, token.begin(), [](unsigned char c) { return std::towlower(c); });
 
-            return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
-        }
-
-        return false;
+        return (token == "t" || token == "f" || token == "1" || token == "0" || token == "true" || token == "false");
     }
 
     bool sscanner::hasNextShort(int base) {
-        if (!next.empty()) {
-            try {
-                size_t pos;
-                int val = std::stoi(next.token, &pos, base);
-                if (val > SHRT_MAX || val < SHRT_MIN) {
-                    return false;
-                }
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                int val = std::stoi(next.token, &pos, base);
-                if (val > SHRT_MAX || val < SHRT_MIN) {
-                    return false;
-                }
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<int> val = parseToken<int>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        return val != std::nullopt && *val <= SHRT_MAX && *val >= SHRT_MIN;
     }
 
     bool sscanner::hasPrevShort(int base) {
-        if (!prev.empty()) {
-            try {
-                size_t pos;
-                int val = std::stoi(prev.token, &pos, base);
-                if (val > SHRT_MAX || val < SHRT_MIN) {
-                    return false;
-                }
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                int val = std::stoi(prev.token, &pos, base);
-                if (val > SHRT_MAX || val < SHRT_MIN) {
-                    return false;
-                }
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<int> val = parseToken<int>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        return val != std::nullopt && *val <= SHRT_MAX && *val >= SHRT_MIN;
     }
 
     bool sscanner::hasNextUShort(int base) {
-        if (!next.empty()) {
-            try {
-                size_t pos;
-                int val = std::stoi(next.token, &pos, base);
-                if (val > USHRT_MAX || val < 0) {
-                    return false;
-                }
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                int val = std::stoi(next.token, &pos, base);
-                if (val > USHRT_MAX || val < 0) {
-                    return false;
-                }
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<unsigned long> val = parseToken<unsigned long>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        return val != std::nullopt && *val <= USHRT_MAX;
     }
 
     bool sscanner::hasPrevUShort(int base) {
-        if (!prev.empty()) {
-            try {
-                size_t pos;
-                int val = std::stoi(prev.token, &pos, base);
-                if (val > USHRT_MAX || val < 0) {
-                    return false;
-                }
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                int val = std::stoi(prev.token, &pos, base);
-                if (val > USHRT_MAX || val < 0) {
-                    return false;
-                }
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<unsigned long> val = parseToken<unsigned long>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        return val != std::nullopt && *val <= USHRT_MAX;
     }
 
     bool sscanner::hasNextInt(int base) {
-        if (!next.empty()) { 
-            try {
-                size_t pos;
-                std::stoi(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                std::stoi(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<int> val = parseToken<int>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoi(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevInt(int base) {
-        if (!prev.empty()) { 
-            try {
-                size_t pos;
-                std::stoi(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                int i = std::stoi(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<int> val = parseToken<int>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoi(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasNextUInt(int base) {
-        if (!next.empty()) {
-            try {
-                size_t pos;
-                unsigned long val = std::stoul(next.token, &pos, base);
-                if (val > INT_MAX) {
-                    return false;
-                }
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                unsigned long val = std::stoul(next.token, &pos, base);
-                if (val > INT_MAX) {
-                    return false;
-                }
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        std::optional<unsigned long> val = parseToken<unsigned long>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        if (val == std::nullopt) {
+            return false;
         }
-        return false;
+
+        return *val <= UINT_MAX;
     }
 
     bool sscanner::hasPrevUInt(int base) {
-        if (!prev.empty()) {
-            try {
-                size_t pos;
-                unsigned long val = std::stoul(prev.token, &pos, base);
-                if (val > INT_MAX) {
-                    return false;
-                }
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                unsigned long val = std::stoul(prev.token, &pos, base);
-                if (val > INT_MAX) {
-                    return false;
-                }
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        std::optional<unsigned long> val = parseToken<unsigned long>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        if (val == std::nullopt) {
+            return false;
         }
-        return false;
+
+        return *val <= UINT_MAX;
     }
 
     bool sscanner::hasNextLong(int base) {
-        if (!next.empty()) { 
-            try {
-                size_t pos;
-                std::stol(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                std::stol(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<long> val = parseToken<long>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stol(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevLong(int base) {
-        if (!prev.empty()) { 
-            try {
-                size_t pos;
-                std::stol(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                std::stol(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<long> val = parseToken<long>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stol(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasNextULong(int base) {
-        if (!next.empty()) { 
-            if (next.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoul(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            if (next.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoul(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (next.token.starts_with('-')) {
+            return false;
         }
-        return false;
+
+        std::optional<unsigned long> val = parseToken<unsigned long>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevULong(int base) {
-        if (!prev.empty()) {
-            if (prev.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoul(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            if (prev.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoul(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (prev.token.starts_with('-')) {
+            return false;
         }
-        return false;
+
+        std::optional<unsigned long> val = parseToken<unsigned long>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoul(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasNextLongLong(int base) {
-        if (!next.empty()) { 
-            try {
-                size_t pos;
-                std::stoll(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                std::stoll(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<long long> val = parseToken<long long>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoll(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevLongLong(int base) {
-        if (!prev.empty()) { 
-            try {
-                size_t pos;
-                std::stoll(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                std::stoll(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<long long> val = parseToken<long long>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoll(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasNextULongLong(int base) {
-        if (!next.empty()) { 
-            if (next.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoull(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            if (next.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoull(next.token, &pos, base);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (next.token.starts_with('-')) {
+            return false;
         }
-        return false;
+
+        std::optional<unsigned long long> val = parseToken<unsigned long long>(next.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoull(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevULongLong(int base) {
-        if (!prev.empty()) {
-            if (prev.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoull(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            if (prev.token.starts_with('-')) {
-                return false;
-            }
-            try {
-                size_t pos;
-                std::stoul(prev.token, &pos, base);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (prev.token.starts_with('-')) {
+            return false;
         }
-        return false;
+
+        std::optional<unsigned long long> val = parseToken<unsigned long long>(prev.token, base, [](const auto& str, size_t* pos, int base) {
+            return std::stoull(str, pos, base);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasNextFloat() {
-        if (!next.empty()) {
-            try {
-                size_t pos;
-                std::stof(next.token, &pos);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                std::stof(next.token, &pos);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<float> val = parseToken<float>(next.token, 0, [](const auto& str, size_t* pos, int base) {
+            return std::stold(str, pos);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevFloat() {
-        if (!prev.empty()) {
-            try {
-                size_t pos;
-                std::stof(prev.token, &pos);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                std::stof(prev.token, &pos);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<float> val = parseToken<float>(prev.token, 0, [](const auto& str, size_t* pos, int base) {
+            return std::stold(str, pos);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasNextDouble() {
-        if (!next.empty()) {
-            try {
-                size_t pos;
-                std::stod(next.token, &pos);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                std::stod(next.token, &pos);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<double> val = parseToken<double>(next.token, 0, [](const auto& str, size_t* pos, int base) {
+            return std::stod(str, pos);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevDouble() {
-        if (!prev.empty()) {
-            try {
-                size_t pos;
-                std::stod(prev.token, &pos);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                std::stod(prev.token, &pos);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<double> val = parseToken<double>(prev.token, 0, [](const auto& str, size_t* pos, int base) {
+            return std::stod(str, pos);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasNextLongDouble() {
-        if (!next.empty()) {
-            try {
-                size_t pos;
-                std::stold(next.token, &pos);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasNext()) {
+            return false;
         }
 
-        if (hasNext()) {
-            try {
-                size_t pos;
-                std::stold(next.token, &pos);
-                return pos == next.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<long double> val = parseToken<long double>(next.token, 0, [](const auto& str, size_t* pos, int base) {
+            return std::stold(str, pos);
+        });
+
+        return val != std::nullopt;
     }
 
     bool sscanner::hasPrevLongDouble() {
-        if (!prev.empty()) {
-            try {
-                size_t pos;
-                std::stold(prev.token, &pos);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
+        if (!hasPrev()) {
+            return false;
         }
 
-        if (hasPrev()) {
-            try {
-                size_t pos;
-                std::stold(prev.token, &pos);
-                return pos == prev.token.size();
-            } catch (...) {
-                return false;
-            }
-        }
-        return false;
+        std::optional<long double> val = parseToken<long double>(prev.token, 0, [](const auto& str, size_t* pos, int base) {
+            return std::stold(str, pos);
+        });
+
+        return val != std::nullopt;
     }
 }
