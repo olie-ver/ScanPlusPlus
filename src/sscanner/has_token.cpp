@@ -30,7 +30,8 @@ namespace scanpp {
             from = tokenStart;
         }
 
-        if (from < 0) {
+        if (from <= 0) {
+            prev.clear();
             return false;
         }
 

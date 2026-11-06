@@ -13,8 +13,8 @@ namespace scanpp {
         next.clear();
         prev.clear();
 
-        nextLine.clear();
-        prevLine.clear();
+        nextLine.invalidate();
+        prevLine.invalidate();
     }
 
     size_t sscanner::size() {
@@ -25,13 +25,14 @@ namespace scanpp {
         curPos = std::clamp(pos, 0LL, static_cast<long long>(_size));
         tokenStart = curPos;
         tokenEnd = curPos;
-        readForward = true;
+
+        // readForward = true; //Not sure if I should reset it to true every time you seek
 
         next.clear();
         prev.clear();
 
-        nextLine.clear();
-        prevLine.clear();
+        nextLine.invalidate();
+        prevLine.invalidate();
     }
 
     size_t sscanner::tellg() {

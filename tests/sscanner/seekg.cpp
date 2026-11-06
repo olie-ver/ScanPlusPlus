@@ -33,3 +33,39 @@ TEST(sscanner, getsWholeTokenWhenSeekedInMiddle) {
     scanner3.seekg(20);
     ASSERT_EQ(scanner3.getPrev(), str);
 }
+
+TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartNext) {
+    std::string str = "hello world";
+    size_t pos = str.find(" ");
+    scanpp::sscanner scanner(str);
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getNext(), "world");
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getPrev(), "hello");
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getNextChar(), 'w');
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getPrevChar(), 'o');
+}
+
+TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartPrev) {
+    std::string str = "hello world";
+    size_t pos = str.find(" ");
+    scanpp::sscanner scanner(str);
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getPrev(), "hello");
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getNext(), "world");
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getPrevChar(), 'o');
+
+    scanner.seekg(pos);
+    ASSERT_EQ(scanner.getNextChar(), 'w');
+}

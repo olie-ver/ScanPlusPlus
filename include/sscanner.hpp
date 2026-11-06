@@ -38,8 +38,10 @@ namespace scanpp {
             bool hasNextLine();
             bool hasPrevLine();
 
+            std::string getFirstLine();
             std::string getNextLine();
             std::string getPrevLine();
+            std::string getLastLine();
 
             bool hasNextBool();
             bool hasPrevBool();
@@ -170,12 +172,12 @@ namespace scanpp {
             };
 
             struct Line {
+                bool valid;
                 size_t lineStart;
                 size_t lineEnd;
-                bool valid;
+                std::string line;
 
-                constexpr bool empty() noexcept { return valid; }
-                constexpr void clear() noexcept { valid = false; }
+                constexpr void invalidate() noexcept { valid = false; line.clear(); }
             };
 
             Token findNext(long long from);

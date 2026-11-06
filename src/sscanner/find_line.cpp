@@ -5,56 +5,49 @@
 namespace scanpp {
     sscanner::Line sscanner::findNextLine(long long from) {
         Line line;
-        long long start = from + 1;
+        readForward = true;
 
-        while (start > 0 && buffer[start] != '\n') {
-            start--;
+        if (from >= _size - 1) {
+            line.lineStart = _size - 1;
+            line.lineEnd = _size - 1;
+            line.line = "";
+            line.valid = true;
+            return line;
         }
 
-        if (start > 0 && buffer[start - 1] == '\r') {
-            start--;
+        // while (from > 0 && buffer[from] != '\r' && buffer[from] != '\n') {
+        while (from >= 0  && buffer[from] != '\n') {
+            from--;
         }
 
-        line.lineStart = start;
-
-        while (from < _size && buffer[from] != '\n') {
+        if (buffer[from] == '\n') { // '\n' is when the previous line ends, therefore this line starts on the next non-newline character
             from++;
         }
 
-        line.lineEnd = from;
+        line.lineStart = from;
+
+        if (from < 0) {
+            from++;
+        }
+
+        while (from < _size && buffer[from] != '\n') {
+            line.line.push_back(buffer[from]);
+            from++;
+        }
+
+        if (line.line.size() > 0 && line.line.back() == '\r') {
+            line.line.pop_back();
+        }
+
+        line.lineEnd = from; //the line ends on the newline character
+
         line.valid = true;
-
-        std::cout << "lineStart: " << line.lineStart << std::endl;
-        std::cout << "lineEnd: " << line.lineEnd << std::endl;
-
         return line;
     }
 
     sscanner::Line sscanner::findPrevLine(long long from) {
-        return Line();
+        Line line;
+        readForward = false;
     }
 
-    // sscanner::Line sscanner::findPrevLine(long long from) {
-    //     Line line;
-    //     long long end = from;
-
-    //     while (end > 0 && buffer[end] != '\n') {
-    //         end--;
-    //     }
-
-    //     if (end > 0 && buffer[end - 1] == '\r') {
-    //         end--;
-    //     }
-
-    //     line.lineEnd = end;
-
-    //     while (from < _size && buffer[from] != '\n') {
-    //         from++;
-    //     }
-
-    //     line.lineEnd = from;
-    //     line.valid = true;
-
-    //     return line;
-    // }
 }
