@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+//If findNextLine and findPrevLine work, then so will hasNextLine, hasPrevLine, getFirstLine, getNextLine, getLastLine, and getPrevLine
+
 namespace scanpp {
     sscanner::Line sscanner::findNextLine(long long from) {
         Line line;

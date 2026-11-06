@@ -1,5 +1,7 @@
 #include "../../include/sscanner.hpp"
 
+#include <iostream>
+
 namespace scanpp {
     std::string sscanner::getFirstLine() {
         Line line = findNextLine(0);
@@ -29,17 +31,23 @@ namespace scanpp {
             return line;
         }
 
+        std::cout << "finding next line from: " << curPos << std::endl;
+
         Line line = findNextLine(curPos);
         if (line.valid) {
+            std::cout << "found line\n";
             curPos = line.lineEnd;
             tokenEnd = line.lineEnd;
             tokenStart = line.lineStart;
             std::string retLine = std::move(line.line);
 
+            std::cout << "curPos: " << curPos << std::endl;
+
             nextLine.invalidate();
             prevLine.invalidate();
             return retLine;
         }
+
         return "";
     }
 
