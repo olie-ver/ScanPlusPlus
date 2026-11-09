@@ -5,91 +5,119 @@
 namespace scanpp {
     std::string sscanner::getFirstLine() {
         Line line = findNextLine(0);
-        if (line.valid) {
-            curPos = line.lineEnd;
-            tokenEnd = line.lineEnd;
-            tokenStart = line.lineStart;
-            return line.line;
+
+        if (!line.valid) {
+            return "";
         }
 
-        return "";
-    }
+        tokenStart = line.lineStart;
+        tokenEnd = line.lineEnd;
+        curPos = getNextLinePosition(line.lineEnd);
 
-    std::string sscanner::getNextLine() {
-        if (!readForward) {
-            curPos = tokenEnd;
-        }
+        readForward = true;
 
-        if (nextLine.valid) {
-            curPos = nextLine.lineEnd;
-            tokenEnd = nextLine.lineEnd;
-            tokenStart = nextLine.lineStart;
-            std::string line = std::move(nextLine.line);
+        nextLine.invalidate();
+        prevLine.invalidate();
 
-            nextLine.invalidate();
-            prevLine.invalidate();
-            return line;
-        }
-
-        std::cout << "finding next line from: " << curPos << std::endl;
-
-        Line line = findNextLine(curPos);
-        if (line.valid) {
-            std::cout << "found line\n";
-            curPos = line.lineEnd;
-            tokenEnd = line.lineEnd;
-            tokenStart = line.lineStart;
-            std::string retLine = std::move(line.line);
-
-            std::cout << "curPos: " << curPos << std::endl;
-
-            nextLine.invalidate();
-            prevLine.invalidate();
-            return retLine;
-        }
-
-        return "";
+        return std::move(line.line);
     }
 
     std::string sscanner::getLastLine() {
-        Line line = findPrevLine(_size);
-        if (line.valid) {
-            curPos = line.lineStart;
-            tokenStart = line.lineStart;
-            tokenEnd = line.lineEnd;
-            return line.line;
+        Line line;
+
+        // A trailing newline creates a final empty line.
+        if (_size > 0 && buffer[_size - 1] == '\n') {
+            line.valid = true;
+            line.lineStart = _size;
+            line.lineEnd = _size;
+            line.line = "";
+        }
+        else {
+            line = findPrevLine(_size);
         }
 
-        return "";
+        if (!line.valid) {
+            return "";
+        }
+
+        tokenStart = line.lineStart;
+        tokenEnd = line.lineEnd;
+        curPos = getPrevLinePosition(line.lineStart);
+
+        readForward = false;
+
+        nextLine.invalidate();
+        prevLine.invalidate();
+
+        return std::move(line.line);
+    }
+
+    std::string sscanner::getNextLine() {
+        size_t from = curPos;
+
+        if (!readForward) {
+            from = getNextLinePosition(tokenEnd);
+        }
+
+        // The final empty line has already been consumed.
+        if (from == _size && tokenStart == _size && tokenEnd == _size) {
+            return "";
+        }
+
+        Line line = nextLine.valid
+            ? std::move(nextLine)
+            : findNextLine(from);
+
+        if (!line.valid) {
+            return "";
+        }
+
+        tokenStart = line.lineStart;
+        tokenEnd = line.lineEnd;
+        curPos = getNextLinePosition(line.lineEnd);
+
+        readForward = true;
+
+        nextLine.invalidate();
+        prevLine.invalidate();
+
+        return std::move(line.line);
     }
 
     std::string sscanner::getPrevLine() {
-        if (readForward) {
+        // There cannot be a line before the first line.
+        if (tokenStart == 0) {
+            curPos = 0;
+            return "";
+        }
+
+        const bool wasReadingForward = readForward;
+
+        Line line = prevLine.valid
+            ? std::move(prevLine)
+            : findPrevLine(tokenStart);
+
+        if (!line.valid) {
+            return "";
+        }
+
+        // Preserve the boundary when switching directions.
+        // When continuing backward, move before the preceding delimiter.
+        if (wasReadingForward) {
             curPos = tokenStart;
         }
-
-        if (prevLine.valid) {
-            curPos = prevLine.lineStart;
-            tokenStart = prevLine.lineStart;
-            tokenEnd = prevLine.lineEnd;
-            std::string line = std::move(prevLine.line);
-
-            nextLine.invalidate();
-            prevLine.invalidate();
-            return line;
+        else {
+            curPos = getPrevLinePosition(line.lineStart);
         }
 
-        Line line = findPrevLine(curPos);
-        if (line.valid) {
-            curPos = line.lineStart;
-            tokenStart = line.lineStart;
-            tokenEnd = line.lineEnd;
-            std::string retLine = std::move(line.line);
+        tokenStart = line.lineStart;
+        tokenEnd = line.lineEnd;
 
-            nextLine.invalidate();
-            prevLine.invalidate();
-            return retLine;
-        }
-        return "";
+        readForward = false;
+
+        nextLine.invalidate();
+        prevLine.invalidate();
+
+        return std::move(line.line);
     }
 }

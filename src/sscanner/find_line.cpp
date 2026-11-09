@@ -1,5 +1,6 @@
 #include "../../include/sscanner.hpp"
 
+#include <cassert>
 #include <iostream>
 
 //If findNextLine and findPrevLine work, then so will hasNextLine, hasPrevLine, getFirstLine, getNextLine, getLastLine, and getPrevLine
@@ -7,49 +8,99 @@
 namespace scanpp {
     sscanner::Line sscanner::findNextLine(long long from) {
         Line line;
-        readForward = true;
 
-        if (from >= _size - 1) {
-            line.lineStart = _size - 1;
-            line.lineEnd = _size - 1;
+        if (from < 0) {
+            from = 0;
+        }
+
+        size_t start = std::min(static_cast<size_t>(from), _size);
+
+        if (start == _size) {
+            if (_size == 0 || buffer[_size - 1] != '\n') {
+                return line;
+            }
+
+            line.lineStart = _size;
+            line.lineEnd = _size;
             line.line = "";
             line.valid = true;
+
             return line;
         }
 
-        // while (from > 0 && buffer[from] != '\r' && buffer[from] != '\n') {
-        while (from >= 0  && buffer[from] != '\n') {
-            from--;
+        size_t end = start;
+
+        while (end < _size && buffer[end] != '\n') {
+            ++end;
         }
 
-        if (buffer[from] == '\n') { // '\n' is when the previous line ends, therefore this line starts on the next non-newline character
-            from++;
+        if (end > start && buffer[end - 1] == '\r') {
+            --end;
         }
 
-        line.lineStart = from;
-
-        if (from < 0) {
-            from++;
-        }
-
-        while (from < _size && buffer[from] != '\n') {
-            line.line.push_back(buffer[from]);
-            from++;
-        }
-
-        if (line.line.size() > 0 && line.line.back() == '\r') {
-            line.line.pop_back();
-        }
-
-        line.lineEnd = from; //the line ends on the newline character
-
+        line.lineStart = start;
+        line.lineEnd = end;
+        line.line = std::string(buffer.substr(start, end - start));
         line.valid = true;
+
         return line;
     }
 
     sscanner::Line sscanner::findPrevLine(long long from) {
         Line line;
-        readForward = false;
+
+        if (from <= 0) {
+            return line;
+        }
+
+        size_t end = std::min(static_cast<size_t>(from), _size);
+
+        // Skip the delimiter immediately preceding the search position.
+        if (end > 0 && buffer[end - 1] == '\n') {
+            --end;
+
+            if (end > 0 && buffer[end - 1] == '\r') {
+                --end;
+            }
+        }
+
+        size_t start = end;
+
+        while (start > 0 && buffer[start - 1] != '\n') {
+            --start;
+        }
+
+        line.lineStart = start;
+        line.lineEnd = end;
+        line.line = std::string(buffer.substr(start, end - start));
+        line.valid = true;
+
+        return line;
+    }
+}
+
+namespace scanpp {
+    size_t sscanner::getNextLinePosition(size_t pos) const {
+        if (pos < _size && buffer[pos] == '\r') {
+            ++pos;
+        }
+
+        if (pos < _size && buffer[pos] == '\n') {
+            ++pos;
+        }
+
+        return pos;
     }
 
+    size_t sscanner::getPrevLinePosition(size_t pos) const {
+        if (pos > 0 && buffer[pos - 1] == '\n') {
+            --pos;
+        }
+
+        if (pos > 0 && buffer[pos - 1] == '\r') {
+            --pos;
+        }
+
+        return pos;
+    }
 }

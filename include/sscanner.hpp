@@ -14,7 +14,8 @@ namespace scanpp {
 
             /// @brief Consstructor for std::array<char>
             template <size_t T>
-            inline sscanner(std::array<char, T> view) : tokenStart(0), tokenEnd(0), _size(T), curPos(0), buffer(std::begin(view), std::end(view)) {};
+            inline sscanner(std::array<char, T> view) : tokenStart(0), tokenEnd(0), _size(T), curPos(0),
+                buffer(view.begin(), view.end()), readForward(true) {};
 
             /// @brief Allows you to randomly access the buffer.
             ///     Does not allow you to seek outside buffer boundaries
@@ -172,9 +173,9 @@ namespace scanpp {
             };
 
             struct Line {
-                bool valid;
-                size_t lineStart;
-                size_t lineEnd;
+                bool valid = false;
+                size_t lineStart = 0;
+                size_t lineEnd = 0;
                 std::string line;
 
                 constexpr void invalidate() noexcept { valid = false; line.clear(); }
@@ -185,6 +186,9 @@ namespace scanpp {
 
             Line findNextLine(long long from);
             Line findPrevLine(long long from);
+
+            size_t getNextLinePosition(size_t pos) const;
+            size_t getPrevLinePosition(size_t pos) const;
 
             template <typename T, typename Parser>
             inline std::optional<T> parseToken(const std::string& token, Parser parser) {

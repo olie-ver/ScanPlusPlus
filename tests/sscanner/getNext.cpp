@@ -6,6 +6,7 @@ TEST(sscanner, getNext) {
     std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
     scanpp::sscanner scan1(str1);
     ASSERT_EQ(scan1.getNext(), "Lorem");
+    ASSERT_EQ(scan1.tellg(), 5);
     ASSERT_EQ(scan1.getNext(), "ipsum");
     ASSERT_EQ(scan1.getNext(), "dolor");
     ASSERT_EQ(scan1.getNext(), "sit");
