@@ -4,6 +4,7 @@
 #define SCANPP_STRING_SCANNER
 
 #include <string>
+#include <ios>
 
 namespace scanpp {
     /// @brief A string scanner class
@@ -19,7 +20,7 @@ namespace scanpp {
 
             /// @brief Allows you to randomly access the buffer.
             ///     Does not allow you to seek outside buffer boundaries
-            void seekg(long long pos);
+            void seekg(long long pos, std::ios::seekdir dir = std::ios::cur);
 
             /// @brief Gets the current position of the buffer
             size_t tellg();

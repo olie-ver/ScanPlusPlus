@@ -23,8 +23,21 @@ namespace scanpp {
         return _size;
     }
 
-    void sscanner::seekg(long long pos) {
-        curPos = std::clamp(pos, 0LL, static_cast<long long>(_size));
+    void sscanner::seekg(long long pos, std::ios::seekdir dir) {
+        long long seekTo;
+        switch (dir) {
+            case std::ios::cur:
+                seekTo = curPos + pos;
+                break;
+            case std::ios::beg:
+                seekTo = pos;
+                break;
+            case std::ios::end:
+                seekTo = _size + pos;
+                break;
+        }
+
+        curPos = std::clamp(seekTo, static_cast<long long>(0), static_cast<long long>(_size));
         tokenStart = curPos;
         tokenEnd = curPos;
 

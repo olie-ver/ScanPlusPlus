@@ -6,31 +6,31 @@ TEST(sscanner, seekg) {
     std::string str = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
     scanpp::sscanner scanner(str);
 
-    scanner.seekg(5);
+    scanner.seekg(5, std::ios::beg);
     ASSERT_EQ(scanner.tellg(), 5);
 
-    scanner.seekg(1000);
+    scanner.seekg(1000, std::ios::beg);
     ASSERT_EQ(scanner.tellg(), scanner.size());
 
-    scanner.seekg(-100);
+    scanner.seekg(-100, std::ios::beg);
     ASSERT_EQ(scanner.tellg(), 0);
 }
 
 TEST(sscanner, getsWholeTokenWhenSeekedInMiddle) {
     std::string str(50, 'A');
     scanpp::sscanner scanner(str);
-    scanner.seekg(20);
+    scanner.seekg(20, std::ios::beg);
 
     ASSERT_EQ(scanner.getFirst(), str);
     ASSERT_EQ(scanner.getLast(), str);
 
     scanpp::sscanner scanner2(str);
-    scanner2.seekg(20);
+    scanner2.seekg(20, std::ios::beg);
 
     ASSERT_EQ(scanner2.getNext(), str);
 
     scanpp::sscanner scanner3(str);
-    scanner3.seekg(20);
+    scanner3.seekg(20, std::ios::beg);
     ASSERT_EQ(scanner3.getPrev(), str);
 }
 
@@ -39,16 +39,16 @@ TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartNext) {
     size_t pos = str.find(" ");
     scanpp::sscanner scanner(str);
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getNext(), "world");
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getPrev(), "hello");
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getNextChar(), 'w');
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getPrevChar(), 'o');
 }
 
@@ -57,15 +57,15 @@ TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartPrev) {
     size_t pos = str.find(" ");
     scanpp::sscanner scanner(str);
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getPrev(), "hello");
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getNext(), "world");
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getPrevChar(), 'o');
 
-    scanner.seekg(pos);
+    scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getNextChar(), 'w');
 }

@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+//To do: clean this up later
+
 namespace scanpp {
     std::string sscanner::getFirstLine() {
         Line line = findNextLine(0);
