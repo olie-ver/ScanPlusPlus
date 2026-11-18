@@ -18,7 +18,7 @@ namespace scanpp {
 
             size_t size();
 
-            void swap(std::istream& view);
+            void clear();
 
             bool hasNext();
 
@@ -142,6 +142,8 @@ namespace scanpp {
             std::string peekPrev();
 
         private:
+            long long curPos;
+
             std::reference_wrapper<std::istream> stream;
             std::string buffer;
     };

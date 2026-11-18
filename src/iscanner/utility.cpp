@@ -1,16 +1,45 @@
 #include "../../include/iscanner.hpp"
 
-#include <iostream>
-
 namespace scanpp {
-    iscanner::iscanner(std::istream& stream) : stream(stream) {}
+    iscanner::iscanner(std::istream& stream) : curPos(0), stream(stream) {}
 
-    std::string iscanner::getNext() {
-        std::cout << "hi there\n";
+    void iscanner::seekg(long long pos, std::ios::seekdir dir) {
+        long long seekTo;
+        switch (dir) {
+            case std::ios::cur:
+                seekTo = curPos + pos;
+                break;
+            case std::ios::beg:
+                seekTo = pos;
+                break;
+            case std::ios::end:
+                seekTo = buffer.size() + pos;
+                break;
+        }
 
-        stream.get() >> buffer;
+        curPos = std::clamp(seekTo, static_cast<long long>(0), static_cast<long long>(buffer.size()));
+        // tokenStart = curPos;
+        // tokenEnd = curPos;
 
-        std::cout << "From stream.get(): " << buffer << std::endl;
-        return "";
+        // readForward = true; //Not sure if I should reset it to true every time you seek
+
+        // next.clear();
+        // prev.clear();
+
+        // nextLine.invalidate();
+        // prevLine.invalidate();
+    }
+
+    size_t iscanner::tellg() {
+        return curPos;
+    }
+
+    size_t iscanner::size() {
+        return buffer.size();
+    }
+
+    void iscanner::clear() {
+        buffer.clear();
+        stream.get().clear();
     }
 }
