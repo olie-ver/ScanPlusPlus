@@ -3,6 +3,8 @@
 #ifndef SCANPP_STRING_SCANNER
 #define SCANPP_STRING_SCANNER
 
+#include "internal/data_structs.hpp"
+
 #include <string>
 #include <ios>
 
@@ -163,30 +165,11 @@ namespace scanpp {
             std::string peekPrev();
 
         private:
-            struct Token {
-                size_t tokenStart;
-                size_t tokenEnd;
-                std::string token;
+            internal::Token findNext(long long from);
+            internal::Token findPrev(long long from);
 
-                constexpr bool empty() noexcept { return token.empty(); }
-
-                constexpr void clear() noexcept { token.clear(); }
-            };
-
-            struct Line {
-                bool valid = false;
-                size_t lineStart = 0;
-                size_t lineEnd = 0;
-                std::string line;
-
-                constexpr void invalidate() noexcept { valid = false; line.clear(); }
-            };
-
-            Token findNext(long long from);
-            Token findPrev(long long from);
-
-            Line findNextLine(long long from);
-            Line findPrevLine(long long from);
+            internal::Line findNextLine(long long from);
+            internal::Line findPrevLine(long long from);
 
             size_t getNextLinePosition(size_t pos) const;
             size_t getPrevLinePosition(size_t pos) const;
@@ -230,11 +213,11 @@ namespace scanpp {
             long long curPos;
             std::string buffer;
 
-            Token next;
-            Token prev;
+            internal::Token next;
+            internal::Token prev;
 
-            Line nextLine;
-            Line prevLine;
+            internal::Line nextLine;
+            internal::Line prevLine;
     };
 }
 

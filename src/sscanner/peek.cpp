@@ -2,7 +2,7 @@
 
 namespace scanpp {
     std::string sscanner::peekFirst() {
-        Token token = findNext(0);
+        internal::Token token = findNext(0);
         return token.token;
     }
 
@@ -22,7 +22,7 @@ namespace scanpp {
     }
 
     std::string sscanner::peekLast() {
-        Token token = findPrev(_size - 1);
+        internal::Token token = findPrev(_size - 1);
         return token.token;
     }
     

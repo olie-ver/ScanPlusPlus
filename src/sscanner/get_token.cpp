@@ -2,7 +2,7 @@
 
 namespace scanpp {
     std::string sscanner::getFirst() {
-        Token token = findNext(0);
+        internal::Token token = findNext(0);
 
         curPos = token.tokenEnd;
         tokenEnd = token.tokenEnd;
@@ -28,7 +28,7 @@ namespace scanpp {
             return token;
         }
 
-        Token token = findNext(curPos);
+        internal::Token token = findNext(curPos);
         curPos = token.tokenEnd;
         tokenEnd = token.tokenEnd;
         tokenStart = token.tokenStart;
@@ -39,7 +39,7 @@ namespace scanpp {
     }
 
     std::string sscanner::getLast() {
-        Token token = findPrev(_size);
+        internal::Token token = findPrev(_size);
 
         curPos = token.tokenStart;
         tokenStart = token.tokenStart;
@@ -65,7 +65,7 @@ namespace scanpp {
             return token;
         }
 
-        Token token = findPrev(curPos);
+        internal::Token token = findPrev(curPos);
         curPos = token.tokenStart;
         tokenStart = token.tokenStart;
         tokenEnd = token.tokenEnd;

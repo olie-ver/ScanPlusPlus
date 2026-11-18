@@ -142,10 +142,15 @@ namespace scanpp {
             std::string peekPrev();
 
         private:
-            long long curPos;
-
             std::reference_wrapper<std::istream> stream;
             std::string buffer;
+
+            bool readForward = true;
+
+            size_t tokenStart = 0;
+            size_t tokenEnd = 0;
+
+            long long curPos;
     };
 }
 

@@ -6,7 +6,7 @@
 
 namespace scanpp {
     std::string sscanner::getFirstLine() {
-        Line line = findNextLine(0);
+        internal::Line line = findNextLine(0);
 
         if (!line.valid) {
             return "";
@@ -25,7 +25,7 @@ namespace scanpp {
     }
 
     std::string sscanner::getLastLine() {
-        Line line;
+        internal::Line line;
 
         // A trailing newline creates a final empty line.
         if (_size > 0 && buffer[_size - 1] == '\n') {
@@ -66,7 +66,7 @@ namespace scanpp {
             return "";
         }
 
-        Line line = nextLine.valid
+        internal::Line line = nextLine.valid
             ? std::move(nextLine)
             : findNextLine(from);
 
@@ -95,7 +95,7 @@ namespace scanpp {
 
         const bool wasReadingForward = readForward;
 
-        Line line = prevLine.valid
+        internal::Line line = prevLine.valid
             ? std::move(prevLine)
             : findPrevLine(tokenStart);
 

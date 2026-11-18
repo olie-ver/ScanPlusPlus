@@ -1,8 +1,8 @@
 #include "../../include/sscanner.hpp"
 
 namespace scanpp {
-    sscanner::Token sscanner::findNext(long long from) {
-        Token token;
+    scanpp::internal::Token sscanner::findNext(long long from) {
+        internal::Token token;
         readForward = true;
 
         if (from >= _size - 1) {
@@ -31,8 +31,8 @@ namespace scanpp {
         return token;
     }
 
-    sscanner::Token sscanner::findPrev(long long from) {
-        Token token;
+    scanpp::internal::Token sscanner::findPrev(long long from) {
+        internal::Token token;
         readForward = false;
 
         from--;

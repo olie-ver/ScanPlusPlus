@@ -1,13 +1,10 @@
 #include "../../include/sscanner.hpp"
 
-#include <cassert>
 #include <iostream>
 
-//If findNextLine and findPrevLine work, then so will hasNextLine, hasPrevLine, getFirstLine, getNextLine, getLastLine, and getPrevLine
-
 namespace scanpp {
-    sscanner::Line sscanner::findNextLine(long long from) {
-        Line line;
+    scanpp::internal::Line sscanner::findNextLine(long long from) {
+        internal::Line line;
 
         if (from < 0) {
             from = 0;
@@ -46,8 +43,8 @@ namespace scanpp {
         return line;
     }
 
-    sscanner::Line sscanner::findPrevLine(long long from) {
-        Line line;
+    scanpp::internal::Line sscanner::findPrevLine(long long from) {
+        internal::Line line;
 
         if (from <= 0) {
             return line;
