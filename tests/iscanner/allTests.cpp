@@ -6,6 +6,7 @@
 #include "getPrev.hpp"
 #include "mixGet.hpp"
 #include "getFirstLast.hpp"
+#include "peekToken.hpp"
 
 S_TEST(
     SEQ(iscanner, getNext), //getNext.hpp
@@ -22,4 +23,5 @@ S_TEST(
     SEQ(iscanner, mixGetNextPrev_InMiddleOfToken), //utility.hpp
     SEQ(iscanner, getFirst), //getFirstLast.hpp
     SEQ(iscanner, getLast), //getFirstLast.hpp
+    SEQ(iscanner, peekFirst), //peekToken.hpp
 );

@@ -37,3 +37,5 @@ SECOND!!!
 FIRST_TOKEN                                         #getLast();
 SECOND_TOKEN 
 LAST_TOKEN
+Peek_First                                          #peekFirst();
+Second
