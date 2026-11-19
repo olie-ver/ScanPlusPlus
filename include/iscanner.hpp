@@ -3,6 +3,8 @@
 #ifndef SCANPP_INPUT_SCANNER
 #define SCANPP_INPUT_SCANNER
 
+#include "internal/data_structs.hpp"
+
 #include <istream>
 #include <ios>
 #include <string>
@@ -20,12 +22,16 @@ namespace scanpp {
 
             void clear();
 
-            bool hasNext();
+            //Doesn't make sense to have a swap method since this should only be used with std::cin
+            // void swap(std::istream& stream);
 
+            bool hasNext();
             bool hasPrev();
 
-            bool hasNextLine();
-            bool hasPrevLine();
+            //Doesn't make sense to have hasNext/PrevLine methods because every input is separated by the new line character
+            //  so ergo, having a next or prev by definition means that you have a next or previous line
+            // bool hasNextLine();
+            // bool hasPrevLine();
 
             std::string getFirstLine();
             std::string getNextLine();

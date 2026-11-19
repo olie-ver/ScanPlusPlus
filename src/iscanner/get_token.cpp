@@ -4,24 +4,55 @@
 #include <iostream>
 
 namespace scanpp {
+    std::string iscanner::getFirst() {
+        std::string token;
+
+        readForward = true;
+
+        tokenStart = 0;
+        curPos = 0;
+        
+        while (curPos < buffer.size() && !std::iswspace(buffer[curPos])) {
+            token.push_back(buffer[curPos]);
+            curPos++;
+        }
+
+        // std::cout << "BUFFER: " << buffer << std::endl;
+
+        tokenEnd = curPos;
+
+        return token;
+    }
+
     std::string iscanner::getNext() {
         std::string token;
 
         if (curPos < buffer.size()) {
+            if (!readForward) {
+                curPos = tokenEnd;
+            }
+
             long long from = curPos;
             while (from > 0 && !std::iswspace(buffer[from])) {
                 from--;
             }
 
-            while (from < buffer.size() && std::iswspace(buffer[from])) {
+            if (std::iswspace(buffer[from])) {
                 from++;
             }
+
+            tokenStart = from;
 
             while (from < buffer.size() && !std::iswspace(buffer[from])) {
                 token.push_back(buffer[from]);
                 from++;
             }
-            curPos = from;
+
+            // std::cout << "READ FROM BUFFER TOKEN END: " << from << std::endl;
+            // std::cout << "CHAR AT BUFFER[TOKEN END]: \"" << buffer[from] << "\"" << std::endl;
+
+            tokenEnd = from;
+            curPos = from + 1;
         } else {
             stream.get() >> token;
             stream.get().clear();
@@ -30,8 +61,22 @@ namespace scanpp {
             buffer.append(token);
             buffer.push_back('\n');
 
-            curPos = buffer.size();
+            tokenStart = curPos;
+
+            while (tokenStart < buffer.size() && std::iswspace(buffer[tokenStart])) {
+                tokenStart++;
+            }
+
+            tokenEnd = buffer.size();
+            curPos = tokenEnd;
         }
+
+        readForward = true;
+
+        // std::cout << buffer << std::endl;
+        // std::cout << "TOKEN START: " << tokenStart << std::endl;
+        // std::cout << "TOKEN END: " << tokenEnd << std::endl;
+        // std::cout << "TOKEN GOT: " << token << std::endl;
 
         return token;
     }
@@ -39,17 +84,75 @@ namespace scanpp {
     std::string iscanner::getPrev() {
         std::string token;
 
+        if (readForward) {
+            curPos = tokenStart;
+        }
+
         long long from = curPos;
 
-        while (from - 1 > 0 && !std::iswspace(buffer[from - 1])) {
+        if (from != 0) {
+            from--;
+        } else {
+            curPos = 0;
+            tokenStart = 0;
+            tokenEnd = 0;
+
+            readForward = false;
+            return "";
+        }
+
+        while (from - 1 >= 0 && !std::iswspace(buffer[from - 1])) {
             from--;
         }
 
+        tokenStart = from;
         curPos = from;
 
         while (from < buffer.size() && !std::iswspace(buffer[from])) {
             token.push_back(buffer[from]);
             from++;
+        }
+
+        tokenEnd = from;
+
+        readForward = false;
+
+        // std::cout << buffer << std::endl;
+
+        // std::cout << "TOKEN START: " << tokenStart << std::endl;
+        // std::cout << "TOKEN END: " << tokenEnd << std::endl;
+        // std::cout << "TOKEN GOT: " << token << std::endl;
+
+        return token;
+    }
+
+    std::string iscanner::getLast() {
+        std::string token;
+
+        readForward = false;
+
+        curPos = buffer.size() - 2;
+        tokenEnd = buffer.size();
+
+        if (curPos <= 0) {
+            return "";
+        }
+
+        while (curPos > 0 && !std::iswspace(buffer[curPos])) {
+            curPos--;
+        }
+
+        if (std::iswspace(buffer[curPos])) {
+            curPos++;
+        }
+
+        tokenStart = curPos;
+
+        long long start = curPos;
+
+        while (start < buffer.size() - 1) {
+            token.push_back(buffer[start]);
+            start++;
         }
 
         return token;

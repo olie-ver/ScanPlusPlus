@@ -18,8 +18,8 @@ namespace scanpp {
         }
 
         curPos = std::clamp(seekTo, static_cast<long long>(0), static_cast<long long>(buffer.size()));
-        // tokenStart = curPos;
-        // tokenEnd = curPos;
+        tokenStart = curPos;
+        tokenEnd = curPos;
 
         // readForward = true; //Not sure if I should reset it to true every time you seek
 
@@ -39,6 +39,7 @@ namespace scanpp {
     }
 
     void iscanner::clear() {
+        curPos = 0;
         buffer.clear();
         stream.get().clear();
     }

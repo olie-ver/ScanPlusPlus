@@ -2,9 +2,24 @@
 
 #include "utility.hpp"
 #include "getNext.hpp"
+#include "hasToken.hpp"
+#include "getPrev.hpp"
+#include "mixGet.hpp"
+#include "getFirstLast.hpp"
 
 S_TEST(
     SEQ(iscanner, getNext), //getNext.hpp
-    SEQ(iscanner, seekg), //utility.hpp
     SEQ(iscanner, getNext_seekToBeginning), //getNext.hpp
+    SEQ(iscanner, seekg), //utility.hpp
+    SEQ(iscanner, clear), //utility.hpp
+    SEQ(iscanner, hasNext), //hasToken.hpp
+    SEQ(iscanner, hasPrev), //hasToken.hpp
+    SEQ(iscanner, getPrev), //getPrev.hpp
+    SEQ(iscanner, getNext_PrevMix), //mixGet.hpp
+    SEQ(iscanner, getPrev_NextMix), //mixGet.hpp
+    SEQ(iscanner, getNextInMiddleOfToken), //utility.hpp
+    SEQ(iscanner, getPrevInMiddleOfToken), //utility.hpp
+    SEQ(iscanner, mixGetNextPrev_InMiddleOfToken), //utility.hpp
+    SEQ(iscanner, getFirst), //getFirstLast.hpp
+    SEQ(iscanner, getLast), //getFirstLast.hpp
 );

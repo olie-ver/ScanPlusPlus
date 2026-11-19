@@ -1,6 +1,39 @@
-Hi there
+Hi there                #getNext()
 My name is Jeff
 And I need a job!
-Hi there
-My name is Jeff
-And I need a job!
+Ok                      #seekg()
+So
+Bob
+I love My Little Pony   #clear()
+Ignore the fact that
+I'm almost 20 years old
+Okie dokie lokie        #hasNext()
+mameemamow              #hasPrev()
+Everyone                #getPrev()
+Here                    
+Is
+All
+The 
+Same
+Playing                 #getNext_PrevMix()
+Their
+Own
+Little
+Games
+Everyone                #getPrev_NextMix()
+Here
+Has
+Their
+Own
+Role
+1_hippopotomonstrosesquippedaliophobia                #getNextInMiddleOfToken()
+2_meowwwwww
+3_hippopotomonstrosesquippedaliophobia                #getPrevInMiddleOfToken()
+4_meowwwwww
+5_hippopotomonstrosesquippedaliophobia                #mixGetNextPrev_InMiddleOfToken()
+6_meowwwwww
+FIRST!!!                                            #getFirst();
+SECOND!!!
+FIRST_TOKEN                                         #getLast();
+SECOND_TOKEN 
+LAST_TOKEN
