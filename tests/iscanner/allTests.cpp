@@ -24,4 +24,8 @@ S_TEST(
     SEQ(iscanner, getFirst), //getFirstLast.hpp
     SEQ(iscanner, getLast), //getFirstLast.hpp
     SEQ(iscanner, peekFirst), //peekToken.hpp
+    SEQ(iscanner, peekNext), //peekToken.hpp
+    SEQ(iscanner, peekLast), //peekToken.hpp
+    SEQ(iscanner, peekPrev), //peekToken.hpp
+    SEQ(iscanner, peekPrev_NextMix), //peekToken.hpp
 );

@@ -23,8 +23,8 @@ namespace scanpp {
 
         // readForward = true; //Not sure if I should reset it to true every time you seek
 
-        // next.clear();
-        // prev.clear();
+        next.clear();
+        prev.clear();
 
         // nextLine.invalidate();
         // prevLine.invalidate();
@@ -42,5 +42,8 @@ namespace scanpp {
         curPos = 0;
         buffer.clear();
         stream.get().clear();
+        
+        next.clear();
+        prev.clear();
     }
 }

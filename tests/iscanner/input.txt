@@ -32,10 +32,26 @@ Role
 4_meowwwwww
 5_hippopotomonstrosesquippedaliophobia                #mixGetNextPrev_InMiddleOfToken()
 6_meowwwwww
-FIRST!!!                                            #getFirst();
+FIRST!!!                                            #getFirst()
 SECOND!!!
-FIRST_TOKEN                                         #getLast();
+FIRST_TOKEN                                         #getLast()
 SECOND_TOKEN 
 LAST_TOKEN
-Peek_First                                          #peekFirst();
+Peek_First                                          #peekFirst()
 Second
+Peek_Next                                           #peekNext()
+Peek_Second
+lollapalooza                                        #peekLast()
+totes
+pawn                                                #peekPrev()
+knight
+rook
+bishop
+king 
+queen
+1                                                   #peekPrev_NextMix()
+2
+3
+4
+5
+6

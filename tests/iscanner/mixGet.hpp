@@ -34,22 +34,22 @@ TEST(iscanner, getNext_PrevMix) {
 TEST(iscanner, getPrev_NextMix) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getNext(), "Everyone");
-    ASSERT_EQ(scanner.getNext(), "Here");
-    ASSERT_EQ(scanner.getNext(), "Has");
-    ASSERT_EQ(scanner.getNext(), "Their");
-    ASSERT_EQ(scanner.getNext(), "Own");
-    ASSERT_EQ(scanner.getNext(), "Role");
+    ASSERT_EQ(scanner.getNext(), "Everyone"); //1
+    ASSERT_EQ(scanner.getNext(), "Here"); //2
+    ASSERT_EQ(scanner.getNext(), "Has"); //3 
+    ASSERT_EQ(scanner.getNext(), "Their"); //4
+    ASSERT_EQ(scanner.getNext(), "Own"); //5
+    ASSERT_EQ(scanner.getNext(), "Role"); //6
 
-    ASSERT_EQ(scanner.getPrev(), "Own");
-    ASSERT_EQ(scanner.getNext(), "Role");
+    ASSERT_EQ(scanner.getPrev(), "Own"); //5
+    ASSERT_EQ(scanner.getNext(), "Role"); //6
 
-    ASSERT_EQ(scanner.getPrev(), "Own");
-    ASSERT_EQ(scanner.getPrev(), "Their");
-    ASSERT_EQ(scanner.getPrev(), "Has");
-    ASSERT_EQ(scanner.getNext(), "Their");
-    ASSERT_EQ(scanner.getNext(), "Own");
-    ASSERT_EQ(scanner.getNext(), "Role");
+    ASSERT_EQ(scanner.getPrev(), "Own"); //5
+    ASSERT_EQ(scanner.getPrev(), "Their"); //4
+    ASSERT_EQ(scanner.getPrev(), "Has"); //3
+    ASSERT_EQ(scanner.getNext(), "Their"); //4
+    ASSERT_EQ(scanner.getNext(), "Own"); //5
+    ASSERT_EQ(scanner.getNext(), "Role"); //6
 
     scanner.seekg(1, std::ios::beg);
     ASSERT_EQ(scanner.getNext(), "Everyone");

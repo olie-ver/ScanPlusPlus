@@ -11,6 +11,9 @@ namespace scanpp {
 
         tokenStart = 0;
         curPos = 0;
+
+        prev.clear();
+        next.clear();
         
         while (curPos < buffer.size() && !std::iswspace(buffer[curPos])) {
             token.push_back(buffer[curPos]);
@@ -26,6 +29,20 @@ namespace scanpp {
 
     std::string iscanner::getNext() {
         std::string token;
+
+        if (!next.empty()) {
+            tokenStart = next.tokenStart;
+            tokenEnd = next.tokenEnd;
+            token = std::move(next.token);
+            next.clear();
+            prev.clear();
+
+            readForward = true;
+
+            curPos = next.tokenEnd;
+
+            return token;
+        }
 
         if (curPos < buffer.size()) {
             if (!readForward) {
@@ -78,11 +95,28 @@ namespace scanpp {
         // std::cout << "TOKEN END: " << tokenEnd << std::endl;
         // std::cout << "TOKEN GOT: " << token << std::endl;
 
+        next.clear();
+        prev.clear();
+
         return token;
     }
 
     std::string iscanner::getPrev() {
         std::string token;
+
+        if (!prev.empty()) {
+            token = std::move(prev.token);
+            tokenStart = prev.tokenStart;
+            tokenEnd = prev.tokenEnd;
+            curPos = prev.tokenStart;
+
+            prev.clear();
+            next.clear();
+
+            readForward = false;
+
+            return token;
+        }
 
         if (readForward) {
             curPos = tokenStart;
@@ -123,6 +157,9 @@ namespace scanpp {
         // std::cout << "TOKEN END: " << tokenEnd << std::endl;
         // std::cout << "TOKEN GOT: " << token << std::endl;
 
+        next.clear();
+        prev.clear();
+
         return token;
     }
 
@@ -133,6 +170,9 @@ namespace scanpp {
 
         curPos = buffer.size() - 2;
         tokenEnd = buffer.size();
+
+        prev.clear();
+        next.clear();
 
         if (curPos <= 0) {
             return "";
@@ -154,6 +194,8 @@ namespace scanpp {
             token.push_back(buffer[start]);
             start++;
         }
+
+        tokenEnd = buffer.size();
 
         return token;
     }

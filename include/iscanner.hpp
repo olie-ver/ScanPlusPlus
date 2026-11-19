@@ -64,7 +64,6 @@ namespace scanpp {
             std::optional<unsigned char> getPrevUChar();
             std::optional<unsigned char> getLastUChar();
 
-
             bool hasNextShort(int base = 0);
             bool hasPrevShort(int base = 0);
 
@@ -157,6 +156,9 @@ namespace scanpp {
             size_t tokenEnd = 0;
 
             long long curPos;
+
+            internal::Token next;
+            internal::Token prev;
     };
 }
 
