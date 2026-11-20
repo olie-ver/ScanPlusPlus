@@ -23,6 +23,7 @@
 TEST(iscanner, peekFirst) {
     scanner.clear();
 
+    ASSERT_EQ(scanner.peekFirst(), "");
     ASSERT_EQ(scanner.getNext(), "Peek_First");
     ASSERT_EQ(scanner.getNext(), "Second");
     ASSERT_EQ(scanner.tellg(), 18);
