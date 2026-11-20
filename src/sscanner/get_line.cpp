@@ -21,7 +21,7 @@ namespace scanpp {
         nextLine.invalidate();
         prevLine.invalidate();
 
-        return std::move(line.line);
+        return line.line;
     }
 
     std::string sscanner::getLastLine() {
@@ -51,7 +51,7 @@ namespace scanpp {
         nextLine.invalidate();
         prevLine.invalidate();
 
-        return std::move(line.line);
+        return line.line;
     }
 
     std::string sscanner::getNextLine() {
@@ -120,6 +120,6 @@ namespace scanpp {
         nextLine.invalidate();
         prevLine.invalidate();
 
-        return std::move(line.line);
+        return line.line;
     }
 }

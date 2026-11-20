@@ -147,6 +147,9 @@ namespace scanpp {
             std::string peekPrev();
 
         private:
+            internal::Token findNext(long long from);
+            internal::Token findPrev(long long from);
+
             std::reference_wrapper<std::istream> stream;
             std::string buffer;
 

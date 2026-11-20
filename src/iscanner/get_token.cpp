@@ -5,198 +5,103 @@
 
 namespace scanpp {
     std::string iscanner::getFirst() {
-        std::string token;
+        internal::Token token;
 
-        readForward = true;
+        int from = 0;
 
-        tokenStart = 0;
-        curPos = 0;
+        if (buffer.empty()) {
+            from = -1;
+        }
+
+        token = findNext(from);
+
+        tokenStart = token.tokenStart;
+        tokenEnd = token.tokenEnd;
+        curPos = token.tokenEnd;
 
         prev.clear();
         next.clear();
+
+        return token.token;
+
+        // std::string token;
+
+        // readForward = true;
+
+        // tokenStart = 0;
+        // curPos = 0;
+
+        // prev.clear();
+        // next.clear();
         
-        while (curPos < buffer.size() && !std::iswspace(buffer[curPos])) {
-            token.push_back(buffer[curPos]);
-            curPos++;
-        }
+        // while (curPos < buffer.size() && !std::iswspace(buffer[curPos])) {
+        //     token.push_back(buffer[curPos]);
+        //     curPos++;
+        // }
 
-        // std::cout << "BUFFER: " << buffer << std::endl;
+        // // std::cout << "BUFFER: " << buffer << std::endl;
 
-        tokenEnd = curPos;
+        // tokenEnd = curPos;
 
-        return token;
+        // return token;
     }
 
     std::string iscanner::getNext() {
-        std::string token;
+        internal::Token token;
 
         if (!next.empty()) {
-            tokenStart = next.tokenStart;
-            tokenEnd = next.tokenEnd;
-            token = std::move(next.token);
-            next.clear();
-            prev.clear();
-
-            readForward = true;
-
-            curPos = next.tokenEnd;
-
-            return token;
-        }
-
-        if (curPos < buffer.size()) {
+            token = std::move(next);
+        } else {
             if (!readForward) {
                 curPos = tokenEnd;
             }
 
-            long long from = curPos;
-            while (from > 0 && !std::iswspace(buffer[from])) {
-                from--;
-            }
-
-            if (std::iswspace(buffer[from])) {
-                from++;
-            }
-
-            tokenStart = from;
-
-            while (from < buffer.size() && !std::iswspace(buffer[from])) {
-                token.push_back(buffer[from]);
-                from++;
-            }
-
-            // std::cout << "READ FROM BUFFER TOKEN END: " << from << std::endl;
-            // std::cout << "CHAR AT BUFFER[TOKEN END]: \"" << buffer[from] << "\"" << std::endl;
-
-            tokenEnd = from;
-            curPos = from + 1;
-        } else {
-            stream.get() >> token;
-            stream.get().clear();
-            stream.get().ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
-            buffer.append(token);
-            buffer.push_back('\n');
-
-            tokenStart = curPos;
-
-            while (tokenStart < buffer.size() && std::iswspace(buffer[tokenStart])) {
-                tokenStart++;
-            }
-
-            tokenEnd = buffer.size();
-            curPos = tokenEnd;
+            token = findNext(curPos);
         }
 
-        readForward = true;
-
-        // std::cout << buffer << std::endl;
-        // std::cout << "TOKEN START: " << tokenStart << std::endl;
-        // std::cout << "TOKEN END: " << tokenEnd << std::endl;
-        // std::cout << "TOKEN GOT: " << token << std::endl;
+        tokenStart = token.tokenStart;
+        tokenEnd = token.tokenEnd;
+        curPos = token.tokenEnd;
 
         next.clear();
         prev.clear();
-
-        return token;
+        
+        return token.token;
     }
 
     std::string iscanner::getPrev() {
-        std::string token;
+        internal::Token token;
 
         if (!prev.empty()) {
-            token = std::move(prev.token);
-            tokenStart = prev.tokenStart;
-            tokenEnd = prev.tokenEnd;
-            curPos = prev.tokenStart;
-
-            prev.clear();
-            next.clear();
-
-            readForward = false;
-
-            return token;
-        }
-
-        if (readForward) {
-            curPos = tokenStart;
-        }
-
-        long long from = curPos;
-
-        if (from != 0) {
-            from--;
+            token = std::move(prev);
         } else {
-            curPos = 0;
-            tokenStart = 0;
-            tokenEnd = 0;
+            if (readForward) {
+                curPos = tokenStart;
+            }
 
-            readForward = false;
-            return "";
+            token = findPrev(curPos);
         }
 
-        while (from - 1 >= 0 && !std::iswspace(buffer[from - 1])) {
-            from--;
-        }
-
-        tokenStart = from;
-        curPos = from;
-
-        while (from < buffer.size() && !std::iswspace(buffer[from])) {
-            token.push_back(buffer[from]);
-            from++;
-        }
-
-        tokenEnd = from;
-
-        readForward = false;
-
-        // std::cout << buffer << std::endl;
-
-        // std::cout << "TOKEN START: " << tokenStart << std::endl;
-        // std::cout << "TOKEN END: " << tokenEnd << std::endl;
-        // std::cout << "TOKEN GOT: " << token << std::endl;
+        curPos = token.tokenStart;
+        tokenStart = token.tokenStart;
+        tokenEnd = token.tokenEnd;
 
         next.clear();
         prev.clear();
 
-        return token;
+        return token.token;
     }
 
     std::string iscanner::getLast() {
-        std::string token;
+        internal::Token token = findPrev(buffer.size() - 2);
 
-        readForward = false;
-
-        curPos = buffer.size() - 2;
-        tokenEnd = buffer.size();
+        curPos = token.tokenStart;
+        tokenStart = token.tokenStart;
+        tokenEnd = token.tokenEnd;
 
         prev.clear();
         next.clear();
 
-        if (curPos <= 0) {
-            return "";
-        }
-
-        while (curPos > 0 && !std::iswspace(buffer[curPos])) {
-            curPos--;
-        }
-
-        if (std::iswspace(buffer[curPos])) {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-
-        long long start = curPos;
-
-        while (start < buffer.size() - 1) {
-            token.push_back(buffer[start]);
-            start++;
-        }
-
-        tokenEnd = buffer.size();
-
-        return token;
+        return token.token;
     }
 }
