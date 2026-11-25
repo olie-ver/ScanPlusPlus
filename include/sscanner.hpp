@@ -73,7 +73,6 @@ namespace scanpp {
             std::optional<unsigned char> getPrevUChar();
             std::optional<unsigned char> getLastUChar();
 
-
             bool hasNextShort(int base = 0);
             bool hasPrevShort(int base = 0);
 
