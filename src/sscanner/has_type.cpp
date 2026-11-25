@@ -1,4 +1,5 @@
 #include "../../include/sscanner.hpp"
+#include "../../include/internal/check_type.hpp"
 
 #include <limits.h>
 
@@ -41,7 +42,7 @@ namespace scanpp {
         }
 
         std::string token = next.token;
-        return isBool(token).first;
+        return internal::isBool(token).first;
     }
 
     bool sscanner::hasPrevBool() {
@@ -50,7 +51,8 @@ namespace scanpp {
         }
 
         std::string token = prev.token;
-        return isBool(token).first;
+
+        return internal::isBool(token).first;
     }
 
     bool sscanner::hasNextShort(int base) {
@@ -58,7 +60,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<long> val = internal::parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
             return std::stol(str, pos, base);
         });
 
@@ -70,7 +72,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<long> val = internal::parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stol(str, pos, base);
         });
 
@@ -82,7 +84,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
             return std::stoul(str, pos, base);
         });
 
@@ -94,7 +96,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stoul(str, pos, base);
         });
 
@@ -106,7 +108,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<int> val = parseToken<int>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<int> val = internal::parseToken<int>(next.token, [base](const auto& str, size_t* pos) {
             return std::stoi(str, pos, base);
         });
 
@@ -118,7 +120,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<int> val = parseToken<int>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<int> val = internal::parseToken<int>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stoi(str, pos, base);
         });
 
@@ -130,7 +132,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
             return std::stoul(str, pos, base);
         });
 
@@ -146,7 +148,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stoul(str, pos, base);
         });
 
@@ -162,7 +164,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<long> val = internal::parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
             return std::stol(str, pos, base);
         });
 
@@ -174,7 +176,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<long> val = internal::parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stol(str, pos, base);
         });
 
@@ -190,7 +192,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
             return std::stoul(str, pos, base);
         });
 
@@ -206,7 +208,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stoul(str, pos, base);
         });
 
@@ -218,7 +220,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long long> val = parseToken<long long>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<long long> val = internal::parseToken<long long>(next.token, [base](const auto& str, size_t* pos) {
             return std::stoll(str, pos, base);
         });
 
@@ -230,7 +232,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long long> val = parseToken<long long>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<long long> val = internal::parseToken<long long>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stoll(str, pos, base);
         });
 
@@ -246,7 +248,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long long> val = parseToken<unsigned long long>(next.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long long> val = internal::parseToken<unsigned long long>(next.token, [base](const auto& str, size_t* pos) {
             return std::stoull(str, pos, base);
         });
 
@@ -262,7 +264,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long long> val = parseToken<unsigned long long>(prev.token, [base](const auto& str, size_t* pos) {
+        std::optional<unsigned long long> val = internal::parseToken<unsigned long long>(prev.token, [base](const auto& str, size_t* pos) {
             return std::stoull(str, pos, base);
         });
 
@@ -274,7 +276,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<float> val = parseToken<float>(next.token, [](const auto& str, size_t* pos) {
+        std::optional<float> val = internal::parseToken<float>(next.token, [](const auto& str, size_t* pos) {
             return std::stof(str, pos);
         });
 
@@ -286,7 +288,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<float> val = parseToken<float>(prev.token, [](const auto& str, size_t* pos) {
+        std::optional<float> val = internal::parseToken<float>(prev.token, [](const auto& str, size_t* pos) {
             return std::stof(str, pos);
         });
 
@@ -298,7 +300,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<double> val = parseToken<double>(next.token, [](const auto& str, size_t* pos) {
+        std::optional<double> val = internal::parseToken<double>(next.token, [](const auto& str, size_t* pos) {
             return std::stod(str, pos);
         });
 
@@ -310,7 +312,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<double> val = parseToken<double>(prev.token, [](const auto& str, size_t* pos) {
+        std::optional<double> val = internal::parseToken<double>(prev.token, [](const auto& str, size_t* pos) {
             return std::stod(str, pos);
         });
 
@@ -322,7 +324,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long double> val = parseToken<long double>(next.token, [](const auto& str, size_t* pos) {
+        std::optional<long double> val = internal::parseToken<long double>(next.token, [](const auto& str, size_t* pos) {
             return std::stold(str, pos);
         });
 
@@ -334,7 +336,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long double> val = parseToken<long double>(prev.token, [](const auto& str, size_t* pos) {
+        std::optional<long double> val = internal::parseToken<long double>(prev.token, [](const auto& str, size_t* pos) {
             return std::stold(str, pos);
         });
 

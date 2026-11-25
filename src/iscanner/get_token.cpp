@@ -23,27 +23,6 @@ namespace scanpp {
         next.clear();
 
         return token.token;
-
-        // std::string token;
-
-        // readForward = true;
-
-        // tokenStart = 0;
-        // curPos = 0;
-
-        // prev.clear();
-        // next.clear();
-        
-        // while (curPos < buffer.size() && !std::iswspace(buffer[curPos])) {
-        //     token.push_back(buffer[curPos]);
-        //     curPos++;
-        // }
-
-        // // std::cout << "BUFFER: " << buffer << std::endl;
-
-        // tokenEnd = curPos;
-
-        // return token;
     }
 
     std::string iscanner::getNext() {
