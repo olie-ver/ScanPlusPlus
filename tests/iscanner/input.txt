@@ -57,3 +57,66 @@ queen
 6
 Woohoo                                              #hasChar()
 a
+true                                                #hasBool()
+T
+F
+falSE
+1
+0
+1235
+-135
+notABool
+BUFFER
+shawty                                              #hasShort()
+-32768
+32767
+0
+-99999
+99999
+BUFFER
+ushorty                                             #hasUShort()
+-32768
+65535
+0
+-99999
+99999
+BUFFER
+inty                                                #hasInt()
+-2147483648 
+2147483647
+-9999999999
+9999999999
+BUFFER
+uinty                                                #hasUInt()
+-2147483648 
+4294967295
+-9999999999
+9999999999
+BUFFER
+longy                                                #hasLong()
+-9223372036854775808 
+9223372036854775807
+-9999999999999999999
+9999999999999999999
+BUFFER
+ulongy                                                #hasULong()
+-9223372036854775808 
+18446744073709551615
+-9999999999999999999
+99999999999999999999
+BUFFER
+floaty                                              #hasFloat()
+235.295
+4033.084
+34.93469
+BUFFER
+doubly                                              #hasDouble()
+9.2287681742749
+484705.88404289
+3474.1193464539
+BUFFER
+longdoubly                                          #hasLongDouble()
+9.2287681742749
+484705.88404289
+3474.1193464539
+BUFFER

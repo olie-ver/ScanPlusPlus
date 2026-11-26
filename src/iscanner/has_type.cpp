@@ -1,8 +1,6 @@
 #include "../../include/iscanner.hpp"
 #include "../../include/internal/check_type.hpp"
 
-#include <iostream>
-
 namespace scanpp {
     bool iscanner::hasFirstChar() {
         return buffer.size() > 0;
@@ -17,7 +15,6 @@ namespace scanpp {
     }
 
     bool iscanner::hasPrevChar() {
-        std::cout << "CURPOS: " << curPos << std::endl;
         return curPos > 1;
     }
 

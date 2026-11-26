@@ -14,6 +14,7 @@ TEST(scanner, mixGetLast_GetNext) {
     scanpp::sscanner scan1(str1);
     ASSERT_EQ(scan1.getLast(), "egestas.");
     ASSERT_EQ(scan1.getNext(), ""); 
+    ASSERT_EQ(scan1.getPrev(), "egestas.");
 }
 
 TEST(scanner, mixGetNext_GetPrev) {

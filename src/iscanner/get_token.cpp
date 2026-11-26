@@ -1,8 +1,5 @@
 #include "../../include/iscanner.hpp"
 
-#include <limits>
-#include <iostream>
-
 namespace scanpp {
     std::string iscanner::getFirst() {
         internal::Token token;

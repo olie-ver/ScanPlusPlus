@@ -1,7 +1,5 @@
 #include "../../include/iscanner.hpp"
 
-#include <iostream>
-
 namespace scanpp {
     std::string iscanner::peekFirst() {
         if (buffer.empty()) {
@@ -43,6 +41,10 @@ namespace scanpp {
 
         if (readForward) {
             from = tokenStart;
+        }
+
+        if (from == buffer.size()) {
+            from -= 2;
         }
 
         internal::Token token = findPrev(from);
