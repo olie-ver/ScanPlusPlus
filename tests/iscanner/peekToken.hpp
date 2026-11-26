@@ -31,6 +31,7 @@ TEST(iscanner, peekFirst) {
     ASSERT_EQ(scanner.tellg(), 18);
 }
 
+
 TEST(iscanner, peekNext) {
     scanner.clear();
 
@@ -61,6 +62,7 @@ TEST(iscanner, peekLast) {
     ASSERT_EQ(scanner.peekLast(), "totes");
     ASSERT_EQ(scanner.tellg(), 0);
 }
+
 
 TEST(iscanner, peekPrev) {
     scanner.clear();

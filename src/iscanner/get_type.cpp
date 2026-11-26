@@ -2,60 +2,6 @@
 #include "../../include/internal/check_type.hpp"
 
 namespace scanpp {
-    std::optional<bool> iscanner::getNextBool() {
-        if (!hasNext()) {
-            return std::nullopt;
-        }
-
-        if (next.empty()) {
-            next = findNext(curPos);
-        }
-
-        curPos = next.tokenEnd;
-        tokenEnd = next.tokenEnd;
-        tokenStart = next.tokenStart;
-
-        std::string token = next.token;
-
-        std::pair<bool, bool> val = internal::isBool(token);
-
-        next.clear();
-        prev.clear();
-
-        if (!val.first) {
-            return std::nullopt;
-        }
-
-        return val.second;
-    }
-
-    std::optional<bool> iscanner::getPrevBool() {
-        if (!hasPrev()) {
-            return std::nullopt;
-        }
-
-        if (prev.empty()) {
-            prev = findPrev(curPos);
-        }
-
-        curPos = prev.tokenEnd;
-        tokenEnd = prev.tokenEnd;
-        tokenStart = prev.tokenStart;
-
-        std::string token = prev.token;
-
-        std::pair<bool, bool> val = internal::isBool(token);
-
-        next.clear();
-        prev.clear();
-
-        if (!val.first) {
-            return std::nullopt;
-        }
-
-        return val.second;
-    }
-
     std::optional<char> iscanner::getFirstChar() {
         if (hasFirstChar()) {
             next.clear();
@@ -183,231 +129,285 @@ namespace scanpp {
         return std::nullopt;
     }
 
-    std::optional<short> iscanner::getNextShort(int base) {
-        if (!hasNext()) {
-            return std::nullopt;
-        } 
+    // std::optional<bool> iscanner::getNextBool() {
+    //     if (!hasNext()) {
+    //         return std::nullopt;
+    //     }
 
-        if (next.empty()) {
-            next = findNext(curPos);
-        }
+    //     if (next.empty()) {
+    //         next = findNext(curPos);
+    //     }
 
-        curPos = next.tokenEnd;
-        tokenEnd = next.tokenEnd;
-        tokenStart = next.tokenStart;
+    //     curPos = next.tokenEnd;
+    //     tokenEnd = next.tokenEnd;
+    //     tokenStart = next.tokenStart;
 
-        std::optional<long> val = internal::parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stol(str, pos, base);
-        });
+    //     std::string token = next.token;
 
-        next.clear();
-        prev.clear();
+    //     std::pair<bool, bool> val = internal::isBool(token);
 
-        if (val == std::nullopt || *val > SHRT_MAX || *val < SHRT_MIN) {
-            return std::nullopt;
-        }
+    //     next.clear();
+    //     prev.clear();
 
-        std::optional<short> retVal;
+    //     if (!val.first) {
+    //         return std::nullopt;
+    //     }
 
-        *retVal = static_cast<short>(*val);
+    //     return val.second;
+    // }
 
-        return retVal;
-    }
+    // std::optional<bool> iscanner::getPrevBool() {
+    //     if (!hasPrev()) {
+    //         return std::nullopt;
+    //     }
 
-    std::optional<short> iscanner::getPrevShort(int base) {
-        if (!hasPrev()) {
-            return std::nullopt;
-        }
+    //     if (prev.empty()) {
+    //         prev = findPrev(curPos);
+    //     }
 
-        if (prev.empty()) {
-            prev = findPrev(curPos);
-        }
+    //     curPos = prev.tokenEnd;
+    //     tokenEnd = prev.tokenEnd;
+    //     tokenStart = prev.tokenStart;
 
-        curPos = prev.tokenStart;
-        tokenStart = prev.tokenStart;
-        tokenEnd = prev.tokenEnd;
+    //     std::string token = prev.token;
 
-        std::optional<long> val = internal::parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stol(str, pos, base);
-        });
+    //     std::pair<bool, bool> val = internal::isBool(token);
 
-        next.clear();
-        prev.clear();
+    //     next.clear();
+    //     prev.clear();
 
-        if (val == std::nullopt || *val > SHRT_MAX || *val < SHRT_MIN) {
-            return std::nullopt;
-        }
+    //     if (!val.first) {
+    //         return std::nullopt;
+    //     }
 
-        std::optional<short> retVal;
+    //     return val.second;
+    // }
 
-        *retVal = static_cast<short>(*val);
-        return retVal;
-    }
+    // std::optional<short> iscanner::getNextShort(int base) {
+    //     if (!hasNext()) {
+    //         return std::nullopt;
+    //     } 
 
-    std::optional<unsigned short> iscanner::getNextUShort(int base) {
-        if (!hasNext()) {
-            return std::nullopt;
-        } 
+    //     if (next.empty()) {
+    //         next = findNext(curPos);
+    //     }
 
-        if (next.empty()) {
-            next = findNext(curPos);
-        }
+    //     curPos = next.tokenEnd;
+    //     tokenEnd = next.tokenEnd;
+    //     tokenStart = next.tokenStart;
 
-        curPos = next.tokenEnd;
-        tokenEnd = next.tokenEnd;
-        tokenStart = next.tokenStart;
+    //     std::optional<long> val = internal::parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
+    //         return std::stol(str, pos, base);
+    //     });
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
+    //     next.clear();
+    //     prev.clear();
 
-        next.clear();
-        prev.clear();
+    //     if (val == std::nullopt || *val > SHRT_MAX || *val < SHRT_MIN) {
+    //         return std::nullopt;
+    //     }
 
-        if (val == std::nullopt || *val > USHRT_MAX) {
-            return std::nullopt;
-        }
+    //     std::optional<short> retVal;
 
-        std::optional<unsigned short> retVal;
+    //     *retVal = static_cast<short>(*val);
 
-        *retVal = static_cast<unsigned short>(*val);
+    //     return retVal;
+    // }
 
-        return retVal;
-    }
+    // std::optional<short> iscanner::getPrevShort(int base) {
+    //     if (!hasPrev()) {
+    //         return std::nullopt;
+    //     }
 
-    std::optional<unsigned short> iscanner::getPrevUShort(int base) {
-        if (!hasPrev()) {
-            return std::nullopt;
-        }
+    //     if (prev.empty()) {
+    //         prev = findPrev(curPos);
+    //     }
 
-        if (prev.empty()) {
-            prev = findPrev(curPos);
-        }
+    //     curPos = prev.tokenStart;
+    //     tokenStart = prev.tokenStart;
+    //     tokenEnd = prev.tokenEnd;
 
-        curPos = prev.tokenStart;
-        tokenStart = prev.tokenStart;
-        tokenEnd = prev.tokenEnd;
+    //     std::optional<long> val = internal::parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
+    //         return std::stol(str, pos, base);
+    //     });
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
+    //     next.clear();
+    //     prev.clear();
 
-        next.clear();
-        prev.clear();
+    //     if (val == std::nullopt || *val > SHRT_MAX || *val < SHRT_MIN) {
+    //         return std::nullopt;
+    //     }
 
-        if (val == std::nullopt || *val > USHRT_MAX) {
-            return std::nullopt;
-        }
+    //     std::optional<short> retVal;
 
-        std::optional<unsigned short> retVal;
+    //     *retVal = static_cast<short>(*val);
+    //     return retVal;
+    // }
 
-        *retVal = static_cast<unsigned short>(*val);
-        return retVal;
-    }
+    // std::optional<unsigned short> iscanner::getNextUShort(int base) {
+    //     if (!hasNext()) {
+    //         return std::nullopt;
+    //     } 
 
-    std::optional<int> iscanner::getNextInt(int base) {
-        if (!hasNext()) {
-            return std::nullopt;
-        } 
+    //     if (next.empty()) {
+    //         next = findNext(curPos);
+    //     }
 
-        if (next.empty()) {
-            next = findNext(curPos);
-        }
+    //     curPos = next.tokenEnd;
+    //     tokenEnd = next.tokenEnd;
+    //     tokenStart = next.tokenStart;
 
-        curPos = next.tokenEnd;
-        tokenEnd = next.tokenEnd;
-        tokenStart = next.tokenStart;
+    //     std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
+    //         return std::stoul(str, pos, base);
+    //     });
 
-        std::optional<int> val = internal::parseToken<int>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoi(str, pos, base);
-        });
+    //     next.clear();
+    //     prev.clear();
 
-        next.clear();
-        prev.clear();
+    //     if (val == std::nullopt || *val > USHRT_MAX) {
+    //         return std::nullopt;
+    //     }
 
-        return val;
-    }
+    //     std::optional<unsigned short> retVal;
 
-    std::optional<int> iscanner::getPrevInt(int base) {
-        if (!hasPrev()) {
-            return std::nullopt;
-        }
+    //     *retVal = static_cast<unsigned short>(*val);
 
-        if (prev.empty()) {
-            prev = findPrev(curPos);
-        }
+    //     return retVal;
+    // }
 
-        curPos = prev.tokenStart;
-        tokenStart = prev.tokenStart;
-        tokenEnd = prev.tokenEnd;
+    // std::optional<unsigned short> iscanner::getPrevUShort(int base) {
+    //     if (!hasPrev()) {
+    //         return std::nullopt;
+    //     }
 
-        std::optional<int> val = internal::parseToken<int>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoi(str, pos, base);
-        });
+    //     if (prev.empty()) {
+    //         prev = findPrev(curPos);
+    //     }
 
-        next.clear();
-        prev.clear();
+    //     curPos = prev.tokenStart;
+    //     tokenStart = prev.tokenStart;
+    //     tokenEnd = prev.tokenEnd;
 
-        return val;
-    }
+    //     std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
+    //         return std::stoul(str, pos, base);
+    //     });
 
-    std::optional<unsigned int> iscanner::getNextUInt(int base) {
-        if (!hasNext()) {
-            return std::nullopt;
-        } 
+    //     next.clear();
+    //     prev.clear();
 
-        if (next.empty()) {
-            next = findNext(curPos);
-        }
+    //     if (val == std::nullopt || *val > USHRT_MAX) {
+    //         return std::nullopt;
+    //     }
 
-        curPos = next.tokenEnd;
-        tokenEnd = next.tokenEnd;
-        tokenStart = next.tokenStart;
+    //     std::optional<unsigned short> retVal;
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
+    //     *retVal = static_cast<unsigned short>(*val);
+    //     return retVal;
+    // }
 
-        next.clear();
-        prev.clear();
+    // std::optional<int> iscanner::getNextInt(int base) {
+    //     if (!hasNext()) {
+    //         return std::nullopt;
+    //     } 
 
-        if (val == std::nullopt || *val > UINT_MAX) {
-            return std::nullopt;
-        }
+    //     if (next.empty()) {
+    //         next = findNext(curPos);
+    //     }
 
-        std::optional<unsigned int> retVal;
-        *retVal = static_cast<unsigned int>(*val);
+    //     curPos = next.tokenEnd;
+    //     tokenEnd = next.tokenEnd;
+    //     tokenStart = next.tokenStart;
 
-        return retVal;
-    }
+    //     std::optional<int> val = internal::parseToken<int>(next.token, [base](const auto& str, size_t* pos) {
+    //         return std::stoi(str, pos, base);
+    //     });
 
-    std::optional<unsigned int> iscanner::getPrevUInt(int base) {
-        if (!hasPrev()) {
-            return std::nullopt;
-        }
+    //     next.clear();
+    //     prev.clear();
 
-        if (prev.empty()) {
-            prev = findPrev(curPos);
-        }
+    //     return val;
+    // }
 
-        curPos = prev.tokenStart;
-        tokenStart = prev.tokenStart;
-        tokenEnd = prev.tokenEnd;
+    // std::optional<int> iscanner::getPrevInt(int base) {
+    //     if (!hasPrev()) {
+    //         return std::nullopt;
+    //     }
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
+    //     if (prev.empty()) {
+    //         prev = findPrev(curPos);
+    //     }
 
-        next.clear();
-        prev.clear();
+    //     curPos = prev.tokenStart;
+    //     tokenStart = prev.tokenStart;
+    //     tokenEnd = prev.tokenEnd;
 
-        if (val == std::nullopt || *val > UINT_MAX) {
-            return std::nullopt;
-        }
+    //     std::optional<int> val = internal::parseToken<int>(prev.token, [base](const auto& str, size_t* pos) {
+    //         return std::stoi(str, pos, base);
+    //     });
 
-        std::optional<unsigned int> retVal;
-        *retVal = static_cast<unsigned int>(*val);
+    //     next.clear();
+    //     prev.clear();
 
-        return retVal;
-    }
+    //     return val;
+    // }
+
+    // std::optional<unsigned int> iscanner::getNextUInt(int base) {
+    //     if (!hasNext()) {
+    //         return std::nullopt;
+    //     } 
+
+    //     if (next.empty()) {
+    //         next = findNext(curPos);
+    //     }
+
+    //     curPos = next.tokenEnd;
+    //     tokenEnd = next.tokenEnd;
+    //     tokenStart = next.tokenStart;
+
+    //     std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
+    //         return std::stoul(str, pos, base);
+    //     });
+
+    //     next.clear();
+    //     prev.clear();
+
+    //     if (val == std::nullopt || *val > UINT_MAX) {
+    //         return std::nullopt;
+    //     }
+
+    //     std::optional<unsigned int> retVal;
+    //     *retVal = static_cast<unsigned int>(*val);
+
+    //     return retVal;
+    // }
+
+    // std::optional<unsigned int> iscanner::getPrevUInt(int base) {
+    //     if (!hasPrev()) {
+    //         return std::nullopt;
+    //     }
+
+    //     if (prev.empty()) {
+    //         prev = findPrev(curPos);
+    //     }
+
+    //     curPos = prev.tokenStart;
+    //     tokenStart = prev.tokenStart;
+    //     tokenEnd = prev.tokenEnd;
+
+    //     std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
+    //         return std::stoul(str, pos, base);
+    //     });
+
+    //     next.clear();
+    //     prev.clear();
+
+    //     if (val == std::nullopt || *val > UINT_MAX) {
+    //         return std::nullopt;
+    //     }
+
+    //     std::optional<unsigned int> retVal;
+    //     *retVal = static_cast<unsigned int>(*val);
+
+    //     return retVal;
+    // }
 }

@@ -4,6 +4,10 @@
 
 namespace scanpp {
     std::string iscanner::peekFirst() {
+        if (buffer.empty()) {
+            return "";
+        }
+
         internal::Token token = findNext(0);
 
         return token.token;
@@ -14,7 +18,13 @@ namespace scanpp {
             return next.token;
         }
 
-        internal::Token token = findNext(curPos);
+        size_t from = curPos;
+
+        if (!readForward) {
+            from = tokenEnd;
+        }
+
+        internal::Token token = findNext(from);
         next = std::move(token);
         return next.token;
     }
@@ -29,7 +39,13 @@ namespace scanpp {
             return prev.token;
         }
 
-        internal::Token token = findPrev(curPos);
+        size_t from = curPos;
+
+        if (readForward) {
+            from = tokenStart;
+        }
+
+        internal::Token token = findPrev(from);
         prev = std::move(token);
         return prev.token;
     }

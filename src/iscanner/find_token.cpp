@@ -1,5 +1,7 @@
 #include "../../include/iscanner.hpp"
 
+#include <iostream>
+
 namespace scanpp {
     internal::Token iscanner::findNext(long long from) {
         internal::Token token;
