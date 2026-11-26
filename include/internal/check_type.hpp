@@ -39,7 +39,7 @@ namespace scanpp::internal {
 
     template <typename T>
     requires requires (T val) { std::is_fundamental_v<T>; }
-    inline std::optional<T> getNextAs(const std::string& token, const size_t base = 0) {
+    inline std::optional<T> getAs(const std::string& token, const size_t base = 0) {
         if (typeid(T) == typeid(bool)) {
             size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
 

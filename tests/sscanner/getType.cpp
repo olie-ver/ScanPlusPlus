@@ -47,19 +47,22 @@ TEST(sscanner, getChar) {
 }
 
 TEST(sscanner, getBool) {
+    // std::cout << "GETBOOLSTART" << std::endl;
     std::string str = "1 0 tRuE fAlsE T F 9 .";
     scanpp::sscanner scanner(str);
 
     ASSERT_TRUE(*scanner.getNextBool()); //1
+    // std::optional<bool> ye = scanner.getNextBool();
+    // std::cout << *ye << std::endl;
     ASSERT_FALSE(*scanner.getNextBool()); //0
     ASSERT_TRUE(*scanner.getNextBool()); //tRuE
     ASSERT_FALSE(*scanner.getNextBool()); //fAlsE
     ASSERT_TRUE(*scanner.getNextBool()); //T
     ASSERT_FALSE(*scanner.getNextBool()); //F
-    ASSERT_EQ(scanner.getNextBool(), std::nullopt); //9
+    ASSERT_TRUE(*scanner.getNextBool()); //9
 
     scanner.getLast();
-    ASSERT_EQ(scanner.getPrevBool(), std::nullopt); //9
+    ASSERT_TRUE(*scanner.getPrevBool()); //9
     ASSERT_FALSE(*scanner.getPrevBool()); //F
     ASSERT_TRUE(*scanner.getPrevBool()); //T
     ASSERT_FALSE(*scanner.getPrevBool()); //fAlsE

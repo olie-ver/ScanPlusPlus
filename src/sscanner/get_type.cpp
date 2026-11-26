@@ -11,17 +11,12 @@ namespace scanpp {
         tokenEnd = next.tokenEnd;
         tokenStart = next.tokenStart;
 
-        std::string token = next.token;
-        std::pair<bool, bool> val = internal::isBool(token);
+        std::optional<bool> val = internal::getAs<bool>(next.token);
 
         next.clear();
         prev.clear();
 
-        if (!val.first) {
-            return std::nullopt;
-        }
-
-        return val.second;
+        return val;
     }
 
     std::optional<bool> sscanner::getPrevBool() {
@@ -33,17 +28,12 @@ namespace scanpp {
         tokenStart = prev.tokenStart;
         tokenEnd = prev.tokenEnd;
 
-        std::string token = prev.token;
-        std::pair<bool, bool> val = internal::isBool(token);
+        std::optional<bool> val = internal::getAs<bool>(prev.token);
 
         next.clear();
         prev.clear();
 
-        if (!val.first) {
-            return std::nullopt;
-        }
-
-        return val.second;
+        return val;
     }
 
     std::optional<char> sscanner::getFirstChar() {
