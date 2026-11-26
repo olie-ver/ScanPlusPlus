@@ -51,231 +51,231 @@ TEST(sscanner, getBool) {
     std::string str = "1 0 tRuE fAlsE T F 9 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(*scanner.getNextBool()); //1
-    // std::optional<bool> ye = scanner.getNextBool();
+    ASSERT_TRUE(*scanner.getNextAs<bool>()); //1
+    // std::optional<bool> ye = scanner.getNextAs<bool>();
     // std::cout << *ye << std::endl;
-    ASSERT_FALSE(*scanner.getNextBool()); //0
-    ASSERT_TRUE(*scanner.getNextBool()); //tRuE
-    ASSERT_FALSE(*scanner.getNextBool()); //fAlsE
-    ASSERT_TRUE(*scanner.getNextBool()); //T
-    ASSERT_FALSE(*scanner.getNextBool()); //F
-    ASSERT_TRUE(*scanner.getNextBool()); //9
+    ASSERT_FALSE(*scanner.getNextAs<bool>()); //0
+    ASSERT_TRUE(*scanner.getNextAs<bool>()); //tRuE
+    ASSERT_FALSE(*scanner.getNextAs<bool>()); //fAlsE
+    ASSERT_TRUE(*scanner.getNextAs<bool>()); //T
+    ASSERT_FALSE(*scanner.getNextAs<bool>()); //F
+    ASSERT_TRUE(*scanner.getNextAs<bool>()); //9
 
     scanner.getLast();
-    ASSERT_TRUE(*scanner.getPrevBool()); //9
-    ASSERT_FALSE(*scanner.getPrevBool()); //F
-    ASSERT_TRUE(*scanner.getPrevBool()); //T
-    ASSERT_FALSE(*scanner.getPrevBool()); //fAlsE
-    ASSERT_TRUE(*scanner.getPrevBool()); //tRuE
-    ASSERT_FALSE(*scanner.getPrevBool()); //0
-    ASSERT_TRUE(*scanner.getPrevBool()); //1
+    ASSERT_TRUE(*scanner.getPrevAs<bool>()); //9
+    ASSERT_FALSE(*scanner.getPrevAs<bool>()); //F
+    ASSERT_TRUE(*scanner.getPrevAs<bool>()); //T
+    ASSERT_FALSE(*scanner.getPrevAs<bool>()); //fAlsE
+    ASSERT_TRUE(*scanner.getPrevAs<bool>()); //tRuE
+    ASSERT_FALSE(*scanner.getPrevAs<bool>()); //0
+    ASSERT_TRUE(*scanner.getPrevAs<bool>()); //1
 }
 
 TEST(sscanner, getShort) {
     std::string str = "100 -99999 99999 3000";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextShort()); //100
-    ASSERT_EQ(*scanner.getNextShort(), 100);
-    ASSERT_FALSE(scanner.hasNextShort()); //-99999
-    ASSERT_EQ(scanner.getNextShort(), std::nullopt);
-    ASSERT_FALSE(scanner.hasNextShort()); //9999
-    ASSERT_EQ(scanner.getNextShort(), std::nullopt);
-    ASSERT_TRUE(scanner.hasNextShort()); //3000
-    ASSERT_EQ(*scanner.getNextShort(), 3000);
+    ASSERT_TRUE(scanner.nextIs<short>()); //100
+    ASSERT_EQ(*scanner.getNextAs<short>(), 100);
+    ASSERT_FALSE(scanner.nextIs<short>()); //-99999
+    ASSERT_EQ(scanner.getNextAs<short>(), std::nullopt);
+    ASSERT_FALSE(scanner.nextIs<short>()); //9999
+    ASSERT_EQ(scanner.getNextAs<short>(), std::nullopt);
+    ASSERT_TRUE(scanner.nextIs<short>()); //3000
+    ASSERT_EQ(*scanner.getNextAs<short>(), 3000);
 
     std::string str2 = "100 -99999 99999 3000 .";
     scanner.swap(str2);
 
     scanner.getLast();
-    ASSERT_TRUE(scanner.hasPrevShort());
-    ASSERT_EQ(*scanner.getPrevShort(), 3000);
-    scanner.hasPrevShort();
-    ASSERT_EQ(scanner.getPrevShort(), std::nullopt);
-    scanner.hasPrevShort();
-    ASSERT_EQ(scanner.getPrevShort(), std::nullopt);
-    ASSERT_EQ(*scanner.getPrevShort(), 100);
+    ASSERT_TRUE(scanner.prevIs<short>());
+    ASSERT_EQ(*scanner.getPrevAs<short>(), 3000);
+    scanner.prevIs<short>();
+    ASSERT_EQ(scanner.getPrevAs<short>(), std::nullopt);
+    scanner.prevIs<short>();
+    ASSERT_EQ(scanner.getPrevAs<short>(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<short>(), 100);
 }
 
 TEST(sscanner, getUShort) {
     std::string str = "100 -99999 9999 -3000";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getNextUShort(), 100);
-    ASSERT_EQ(scanner.getNextUShort(), std::nullopt);
-    ASSERT_EQ(*scanner.getNextUShort(), 9999);
-    ASSERT_EQ(scanner.getNextUShort(), std::nullopt);
-    ASSERT_EQ(scanner.getNextUShort(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<unsigned short>(), 100);
+    ASSERT_EQ(scanner.getNextAs<unsigned short>(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<unsigned short>(), 9999);
+    ASSERT_EQ(scanner.getNextAs<unsigned short>(), std::nullopt);
+    ASSERT_EQ(scanner.getNextAs<unsigned short>(), std::nullopt);
 
     std::string str2 = "100 -99999 9999 -3000 .";
     scanner.swap(str2);
 
     scanner.getLast();
-    ASSERT_EQ(scanner.getPrevUShort(), std::nullopt);
-    ASSERT_EQ(*scanner.getPrevUShort(), 9999);
-    ASSERT_EQ(scanner.getPrevUShort(), std::nullopt);
-    ASSERT_EQ(*scanner.getPrevUShort(), 100);
-    ASSERT_EQ(scanner.getPrevUShort(), std::nullopt);
+    ASSERT_EQ(scanner.getPrevAs<unsigned short>(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned short>(), 9999);
+    ASSERT_EQ(scanner.getPrevAs<unsigned short>(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned short>(), 100);
+    ASSERT_EQ(scanner.getPrevAs<unsigned short>(), std::nullopt);
 }
 
 TEST(sscanner, getInt) {
     std::string str = "100 99999 -99999 99999999999 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getNextInt(), 100);
-    ASSERT_EQ(*scanner.getNextInt(), 99999);
-    ASSERT_EQ(*scanner.getNextInt(), -99999);
-    ASSERT_EQ(scanner.getNextInt(), std::nullopt);
-    ASSERT_EQ(scanner.getNextInt(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<int>(), 100);
+    ASSERT_EQ(*scanner.getNextAs<int>(), 99999);
+    ASSERT_EQ(*scanner.getNextAs<int>(), -99999);
+    ASSERT_EQ(scanner.getNextAs<int>(), std::nullopt);
+    ASSERT_EQ(scanner.getNextAs<int>(), std::nullopt);
 
     scanner.getLast();
-    ASSERT_EQ(scanner.getPrevInt(), std::nullopt);
-    ASSERT_EQ(*scanner.getPrevInt(), -99999);
-    ASSERT_EQ(*scanner.getPrevInt(), 99999);
-    ASSERT_EQ(*scanner.getPrevInt(), 100);
-    ASSERT_EQ(scanner.getPrevInt(), std::nullopt);
+    ASSERT_EQ(scanner.getPrevAs<int>(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<int>(), -99999);
+    ASSERT_EQ(*scanner.getPrevAs<int>(), 99999);
+    ASSERT_EQ(*scanner.getPrevAs<int>(), 100);
+    ASSERT_EQ(scanner.getPrevAs<int>(), std::nullopt);
 }
 
 TEST(sscanner, getUInt) {
     std::string str = "100 99999 -99999 99999999999 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getNextUInt(), 100);
-    ASSERT_EQ(*scanner.getNextUInt(), 99999);
-    ASSERT_EQ(scanner.getNextUInt(), std::nullopt);
-    ASSERT_EQ(scanner.getNextUInt(), std::nullopt);
-    ASSERT_EQ(scanner.getNextUInt(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<unsigned int>(), 100);
+    ASSERT_EQ(*scanner.getNextAs<unsigned int>(), 99999);
+    ASSERT_EQ(scanner.getNextAs<unsigned int>(), std::nullopt);
+    ASSERT_EQ(scanner.getNextAs<unsigned int>(), std::nullopt);
+    ASSERT_EQ(scanner.getNextAs<unsigned int>(), std::nullopt);
 
     scanner.getLast();
-    ASSERT_EQ(scanner.getPrevUInt(), std::nullopt);
-    ASSERT_EQ(scanner.getPrevUInt(), std::nullopt);
-    ASSERT_EQ(*scanner.getPrevUInt(), 99999);
-    ASSERT_EQ(*scanner.getPrevUInt(), 100);
-    ASSERT_EQ(scanner.getPrevUInt(), std::nullopt);
+    ASSERT_EQ(scanner.getPrevAs<unsigned int>(), std::nullopt);
+    ASSERT_EQ(scanner.getPrevAs<unsigned int>(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned int>(), 99999);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned int>(), 100);
+    ASSERT_EQ(scanner.getPrevAs<unsigned int>(), std::nullopt);
 }
 
 TEST(sscanner, getLong) {
     std::string str = "100 99999 -99999 99999999999 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getNextLong(), 100);
-    ASSERT_EQ(*scanner.getNextLong(), 99999);
-    ASSERT_EQ(*scanner.getNextLong(), -99999);
-    ASSERT_EQ(*scanner.getNextLong(), 99999999999);
-    ASSERT_EQ(scanner.getNextLong(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<long>(), 100);
+    ASSERT_EQ(*scanner.getNextAs<long>(), 99999);
+    ASSERT_EQ(*scanner.getNextAs<long>(), -99999);
+    ASSERT_EQ(*scanner.getNextAs<long>(), 99999999999);
+    ASSERT_EQ(scanner.getNextAs<long>(), std::nullopt);
 
     scanner.getLast();
-    ASSERT_EQ(*scanner.getPrevLong(), 99999999999);
-    ASSERT_EQ(*scanner.getPrevLong(), -99999);
-    ASSERT_EQ(*scanner.getPrevLong(), 99999);
-    ASSERT_EQ(*scanner.getPrevLong(), 100);
-    ASSERT_EQ(scanner.getPrevLong(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<long>(), 99999999999);
+    ASSERT_EQ(*scanner.getPrevAs<long>(), -99999);
+    ASSERT_EQ(*scanner.getPrevAs<long>(), 99999);
+    ASSERT_EQ(*scanner.getPrevAs<long>(), 100);
+    ASSERT_EQ(scanner.getPrevAs<long>(), std::nullopt);
 }
 
 TEST(sscanner, getULong) {
     std::string str = "100 99999 -99999 99999999999 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getNextULong(), 100);
-    ASSERT_EQ(*scanner.getNextULong(), 99999);
-    ASSERT_EQ(scanner.getNextULong(), std::nullopt);
-    ASSERT_EQ(*scanner.getNextULong(), 99999999999);
-    ASSERT_EQ(scanner.getNextULong(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<unsigned long>(), 100);
+    ASSERT_EQ(*scanner.getNextAs<unsigned long>(), 99999);
+    ASSERT_EQ(scanner.getNextAs<unsigned long>(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<unsigned long>(), 99999999999);
+    ASSERT_EQ(scanner.getNextAs<unsigned long>(), std::nullopt);
 
     scanner.getLast();
-    ASSERT_EQ(*scanner.getPrevULong(), 99999999999);
-    ASSERT_EQ(scanner.getPrevULong(), std::nullopt);
-    ASSERT_EQ(*scanner.getPrevULong(), 99999);
-    ASSERT_EQ(*scanner.getPrevULong(), 100);
-    ASSERT_EQ(scanner.getPrevULong(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned long>(), 99999999999);
+    ASSERT_EQ(scanner.getPrevAs<unsigned long>(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned long>(), 99999);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned long>(), 100);
+    ASSERT_EQ(scanner.getPrevAs<unsigned long>(), std::nullopt);
 }
 
 TEST(sscanner, getLongLong) {
     std::string str = "100 99999 -99999 99999999999 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getNextLongLong(), 100);
-    ASSERT_EQ(*scanner.getNextLongLong(), 99999);
-    ASSERT_EQ(*scanner.getNextLongLong(), -99999);
-    ASSERT_EQ(*scanner.getNextLongLong(), 99999999999);
-    ASSERT_EQ(scanner.getNextLongLong(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<long long>(), 100);
+    ASSERT_EQ(*scanner.getNextAs<long long>(), 99999);
+    ASSERT_EQ(*scanner.getNextAs<long long>(), -99999);
+    ASSERT_EQ(*scanner.getNextAs<long long>(), 99999999999);
+    ASSERT_EQ(scanner.getNextAs<long long>(), std::nullopt);
 
     scanner.getLast();
-    ASSERT_EQ(*scanner.getPrevLongLong(), 99999999999);
-    ASSERT_EQ(*scanner.getPrevLongLong(), -99999);
-    ASSERT_EQ(*scanner.getPrevLongLong(), 99999);
-    ASSERT_EQ(*scanner.getPrevLongLong(), 100);
-    ASSERT_EQ(scanner.getPrevLongLong(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<long long>(), 99999999999);
+    ASSERT_EQ(*scanner.getPrevAs<long long>(), -99999);
+    ASSERT_EQ(*scanner.getPrevAs<long long>(), 99999);
+    ASSERT_EQ(*scanner.getPrevAs<long long>(), 100);
+    ASSERT_EQ(scanner.getPrevAs<long long>(), std::nullopt);
 }
 
 TEST(sscanner, getULongLong) {
     std::string str = "100 99999 -99999 99999999999 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getNextULongLong(), 100);
-    ASSERT_EQ(*scanner.getNextULongLong(), 99999);
-    ASSERT_EQ(scanner.getNextULongLong(), std::nullopt);
-    ASSERT_EQ(*scanner.getNextULongLong(), 99999999999);
-    ASSERT_EQ(scanner.getNextULongLong(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<unsigned long long>(), 100);
+    ASSERT_EQ(*scanner.getNextAs<unsigned long long>(), 99999);
+    ASSERT_EQ(scanner.getNextAs<unsigned long long>(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextAs<unsigned long long>(), 99999999999);
+    ASSERT_EQ(scanner.getNextAs<unsigned long long>(), std::nullopt);
 
     scanner.getLast();
-    ASSERT_EQ(*scanner.getPrevULongLong(), 99999999999);
-    ASSERT_EQ(scanner.getPrevULongLong(), std::nullopt);
-    ASSERT_EQ(*scanner.getPrevULongLong(), 99999);
-    ASSERT_EQ(*scanner.getPrevULongLong(), 100);
-    ASSERT_EQ(scanner.getPrevULongLong(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned long long>(), 99999999999);
+    ASSERT_EQ(scanner.getPrevAs<unsigned long long>(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned long long>(), 99999);
+    ASSERT_EQ(*scanner.getPrevAs<unsigned long long>(), 100);
+    ASSERT_EQ(scanner.getPrevAs<unsigned long long>(), std::nullopt);
 }
 
 TEST(sscanner, getFloat) {
     std::string str = "242345.21961549 428033.0844777 347411.93464539 484705.88404289 922876.81742749 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_REL_NEAR(*scanner.getNextFloat(), 242345.21961549, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextFloat(), 428033.0844777, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextFloat(), 347411.93464539, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextFloat(), 484705.88404289, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextFloat(), 922876.81742749, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<float>(), 242345.21961549, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<float>(), 428033.0844777, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<float>(), 347411.93464539, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<float>(), 484705.88404289, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<float>(), 922876.81742749, 0.000001);
 
     scanner.getLast();
-    ASSERT_REL_NEAR(*scanner.getPrevFloat(), 922876.81742749, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevFloat(), 484705.88404289, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevFloat(), 347411.93464539, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevFloat(), 428033.0844777, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevFloat(), 242345.21961549, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<float>(), 922876.81742749, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<float>(), 484705.88404289, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<float>(), 347411.93464539, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<float>(), 428033.0844777, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<float>(), 242345.21961549, 0.000001);
 }
 
 TEST(sscanner, getDouble) {
     std::string str = "242345.21961549 428033.0844777 347411.93464539 484705.88404289 922876.81742749 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_REL_NEAR(*scanner.getNextDouble(), 242345.21961549, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextDouble(), 428033.0844777, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextDouble(), 347411.93464539, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextDouble(), 484705.88404289, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextDouble(), 922876.81742749, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<double>(), 242345.21961549, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<double>(), 428033.0844777, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<double>(), 347411.93464539, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<double>(), 484705.88404289, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<double>(), 922876.81742749, 0.000001);
 
     scanner.getLast();
-    ASSERT_REL_NEAR(*scanner.getPrevDouble(), 922876.81742749, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevDouble(), 484705.88404289, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevDouble(), 347411.93464539, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevDouble(), 428033.0844777, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevDouble(), 242345.21961549, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<double>(), 922876.81742749, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<double>(), 484705.88404289, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<double>(), 347411.93464539, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<double>(), 428033.0844777, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<double>(), 242345.21961549, 0.000001);
 }
 
 TEST(sscanner, getLongDouble) {
     std::string str = "242345.21961549 428033.0844777 347411.93464539 484705.88404289 922876.81742749 .";
     scanpp::sscanner scanner(str);
 
-    ASSERT_REL_NEAR(*scanner.getNextLongDouble(), 242345.21961549, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextLongDouble(), 428033.0844777, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextLongDouble(), 347411.93464539, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextLongDouble(), 484705.88404289, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getNextLongDouble(), 922876.81742749, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<long double>(), 242345.21961549, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<long double>(), 428033.0844777, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<long double>(), 347411.93464539, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<long double>(), 484705.88404289, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getNextAs<long double>(), 922876.81742749, 0.000001);
 
     scanner.getLast();
-    ASSERT_REL_NEAR(*scanner.getPrevLongDouble(), 922876.81742749, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevLongDouble(), 484705.88404289, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevLongDouble(), 347411.93464539, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevLongDouble(), 428033.0844777, 0.000001);
-    ASSERT_REL_NEAR(*scanner.getPrevLongDouble(), 242345.21961549, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<long double>(), 922876.81742749, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<long double>(), 484705.88404289, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<long double>(), 347411.93464539, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<long double>(), 428033.0844777, 0.000001);
+    ASSERT_REL_NEAR(*scanner.getPrevAs<long double>(), 242345.21961549, 0.000001);
 }

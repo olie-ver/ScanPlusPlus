@@ -25,27 +25,27 @@ TEST(sscanner, hasPrevBool) {
     scanpp::sscanner scanner(str);
 
     scanner.getLast();
-    ASSERT_TRUE(scanner.hasPrevBool()); //001
+    ASSERT_TRUE(scanner.prevIs<bool>()); //001
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevBool()); //up
+    ASSERT_FALSE(scanner.prevIs<bool>()); //up
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevBool()); //what's
+    ASSERT_FALSE(scanner.prevIs<bool>()); //what's
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //1
+    ASSERT_TRUE(scanner.prevIs<bool>()); //1
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //0
+    ASSERT_TRUE(scanner.prevIs<bool>()); //0
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //F
+    ASSERT_TRUE(scanner.prevIs<bool>()); //F
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //T
+    ASSERT_TRUE(scanner.prevIs<bool>()); //T
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //fAlSe
+    ASSERT_TRUE(scanner.prevIs<bool>()); //fAlSe
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //FALSE
+    ASSERT_TRUE(scanner.prevIs<bool>()); //FALSE
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //TrUe
+    ASSERT_TRUE(scanner.prevIs<bool>()); //TrUe
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevBool()); //TRUE
+    ASSERT_TRUE(scanner.prevIs<bool>()); //TRUE
 }
 
 TEST(sscanner, hasPrevShort) {
@@ -53,27 +53,27 @@ TEST(sscanner, hasPrevShort) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_FALSE(scanner.hasPrevShort()); //-9147483647
+    ASSERT_FALSE(scanner.prevIs<short>()); //-9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevShort()); //9147483647
+    ASSERT_FALSE(scanner.prevIs<short>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevShort()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<short>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevShort()); //015
+    ASSERT_TRUE(scanner.prevIs<short>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevShort()); //0x15
+    ASSERT_TRUE(scanner.prevIs<short>()); //0x15
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevShort()); //-100
+    ASSERT_TRUE(scanner.prevIs<short>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevShort()); //100p
+    ASSERT_FALSE(scanner.prevIs<short>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevShort()); //h00p
+    ASSERT_FALSE(scanner.prevIs<short>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevShort()); //hi100
+    ASSERT_FALSE(scanner.prevIs<short>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevShort()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<short>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevShort()); //123
+    ASSERT_TRUE(scanner.prevIs<short>()); //123
 }
 
 TEST(sscanner, hasPrevUShort) {
@@ -81,62 +81,62 @@ TEST(sscanner, hasPrevUShort) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_FALSE(scanner.hasPrevUShort()); //-9147483647
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //-9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUShort()); //9147483647
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUShort()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevUShort()); //015
+    ASSERT_TRUE(scanner.prevIs<unsigned short>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevUShort()); //0x15
+    ASSERT_TRUE(scanner.prevIs<unsigned short>()); //0x15
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUShort()); //-100
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUShort()); //100p
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUShort()); //h00p
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUShort()); //hi100
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUShort()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<unsigned short>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevUShort()); //123
+    ASSERT_TRUE(scanner.prevIs<unsigned short>()); //123
 }
 
 TEST(sscanner, hasPrevInt) {
     std::string str = "123 hi -500";
     scanpp::sscanner scanner(str);
 
-    ASSERT_FALSE(scanner.hasPrevInt()); //False because -500 is the last, not the previous
+    ASSERT_FALSE(scanner.prevIs<int>()); //False because -500 is the last, not the previous
     scanner.getLast();
-    ASSERT_FALSE(scanner.hasPrevInt());
+    ASSERT_FALSE(scanner.prevIs<int>());
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevInt());
+    ASSERT_TRUE(scanner.prevIs<int>());
 
     std::string str2 = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 .";
     scanner.swap(str2);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_FALSE(scanner.hasPrevInt()); //9147483647
+    ASSERT_FALSE(scanner.prevIs<int>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevInt()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<int>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevInt()); //015
+    ASSERT_TRUE(scanner.prevIs<int>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevInt()); //0x15
+    ASSERT_TRUE(scanner.prevIs<int>()); //0x15
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevInt()); //-100
+    ASSERT_TRUE(scanner.prevIs<int>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevInt()); //100p
+    ASSERT_FALSE(scanner.prevIs<int>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevInt()); //h00p
+    ASSERT_FALSE(scanner.prevIs<int>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevInt()); //hi100
+    ASSERT_FALSE(scanner.prevIs<int>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevInt()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<int>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevInt()); //123
+    ASSERT_TRUE(scanner.prevIs<int>()); //123
 }
 
 TEST(sscanner, hasPrevUInt) {
@@ -144,25 +144,25 @@ TEST(sscanner, hasPrevUInt) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_FALSE(scanner.hasPrevUInt()); //9147483647
+    ASSERT_FALSE(scanner.prevIs<unsigned int>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUInt()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<unsigned int>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevUInt()); //015
+    ASSERT_TRUE(scanner.prevIs<unsigned int>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevUInt()); //0x15
+    ASSERT_TRUE(scanner.prevIs<unsigned int>()); //0x15
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUInt()); //-100
+    ASSERT_FALSE(scanner.prevIs<unsigned int>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUInt()); //100p
+    ASSERT_FALSE(scanner.prevIs<unsigned int>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUInt()); //h00p
+    ASSERT_FALSE(scanner.prevIs<unsigned int>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUInt()); //hi100
+    ASSERT_FALSE(scanner.prevIs<unsigned int>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevUInt()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<unsigned int>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevUInt()); //123
+    ASSERT_TRUE(scanner.prevIs<unsigned int>()); //123
 }
 
 TEST(sscanner, hasPrevLong) {
@@ -170,25 +170,25 @@ TEST(sscanner, hasPrevLong) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_TRUE(scanner.hasPrevLong()); //9147483647
+    ASSERT_TRUE(scanner.prevIs<long>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLong()); //015
+    ASSERT_TRUE(scanner.prevIs<long>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLong()); //0x15
+    ASSERT_TRUE(scanner.prevIs<long>()); //0x15
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLong()); //-100
+    ASSERT_TRUE(scanner.prevIs<long>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLong()); //100p
+    ASSERT_FALSE(scanner.prevIs<long>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLong()); //h00p
+    ASSERT_FALSE(scanner.prevIs<long>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLong()); //hi100
+    ASSERT_FALSE(scanner.prevIs<long>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLong()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<long>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLong()); //123
+    ASSERT_TRUE(scanner.prevIs<long>()); //123
 }
 
 TEST(sscanner, hasPrevULong) {
@@ -196,25 +196,25 @@ TEST(sscanner, hasPrevULong) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_TRUE(scanner.hasPrevULong()); //9147483647
+    ASSERT_TRUE(scanner.prevIs<unsigned long>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<unsigned long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevULong()); //015
+    ASSERT_TRUE(scanner.prevIs<unsigned long>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevULong()); //0x15
+    ASSERT_TRUE(scanner.prevIs<unsigned long>()); //0x15
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULong()); //-100
+    ASSERT_FALSE(scanner.prevIs<unsigned long>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULong()); //100p
+    ASSERT_FALSE(scanner.prevIs<unsigned long>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULong()); //h00p
+    ASSERT_FALSE(scanner.prevIs<unsigned long>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULong()); //hi100
+    ASSERT_FALSE(scanner.prevIs<unsigned long>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULong()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<unsigned long>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevULong()); //123
+    ASSERT_TRUE(scanner.prevIs<unsigned long>()); //123
 }
 
 TEST(sscanner, hasPrevLongLong) {
@@ -222,25 +222,25 @@ TEST(sscanner, hasPrevLongLong) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_TRUE(scanner.hasPrevLongLong()); //9147483647
+    ASSERT_TRUE(scanner.prevIs<long long>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongLong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<long long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongLong()); //015
+    ASSERT_TRUE(scanner.prevIs<long long>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongLong()); //0x15
+    ASSERT_TRUE(scanner.prevIs<long long>()); //0x15
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongLong()); //-100
+    ASSERT_TRUE(scanner.prevIs<long long>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongLong()); //100p
+    ASSERT_FALSE(scanner.prevIs<long long>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongLong()); //h00p
+    ASSERT_FALSE(scanner.prevIs<long long>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongLong()); //hi100
+    ASSERT_FALSE(scanner.prevIs<long long>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongLong()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<long long>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongLong()); //123
+    ASSERT_TRUE(scanner.prevIs<long long>()); //123
 }
 
 TEST(sscanner, hasPrevULongLong) {
@@ -248,25 +248,25 @@ TEST(sscanner, hasPrevULongLong) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_TRUE(scanner.hasPrevULongLong()); //9147483647
+    ASSERT_TRUE(scanner.prevIs<unsigned long long>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULongLong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<unsigned long long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevULongLong()); //015
+    ASSERT_TRUE(scanner.prevIs<unsigned long long>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevULongLong()); //0x15
+    ASSERT_TRUE(scanner.prevIs<unsigned long long>()); //0x15
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULongLong()); //-100
+    ASSERT_FALSE(scanner.prevIs<unsigned long long>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULongLong()); //100p
+    ASSERT_FALSE(scanner.prevIs<unsigned long long>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULongLong()); //h00p
+    ASSERT_FALSE(scanner.prevIs<unsigned long long>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULongLong()); //hi100
+    ASSERT_FALSE(scanner.prevIs<unsigned long long>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevULongLong()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<unsigned long long>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevULongLong()); //123
+    ASSERT_TRUE(scanner.prevIs<unsigned long long>()); //123
 }
 
 TEST(sscanner, hasPrevFloat) {
@@ -274,27 +274,27 @@ TEST(sscanner, hasPrevFloat) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_TRUE(scanner.hasPrevFloat()); //0.111
+    ASSERT_TRUE(scanner.prevIs<float>()); //0.111
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevFloat()); //9147483647
+    ASSERT_TRUE(scanner.prevIs<float>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevFloat()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<float>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevFloat()); //015
+    ASSERT_TRUE(scanner.prevIs<float>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevFloat()); //0x15
+    ASSERT_TRUE(scanner.prevIs<float>()); //0x15
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevFloat()); //-100
+    ASSERT_TRUE(scanner.prevIs<float>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevFloat()); //100p
+    ASSERT_FALSE(scanner.prevIs<float>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevFloat()); //h00p
+    ASSERT_FALSE(scanner.prevIs<float>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevFloat()); //hi100
+    ASSERT_FALSE(scanner.prevIs<float>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevFloat()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<float>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevFloat()); //123
+    ASSERT_TRUE(scanner.prevIs<float>()); //123
 }
 
 TEST(sscanner, hasPrevDouble) {
@@ -302,27 +302,27 @@ TEST(sscanner, hasPrevDouble) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_TRUE(scanner.hasPrevDouble()); //0.111
+    ASSERT_TRUE(scanner.prevIs<double>()); //0.111
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevDouble()); //9147483647
+    ASSERT_TRUE(scanner.prevIs<double>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevDouble()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<double>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevDouble()); //015
+    ASSERT_TRUE(scanner.prevIs<double>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevDouble()); //0x15
+    ASSERT_TRUE(scanner.prevIs<double>()); //0x15
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevDouble()); //-100
+    ASSERT_TRUE(scanner.prevIs<double>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevDouble()); //100p
+    ASSERT_FALSE(scanner.prevIs<double>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevDouble()); //h00p
+    ASSERT_FALSE(scanner.prevIs<double>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevDouble()); //hi100
+    ASSERT_FALSE(scanner.prevIs<double>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevDouble()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<double>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevDouble()); //123
+    ASSERT_TRUE(scanner.prevIs<double>()); //123
 }
 
 TEST(sscanner, hasPrevLongDouble) {
@@ -330,25 +330,25 @@ TEST(sscanner, hasPrevLongDouble) {
     scanpp::sscanner scanner(str);
 
     ASSERT_EQ(scanner.getLast(), "."); // .
-    ASSERT_TRUE(scanner.hasPrevLongDouble()); //0.111
+    ASSERT_TRUE(scanner.prevIs<long double>()); //0.111
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongDouble()); //9147483647
+    ASSERT_TRUE(scanner.prevIs<long double>()); //9147483647
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongDouble()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.prevIs<long double>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongDouble()); //015
+    ASSERT_TRUE(scanner.prevIs<long double>()); //015
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongDouble()); //0x15
+    ASSERT_TRUE(scanner.prevIs<long double>()); //0x15
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongDouble()); //-100
+    ASSERT_TRUE(scanner.prevIs<long double>()); //-100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongDouble()); //100p
+    ASSERT_FALSE(scanner.prevIs<long double>()); //100p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongDouble()); //h00p
+    ASSERT_FALSE(scanner.prevIs<long double>()); //h00p
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongDouble()); //hi100
+    ASSERT_FALSE(scanner.prevIs<long double>()); //hi100
     scanner.getPrev();
-    ASSERT_FALSE(scanner.hasPrevLongDouble()); //not-a-number
+    ASSERT_FALSE(scanner.prevIs<long double>()); //not-a-number
     scanner.getPrev();
-    ASSERT_TRUE(scanner.hasPrevLongDouble()); //123
+    ASSERT_TRUE(scanner.prevIs<long double>()); //123
 }

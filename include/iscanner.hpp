@@ -4,6 +4,7 @@
 #define SCANPP_INPUT_SCANNER
 
 #include "internal/data_structs.hpp"
+#include "internal/check_type.hpp"
 
 #include <istream>
 #include <ios>

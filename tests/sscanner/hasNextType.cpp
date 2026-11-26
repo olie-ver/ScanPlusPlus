@@ -24,310 +24,310 @@ TEST(sscanner, hasNextBool) {
     std::string str = "TRUE TrUe FALSE fAlSe T F 0 1 what's up 001";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextBool());
+    ASSERT_FALSE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextBool());
+    ASSERT_FALSE(scanner.nextIs<bool>());
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.nextIs<bool>());
 }
 
 TEST(sscanner, hasNextShort) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 -9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextShort()); //123
+    ASSERT_TRUE(scanner.nextIs<short>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextShort()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<short>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextShort()); //hi100
+    ASSERT_FALSE(scanner.nextIs<short>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextShort()); //h00p
+    ASSERT_FALSE(scanner.nextIs<short>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextShort()); //100p
+    ASSERT_FALSE(scanner.nextIs<short>()); //100p
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextShort()); //-100
+    ASSERT_TRUE(scanner.nextIs<short>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextShort()); //0x15
+    ASSERT_TRUE(scanner.nextIs<short>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextShort()); //015
+    ASSERT_TRUE(scanner.nextIs<short>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextShort()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<short>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextShort()); //9147483647
+    ASSERT_FALSE(scanner.nextIs<short>()); //9147483647
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextShort()); //-9147483647
+    ASSERT_FALSE(scanner.nextIs<short>()); //-9147483647
 }
 
 TEST(sscanner, hasNextUShort) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 -9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextUShort()); //123
+    ASSERT_TRUE(scanner.nextIs<unsigned short>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //hi100
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //h00p
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //100p
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //100p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //-100
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextUShort()); //0x15
+    ASSERT_TRUE(scanner.nextIs<unsigned short>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextUShort()); //015
+    ASSERT_TRUE(scanner.nextIs<unsigned short>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //9147483647
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //9147483647
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUShort()); //-9147483647
+    ASSERT_FALSE(scanner.nextIs<unsigned short>()); //-9147483647
 }
 
 TEST(sscanner, hasNextInt) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextInt()); //123
+    ASSERT_TRUE(scanner.nextIs<int>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextInt()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<int>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextInt()); //hi100
+    ASSERT_FALSE(scanner.nextIs<int>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextInt()); //h00p
+    ASSERT_FALSE(scanner.nextIs<int>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextInt()); //100p
+    ASSERT_FALSE(scanner.nextIs<int>()); //100p
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextInt()); //-100
+    ASSERT_TRUE(scanner.nextIs<int>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextInt()); //0x15
+    ASSERT_TRUE(scanner.nextIs<int>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextInt()); //015
+    ASSERT_TRUE(scanner.nextIs<int>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextInt()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<int>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextInt()); //9147483647
+    ASSERT_FALSE(scanner.nextIs<int>()); //9147483647
 }
 
 TEST(sscanner, hasNextUInt) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextUInt()); //123
+    ASSERT_TRUE(scanner.nextIs<unsigned int>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUInt()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<unsigned int>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUInt()); //hi100
+    ASSERT_FALSE(scanner.nextIs<unsigned int>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUInt()); //h00p
+    ASSERT_FALSE(scanner.nextIs<unsigned int>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUInt()); //100p
+    ASSERT_FALSE(scanner.nextIs<unsigned int>()); //100p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUInt()); //-100
+    ASSERT_FALSE(scanner.nextIs<unsigned int>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextUInt()); //0x15
+    ASSERT_TRUE(scanner.nextIs<unsigned int>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextUInt()); //015
+    ASSERT_TRUE(scanner.nextIs<unsigned int>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUInt()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<unsigned int>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextUInt()); //9147483647
+    ASSERT_FALSE(scanner.nextIs<unsigned int>()); //9147483647
 }
 
 TEST(sscanner, hasNextLong) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextLong()); //123
+    ASSERT_TRUE(scanner.nextIs<long>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLong()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<long>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLong()); //hi100
+    ASSERT_FALSE(scanner.nextIs<long>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLong()); //h00p
+    ASSERT_FALSE(scanner.nextIs<long>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLong()); //100p
+    ASSERT_FALSE(scanner.nextIs<long>()); //100p
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLong()); //-100
+    ASSERT_TRUE(scanner.nextIs<long>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLong()); //0x15
+    ASSERT_TRUE(scanner.nextIs<long>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLong()); //015
+    ASSERT_TRUE(scanner.nextIs<long>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLong()); //9147483647
+    ASSERT_TRUE(scanner.nextIs<long>()); //9147483647
 }
 
 TEST(sscanner, hasNextULong) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextULong()); //123
+    ASSERT_TRUE(scanner.nextIs<unsigned long>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULong()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<unsigned long>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULong()); //hi100
+    ASSERT_FALSE(scanner.nextIs<unsigned long>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULong()); //h00p
+    ASSERT_FALSE(scanner.nextIs<unsigned long>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULong()); //100p
+    ASSERT_FALSE(scanner.nextIs<unsigned long>()); //100p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULong()); //-100
+    ASSERT_FALSE(scanner.nextIs<unsigned long>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextULong()); //0x15
+    ASSERT_TRUE(scanner.nextIs<unsigned long>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextULong()); //015
+    ASSERT_TRUE(scanner.nextIs<unsigned long>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<unsigned long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextULong()); //9147483647
+    ASSERT_TRUE(scanner.nextIs<unsigned long>()); //9147483647
 }
 
 TEST(sscanner, hasNextLongLong) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextLongLong()); //123
+    ASSERT_TRUE(scanner.nextIs<long long>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongLong()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<long long>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongLong()); //hi100
+    ASSERT_FALSE(scanner.nextIs<long long>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongLong()); //h00p
+    ASSERT_FALSE(scanner.nextIs<long long>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongLong()); //100p
+    ASSERT_FALSE(scanner.nextIs<long long>()); //100p
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongLong()); //-100
+    ASSERT_TRUE(scanner.nextIs<long long>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongLong()); //0x15
+    ASSERT_TRUE(scanner.nextIs<long long>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongLong()); //015
+    ASSERT_TRUE(scanner.nextIs<long long>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongLong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<long long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongLong()); //9147483647
+    ASSERT_TRUE(scanner.nextIs<long long>()); //9147483647
 }
 
 TEST(sscanner, hasNextULongLong) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextULongLong()); //123
+    ASSERT_TRUE(scanner.nextIs<unsigned long long>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULongLong()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<unsigned long long>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULongLong()); //hi100
+    ASSERT_FALSE(scanner.nextIs<unsigned long long>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULongLong()); //h00p
+    ASSERT_FALSE(scanner.nextIs<unsigned long long>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULongLong()); //100p
+    ASSERT_FALSE(scanner.nextIs<unsigned long long>()); //100p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULongLong()); //-100
+    ASSERT_FALSE(scanner.nextIs<unsigned long long>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextULongLong()); //0x15
+    ASSERT_TRUE(scanner.nextIs<unsigned long long>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextULongLong()); //015
+    ASSERT_TRUE(scanner.nextIs<unsigned long long>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextULongLong()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<unsigned long long>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextULongLong()); //9147483647
+    ASSERT_TRUE(scanner.nextIs<unsigned long long>()); //9147483647
 }
 
 TEST(sscanner, hasNextFloat) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 0.111";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextFloat()); //123
+    ASSERT_TRUE(scanner.nextIs<float>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextFloat()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<float>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextFloat()); //hi100
+    ASSERT_FALSE(scanner.nextIs<float>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextFloat()); //h00p
+    ASSERT_FALSE(scanner.nextIs<float>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextFloat()); //100p
+    ASSERT_FALSE(scanner.nextIs<float>()); //100p
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextFloat()); //-100
+    ASSERT_TRUE(scanner.nextIs<float>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextFloat()); //0x15
+    ASSERT_TRUE(scanner.nextIs<float>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextFloat()); //015
+    ASSERT_TRUE(scanner.nextIs<float>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextFloat()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<float>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextFloat()); //9147483647
+    ASSERT_TRUE(scanner.nextIs<float>()); //9147483647
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextFloat()); //0.111
+    ASSERT_TRUE(scanner.nextIs<float>()); //0.111
 }
 
 TEST(sscanner, hasNextDouble) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 0.111";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextDouble()); //123
+    ASSERT_TRUE(scanner.nextIs<double>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextDouble()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<double>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextDouble()); //hi100
+    ASSERT_FALSE(scanner.nextIs<double>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextDouble()); //h00p
+    ASSERT_FALSE(scanner.nextIs<double>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextDouble()); //100p
+    ASSERT_FALSE(scanner.nextIs<double>()); //100p
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextDouble()); //-100
+    ASSERT_TRUE(scanner.nextIs<double>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextDouble()); //0x15
+    ASSERT_TRUE(scanner.nextIs<double>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextDouble()); //015
+    ASSERT_TRUE(scanner.nextIs<double>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextDouble()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<double>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextDouble()); //9147483647
+    ASSERT_TRUE(scanner.nextIs<double>()); //9147483647
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextDouble()); //0.111
+    ASSERT_TRUE(scanner.nextIs<double>()); //0.111
 }
 
 TEST(sscanner, hasNextLongDouble) {
     std::string str = "123 not-a-number hi100 h00p 100p -100 0x15 015 0b100 9147483647 0.111";
     scanpp::sscanner scanner(str);
 
-    ASSERT_TRUE(scanner.hasNextLongDouble()); //123
+    ASSERT_TRUE(scanner.nextIs<long double>()); //123
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongDouble()); //not-a-number
+    ASSERT_FALSE(scanner.nextIs<long double>()); //not-a-number
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongDouble()); //hi100
+    ASSERT_FALSE(scanner.nextIs<long double>()); //hi100
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongDouble()); //h00p
+    ASSERT_FALSE(scanner.nextIs<long double>()); //h00p
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongDouble()); //100p
+    ASSERT_FALSE(scanner.nextIs<long double>()); //100p
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongDouble()); //-100
+    ASSERT_TRUE(scanner.nextIs<long double>()); //-100
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongDouble()); //0x15
+    ASSERT_TRUE(scanner.nextIs<long double>()); //0x15
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongDouble()); //015
+    ASSERT_TRUE(scanner.nextIs<long double>()); //015
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextLongDouble()); //0b100 => we will not support the binary prefix unless people REALLY want it
+    ASSERT_FALSE(scanner.nextIs<long double>()); //0b100 => we will not support the binary prefix unless people REALLY want it
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongDouble()); //9147483647
+    ASSERT_TRUE(scanner.nextIs<long double>()); //9147483647
     scanner.getNext();
-    ASSERT_TRUE(scanner.hasNextLongDouble()); //0.111
+    ASSERT_TRUE(scanner.nextIs<long double>()); //0.111
 }
