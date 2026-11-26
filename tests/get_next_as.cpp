@@ -214,9 +214,9 @@ TEST(getNextAs, DOUBLE) {
 }
 
 TEST(getNextAs, LONGDOUBLE) {
-    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<double>("9.2287681742749"), 9.2287681742749, 0.000001);
-    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<double>("484705.88404289"), 484705.88404289, 0.000001);
-    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<double>("3474.1193464539"), 3474.1193464539, 0.000001);
-    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<double>("428.0330844777"), 428.0330844777, 0.000001);
-    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<double>(".24234521961549"), .24234521961549, 0.000001);
+    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<long double>("9.2287681742749"), 9.2287681742749, 0.000001);
+    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<long double>("484705.88404289"), 484705.88404289, 0.000001);
+    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<long double>("3474.1193464539"), 3474.1193464539, 0.000001);
+    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<long double>("428.0330844777"), 428.0330844777, 0.000001);
+    ASSERT_REL_NEAR(*scanpp::internal::getNextAs<long double>(".24234521961549"), .24234521961549, 0.000001);
 }
