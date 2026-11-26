@@ -107,7 +107,7 @@ TEST(sscanner, getUShort) {
     ASSERT_EQ(scanner.getNextUShort(), std::nullopt);
     ASSERT_EQ(scanner.getNextUShort(), std::nullopt);
 
-    std::string str2 = "100 -99999 9999 3000 .";
+    std::string str2 = "100 -99999 9999 -3000 .";
     scanner.swap(str2);
 
     scanner.getLast();
