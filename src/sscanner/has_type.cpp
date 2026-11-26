@@ -41,8 +41,7 @@ namespace scanpp {
             return false;
         }
 
-        std::string token = next.token;
-        return internal::isBool(token).first;
+        return internal::getAs<bool>(next.token).has_value();
     }
 
     bool sscanner::hasPrevBool() {
@@ -50,9 +49,7 @@ namespace scanpp {
             return false;
         }
 
-        std::string token = prev.token;
-
-        return internal::isBool(token).first;
+        return internal::getAs<bool>(prev.token).has_value();
     }
 
     bool sscanner::hasNextShort(int base) {
@@ -60,11 +57,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = internal::parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stol(str, pos, base);
-        });
-
-        return val != std::nullopt && *val <= SHRT_MAX && *val >= SHRT_MIN;
+        return internal::getAs<short>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevShort(int base) {
@@ -72,11 +65,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = internal::parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stol(str, pos, base);
-        });
-
-        return val != std::nullopt && *val <= SHRT_MAX && *val >= SHRT_MIN;
+        return internal::getAs<short>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextUShort(int base) {
@@ -84,11 +73,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
-
-        return val != std::nullopt && *val <= USHRT_MAX;
+        return internal::getAs<unsigned short>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevUShort(int base) {
@@ -96,11 +81,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
-
-        return val != std::nullopt && *val <= USHRT_MAX;
+        return internal::getAs<unsigned short>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextInt(int base) {
@@ -108,11 +89,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<int> val = internal::parseToken<int>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoi(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<int>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevInt(int base) {
@@ -120,11 +97,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<int> val = internal::parseToken<int>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoi(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<short>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextUInt(int base) {
@@ -132,15 +105,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
-
-        if (val == std::nullopt) {
-            return false;
-        }
-
-        return *val <= UINT_MAX;
+        return internal::getAs<unsigned int>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevUInt(int base) {
@@ -148,15 +113,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
-
-        if (val == std::nullopt) {
-            return false;
-        }
-
-        return *val <= UINT_MAX;
+        return internal::getAs<unsigned int>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextLong(int base) {
@@ -164,11 +121,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = internal::parseToken<long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stol(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<long>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevLong(int base) {
@@ -176,11 +129,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long> val = internal::parseToken<long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stol(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<long>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextULong(int base) {
@@ -188,15 +137,7 @@ namespace scanpp {
             return false;
         }
 
-        if (next.token.starts_with('-')) {
-            return false;
-        }
-
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<unsigned long>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevULong(int base) {
@@ -204,15 +145,7 @@ namespace scanpp {
             return false;
         }
 
-        if (prev.token.starts_with('-')) {
-            return false;
-        }
-
-        std::optional<unsigned long> val = internal::parseToken<unsigned long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoul(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<unsigned long>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextLongLong(int base) {
@@ -220,11 +153,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long long> val = internal::parseToken<long long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoll(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<long long>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevLongLong(int base) {
@@ -232,11 +161,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long long> val = internal::parseToken<long long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoll(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<long long>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextULongLong(int base) {
@@ -244,15 +169,7 @@ namespace scanpp {
             return false;
         }
 
-        if (next.token.starts_with('-')) {
-            return false;
-        }
-
-        std::optional<unsigned long long> val = internal::parseToken<unsigned long long>(next.token, [base](const auto& str, size_t* pos) {
-            return std::stoull(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<unsigned long long>(next.token, base).has_value();
     }
 
     bool sscanner::hasPrevULongLong(int base) {
@@ -260,15 +177,7 @@ namespace scanpp {
             return false;
         }
 
-        if (prev.token.starts_with('-')) {
-            return false;
-        }
-
-        std::optional<unsigned long long> val = internal::parseToken<unsigned long long>(prev.token, [base](const auto& str, size_t* pos) {
-            return std::stoull(str, pos, base);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<unsigned long long>(prev.token, base).has_value();
     }
 
     bool sscanner::hasNextFloat() {
@@ -276,11 +185,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<float> val = internal::parseToken<float>(next.token, [](const auto& str, size_t* pos) {
-            return std::stof(str, pos);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<float>(next.token).has_value();
     }
 
     bool sscanner::hasPrevFloat() {
@@ -288,11 +193,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<float> val = internal::parseToken<float>(prev.token, [](const auto& str, size_t* pos) {
-            return std::stof(str, pos);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<float>(prev.token).has_value();
     }
 
     bool sscanner::hasNextDouble() {
@@ -300,11 +201,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<double> val = internal::parseToken<double>(next.token, [](const auto& str, size_t* pos) {
-            return std::stod(str, pos);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<double>(next.token).has_value();
     }
 
     bool sscanner::hasPrevDouble() {
@@ -312,11 +209,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<double> val = internal::parseToken<double>(prev.token, [](const auto& str, size_t* pos) {
-            return std::stod(str, pos);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<double>(prev.token).has_value();
     }
 
     bool sscanner::hasNextLongDouble() {
@@ -324,11 +217,7 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long double> val = internal::parseToken<long double>(next.token, [](const auto& str, size_t* pos) {
-            return std::stold(str, pos);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<long double>(next.token).has_value();
     }
 
     bool sscanner::hasPrevLongDouble() {
@@ -336,10 +225,6 @@ namespace scanpp {
             return false;
         }
 
-        std::optional<long double> val = internal::parseToken<long double>(prev.token, [](const auto& str, size_t* pos) {
-            return std::stold(str, pos);
-        });
-
-        return val != std::nullopt;
+        return internal::getAs<long double>(prev.token).has_value();
     }
 }

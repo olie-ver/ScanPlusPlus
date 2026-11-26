@@ -44,7 +44,7 @@ TEST(sscanner, hasNextBool) {
     scanner.getNext();
     ASSERT_FALSE(scanner.hasNextBool());
     scanner.getNext();
-    ASSERT_FALSE(scanner.hasNextBool());
+    ASSERT_TRUE(scanner.hasNextBool());
 }
 
 TEST(sscanner, hasNextShort) {

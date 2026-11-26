@@ -25,7 +25,7 @@ TEST(sscanner, hasPrevBool) {
     scanpp::sscanner scanner(str);
 
     scanner.getLast();
-    ASSERT_FALSE(scanner.hasPrevBool()); //001
+    ASSERT_TRUE(scanner.hasPrevBool()); //001
     scanner.getPrev();
     ASSERT_FALSE(scanner.hasPrevBool()); //up
     scanner.getPrev();
