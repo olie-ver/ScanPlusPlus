@@ -8,6 +8,7 @@
 #include "getFirstLast.hpp"
 #include "peekToken.hpp"
 #include "hasType.hpp"
+#include "getType.hpp"
 
 S_TEST(
     SEQ(iscanner, getNext), //getNext.hpp
@@ -40,4 +41,15 @@ S_TEST(
     SEQ(iscanner, hasFloat), //hasType.cpp
     SEQ(iscanner, hasDouble), //hasType.cpp
     SEQ(iscanner, hasLongDouble), //hasType.cpp
+    SEQ(iscanner, getChar), //getType.hpp
+    SEQ(iscanner, getBool), //getType.hpp
+    SEQ(iscanner, getShort), //getType.cpp
+    SEQ(iscanner, getUShort), //getType.cpp
+    SEQ(iscanner, getInt), //getType.cpp
+    SEQ(iscanner, getUInt), //getType.cpp
+    SEQ(iscanner, getLong), //getType.cpp
+    SEQ(iscanner, getULong), //getType.cpp
+    SEQ(iscanner, getFloat), //getType.cpp
+    SEQ(iscanner, getDouble), //getType.cpp
+    SEQ(iscanner, getLongDouble), //getType.cpp
 );

@@ -1,6 +1,8 @@
 #include "../../include/iscanner.hpp"
 #include "../../include/internal/check_type.hpp"
 
+#include <iostream>
+
 namespace scanpp {
     std::optional<char> iscanner::getFirstChar() {
         if (hasFirstChar()) {
@@ -39,12 +41,14 @@ namespace scanpp {
     std::optional<char> iscanner::getPrevChar() {
         if (hasPrevChar()) {
             curPos--;
+
             tokenStart = curPos;
             tokenEnd = curPos;
             readForward = false;
 
             next.clear();
             prev.clear();
+
             return buffer[curPos];
         }
 
@@ -53,15 +57,17 @@ namespace scanpp {
 
     std::optional<char> iscanner::getLastChar() {
         if (hasLastChar()) {
-            curPos = buffer.size() - 1;
-            tokenStart = buffer.size();
-            tokenEnd = buffer.size();
+            curPos = buffer.size() - 2;
+            tokenStart = curPos;
+            tokenEnd = curPos;
+            
             readForward = false;
 
             next.clear();
             prev.clear();
-            return buffer.back();
+            return buffer[buffer.size() - 2];
         }
+
         return std::nullopt;
     }
 
@@ -116,9 +122,9 @@ namespace scanpp {
 
     std::optional<unsigned char> iscanner::getLastUChar() {
         if (hasLastUChar()) {
-            curPos = buffer.size() - 1;
-            tokenStart = buffer.size();
-            tokenEnd = buffer.size();
+            curPos = buffer.size() - 2;
+            tokenStart = curPos;
+            tokenEnd = curPos;
             readForward = false;
 
             next.clear();

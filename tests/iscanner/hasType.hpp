@@ -1,5 +1,5 @@
+#pragma once
 #include <testpp/testpp.hpp>
-#include <iostream>
 #include "../../include/iscanner.hpp"
 #include "global.hpp"
 

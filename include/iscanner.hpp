@@ -6,6 +6,8 @@
 #include "internal/data_structs.hpp"
 #include "internal/check_type.hpp"
 
+#include <iostream>
+
 #include <istream>
 #include <ios>
 #include <string>
@@ -78,11 +80,11 @@ namespace scanpp {
                     next = findNext(curPos);
                 }
 
-                curPos = prev.tokenStart;
-                tokenStart = prev.tokenStart;
-                tokenEnd = prev.tokenEnd;
+                curPos = next.tokenEnd;
+                tokenEnd = next.tokenEnd;
+                tokenStart = next.tokenStart;
 
-                std::optional<T> val = internal::getAs<T>(prev.token, base);
+                std::optional<T> val = internal::getAs<T>(next.token, base);
 
                 next.clear();
                 prev.clear();
@@ -92,7 +94,7 @@ namespace scanpp {
 
             template <typename T>
             requires requires (T val) { std::is_fundamental_v<T>; } 
-            bool getPrevAs(size_t base = 0) {
+            std::optional<T> getPrevAs(size_t base = 0) {
                 if (!hasPrev()) {
                     return false;
                 }
@@ -101,7 +103,19 @@ namespace scanpp {
                     prev = findPrev(curPos);
                 }
 
-                return internal::getAs<T>(prev.token, base).has_value();
+                curPos = prev.tokenStart;
+                tokenStart = prev.tokenStart;
+                tokenEnd = prev.tokenEnd;
+
+                std::optional<T> val = internal::getAs<T>(prev.token, base);
+
+                // std::cout << "VAL HAS VALUE: " << val.has_value() << std::endl;
+                // std::cout << "VAL: " << *val << std::endl;
+
+                next.clear();
+                prev.clear();
+
+                return val;
             }
 
             bool hasFirstChar();
