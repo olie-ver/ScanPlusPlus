@@ -185,3 +185,13 @@ longdoubly                                          #getLongDouble()
 484705.88404289
 3474.1193464539
 BUFFER
+Wowee we're getting an entire line                  #getNextLine()
+And this is another line we're getting what what
+This is the first line                              #getFirstLine()
+This is the next line.
+This is the first last line                         #getLastLine()
+This is the second last line.
+This will be the prev line after I get the next one #getPrevLine()
+The previous line is the previous line
+This test is gonna suck                             #mixGetLineToken()
+Here's another line to make it worse

@@ -9,6 +9,7 @@
 #include "peekToken.hpp"
 #include "hasType.hpp"
 #include "getType.hpp"
+#include "getLine.hpp"
 
 S_TEST(
     SEQ(iscanner, getNext), //getNext.hpp
@@ -32,24 +33,29 @@ S_TEST(
     SEQ(iscanner, peekPrev_NextMix), //peekToken.hpp
     SEQ(iscanner, hasChar), //hasType.hpp
     SEQ(iscanner, hasBool), //hasType.hpp
-    SEQ(iscanner, hasShort), //hasType.cpp
-    SEQ(iscanner, hasUShort), //hasType.cpp
-    SEQ(iscanner, hasInt), //hasType.cpp
-    SEQ(iscanner, hasUInt), //hasType.cpp
-    SEQ(iscanner, hasLong), //hasType.cpp
-    SEQ(iscanner, hasULong), //hasType.cpp
-    SEQ(iscanner, hasFloat), //hasType.cpp
-    SEQ(iscanner, hasDouble), //hasType.cpp
-    SEQ(iscanner, hasLongDouble), //hasType.cpp
+    SEQ(iscanner, hasShort), //hasType.hpp
+    SEQ(iscanner, hasUShort), //hasType.hpp
+    SEQ(iscanner, hasInt), //hasType.hpp
+    SEQ(iscanner, hasUInt), //hasType.hpp
+    SEQ(iscanner, hasLong), //hasType.hpp
+    SEQ(iscanner, hasULong), //hasType.hpp
+    SEQ(iscanner, hasFloat), //hasType.hpp
+    SEQ(iscanner, hasDouble), //hasType.hpp
+    SEQ(iscanner, hasLongDouble), //hasType.hpp
     SEQ(iscanner, getChar), //getType.hpp
     SEQ(iscanner, getBool), //getType.hpp
-    SEQ(iscanner, getShort), //getType.cpp
-    SEQ(iscanner, getUShort), //getType.cpp
-    SEQ(iscanner, getInt), //getType.cpp
-    SEQ(iscanner, getUInt), //getType.cpp
-    SEQ(iscanner, getLong), //getType.cpp
-    SEQ(iscanner, getULong), //getType.cpp
-    SEQ(iscanner, getFloat), //getType.cpp
-    SEQ(iscanner, getDouble), //getType.cpp
-    SEQ(iscanner, getLongDouble), //getType.cpp
+    SEQ(iscanner, getShort), //getType.hpp
+    SEQ(iscanner, getUShort), //getType.hpp
+    SEQ(iscanner, getInt), //getType.hpp
+    SEQ(iscanner, getUInt), //getType.hpp
+    SEQ(iscanner, getLong), //getType.hpp
+    SEQ(iscanner, getULong), //getType.hpp
+    SEQ(iscanner, getFloat), //getType.hpp
+    SEQ(iscanner, getDouble), //getType.hpp
+    SEQ(iscanner, getLongDouble), //getType.hpp
+    SEQ(iscanner, getNextLine), //getLine.hpp
+    SEQ(iscanner, getFirstLine), //getLine.hpp
+    SEQ(iscanner, getLastLine), //getLine.hpp
+    SEQ(iscanner, getPrevLine), //getLine.hpp
+    SEQ(iscanner, mixGetLineToken), //getLine.hpp
 );

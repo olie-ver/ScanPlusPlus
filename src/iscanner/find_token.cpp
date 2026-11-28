@@ -24,6 +24,12 @@ namespace scanpp {
                 from++;
             }
 
+            if (std::iswspace(buffer[from])) {
+                while (std::iswspace(buffer[from])) {
+                    from++;
+                }
+            }
+
             token.tokenStart = from;
 
             while (from < buffer.size() && !std::iswspace(buffer[from])) {
@@ -65,6 +71,12 @@ namespace scanpp {
         }
 
         from--;
+
+        if (std::iswspace(buffer[from])) {
+            while (std::iswspace(buffer[from])) {
+                from--;
+            }
+        }
 
         while (from - 1 >= 0 && !std::iswspace(buffer[from - 1])) {
             from--;
