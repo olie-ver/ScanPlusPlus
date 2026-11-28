@@ -41,7 +41,7 @@ namespace scanpp {
         tokenStart = curPos;
         tokenEnd = curPos;
 
-        readForward = true; //Not sure if I should reset it to true every time you seek
+        // readForward = true; //Not sure if I should reset it to true every time you seek
 
         next.clear();
         prev.clear();

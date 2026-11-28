@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef SCANPP_INPUT_SCANNER
-#define SCANPP_INPUT_SCANNER
+#ifndef SCANPP_INPUT_SCANNER_H
+#define SCANPP_INPUT_SCANNER_H
 
 #include "internal/data_structs.hpp"
 #include "internal/check_type.hpp"
