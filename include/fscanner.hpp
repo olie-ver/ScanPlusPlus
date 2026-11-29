@@ -81,10 +81,12 @@ namespace scanpp {
             size_t getNextLinePosition(size_t pos) const;
             size_t getPrevLinePosition(size_t pos) const;
 
-            size_t _size;
-            long long curPos;
-
             bool readForward = true;
+
+            size_t _size;
+            size_t curPos;
+            
+            long long bufferPos;
 
             size_t tokenStart = 0;
             size_t tokenEnd = 0;

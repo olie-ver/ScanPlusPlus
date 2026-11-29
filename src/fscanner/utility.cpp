@@ -16,7 +16,7 @@ namespace scanpp {
     }
 
     size_t fscanner::tellg() {
-
+        return curPos;
     }
 
     void fscanner::seekg(long long pos, std::ios::seekdir dir = std::ios::cur) {
@@ -39,12 +39,14 @@ namespace scanpp {
         tokenStart = curPos;
         tokenEnd = curPos;
 
-        // readForward = true; //Not sure if I should reset it to true every time you seek
-
         next.clear();
         prev.clear();
 
         nextLine.invalidate();
         prevLine.invalidate();
+    }
+
+    size_t fscanner::size() {
+        return _size;
     }
 }
