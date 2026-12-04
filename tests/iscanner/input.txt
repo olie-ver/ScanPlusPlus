@@ -195,3 +195,6 @@ This will be the prev line after I get the next one #getPrevLine()
 The previous line is the previous line
 This test is gonna suck                             #mixGetLineToken()
 Here's another line to make it worse
+The next three lines will be empty                  #emptyLines
+
+

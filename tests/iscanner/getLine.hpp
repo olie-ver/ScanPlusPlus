@@ -127,3 +127,16 @@ TEST(iscanner, mixGetLineToken) {
     ASSERT_EQ(scanner.getNext(), "another");
     ASSERT_EQ(scanner.getPrevLine(), "Here's another line to make it worse");
 }
+
+TEST(iscanner, emptyLine) {
+    scanner.clear();
+
+    ASSERT_EQ(scanner.getNextLine(), "The next three lines will be empty                  #emptyLines");
+
+    ASSERT_EQ(scanner.getNextLine(), "");
+    ASSERT_EQ(scanner.getNextLine(), "");
+    ASSERT_EQ(scanner.getNextLine(), "");
+    ASSERT_EQ(scanner.getPrevLine(), "");
+    ASSERT_EQ(scanner.getFirstLine(), "The next three lines will be empty                  #emptyLines");
+    ASSERT_EQ(scanner.getLastLine(), "");
+}

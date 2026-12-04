@@ -58,4 +58,5 @@ S_TEST(
     SEQ(iscanner, getLastLine), //getLine.hpp
     SEQ(iscanner, getPrevLine), //getLine.hpp
     SEQ(iscanner, mixGetLineToken), //getLine.hpp
+    SEQ(iscanner, emptyLine), //getLine.hpp
 );

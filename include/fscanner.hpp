@@ -21,10 +21,9 @@ namespace scanpp {
 
             size_t size();
 
-            void swap(std::string_view view);
+            void swap(std::filesystem::path path);
 
             bool hasNext();
-
             bool hasPrev();
 
             bool hasNextLine();
@@ -81,12 +80,14 @@ namespace scanpp {
             size_t getNextLinePosition(size_t pos) const;
             size_t getPrevLinePosition(size_t pos) const;
 
+            inline static const size_t BUFFERSIZE = 1024;
+
             bool readForward = true;
 
             size_t _size;
             size_t curPos;
             
-            long long bufferPos;
+            size_t bufferPos;
 
             size_t tokenStart = 0;
             size_t tokenEnd = 0;
