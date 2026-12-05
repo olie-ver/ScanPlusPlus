@@ -29,7 +29,7 @@ namespace scanpp {
         _size = file.tellg();
         file.seekg(0, std::ios::beg);
 
-        curPos = 0;
+        curPos = -1;
         bufferPos = -1;
     }
 

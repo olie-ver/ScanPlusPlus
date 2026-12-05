@@ -84,10 +84,14 @@ namespace scanpp {
 
             bool readForward = true;
 
+            /// @brief The size of the file
             size_t _size;
+            
+            /// @brief Where we are in the file
             size_t curPos;
             
-            size_t bufferPos;
+            /// @brief Where we are in the buffer
+            long long bufferPos; //because the buffers are 1024 bytes, a long long is fine to use (don't need size_t)
 
             size_t tokenStart = 0;
             size_t tokenEnd = 0;

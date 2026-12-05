@@ -1,5 +1,6 @@
 #include <testpp/testpp.hpp>
 #include "split.hpp"
+#include <iostream>
 
 #include "../../include/fscanner.hpp"
 
@@ -37,12 +38,13 @@ TEST(fscanner, getNext_1026Char) {
     std::string token;
 
     stream.read(buffer.data(), 1026);
+    buffer.resize(stream.gcount());
 
     std::vector<std::string> tokens = split(buffer);
     
     ASSERT_SIZE(tokens, 1);
 
-    for (const auto& t : tokens) {
-        ASSERT_EQ(scanner.getNext(), t);
-    }
+    std::string str = scanner.getNext();
+
+    ASSERT_STR_EQ(str, tokens[0]);
 }
