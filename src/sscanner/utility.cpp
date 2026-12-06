@@ -1,7 +1,8 @@
 #include "../../include/sscanner.hpp"
 
 namespace scanpp {
-    sscanner::sscanner(std::string_view view) : tokenStart(0), tokenEnd(0), _size(view.size()), curPos(0), buffer(view), readForward(true) {}
+    sscanner::sscanner(std::string_view view) : readForward(true), _size(view.size()), tokenStart(0), 
+        tokenEnd(0), curPos(0), buffer(view), next({}), prev({}), nextLine({}), prevLine({}) {}
 
     void sscanner::swap(std::string_view view) {
         tokenStart = 0;

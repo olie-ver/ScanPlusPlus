@@ -1,7 +1,8 @@
 #include "../../include/iscanner.hpp"
 
 namespace scanpp {
-    iscanner::iscanner(std::istream& stream) : curPos(0), stream(stream) {}
+    iscanner::iscanner(std::istream& stream) : stream(stream), buffer(), readForward(true), 
+        tokenStart(0), tokenEnd(0), curPos(0), next({}), prev({}) {}
 
     void iscanner::seekg(long long pos, std::ios::seekdir dir) {
         long long seekTo;

@@ -3,7 +3,10 @@
 #include <iostream>
 
 namespace scanpp {
-    fscanner::fscanner(std::filesystem::path path) : curPos(-1), file(path, std::ios::ate) {
+    fscanner::fscanner(std::filesystem::path path) : readForward(true), _size(-1), curPos(-1), bufferPos(-1), 
+        tokenStart(0), tokenEnd(0), file(path, std::ios::ate), before(), current(), after(), next({}), prev({}), 
+        nextLine({}), prevLine({})
+    {
         if (!file.is_open()) {
             std::cout << "File not open" << std::endl;
             std::string message("Couldn't open up the file at the specified path: ");
@@ -13,6 +16,8 @@ namespace scanpp {
 
         _size = file.tellg();
         file.seekg(0, std::ios::beg);
+
+        std::cout << "CONSTRUCTED FSCANNER FROM PATH: " << path << std::endl;
     }
 
     void fscanner::swap(std::filesystem::path path) {
@@ -31,10 +36,16 @@ namespace scanpp {
 
         curPos = -1;
         bufferPos = -1;
+
+        std::cout << "SWAPPED TO: " << path << std::endl;
     }
 
     size_t fscanner::tellg() {
         return curPos;
+    }
+
+    void fscanner::close() {
+        file.close();
     }
 
     // void fscanner::seekg(long long pos, std::ios::seekdir dir = std::ios::cur) {

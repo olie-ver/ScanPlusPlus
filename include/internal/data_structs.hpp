@@ -7,9 +7,9 @@
 
 namespace scanpp::internal {
     struct Token {
-        size_t tokenStart;
-        size_t tokenEnd;
-        std::string token;
+        size_t tokenStart = -1;
+        size_t tokenEnd = -1;
+        std::string token = "";
 
         constexpr bool empty() noexcept { return token.empty(); }
 
@@ -20,7 +20,7 @@ namespace scanpp::internal {
         bool valid = false;
         size_t lineStart = 0;
         size_t lineEnd = 0;
-        std::string line;
+        std::string line = "";
 
         constexpr void invalidate() noexcept { valid = false; line.clear(); }
     };

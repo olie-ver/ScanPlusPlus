@@ -22,6 +22,7 @@ namespace scanpp {
             size_t size();
 
             void swap(std::filesystem::path path);
+            void close();
 
             bool hasNext();
             bool hasPrev();
@@ -82,7 +83,7 @@ namespace scanpp {
 
             inline static const size_t BUFFERSIZE = 1024;
 
-            bool readForward = true;
+            bool readForward;
 
             /// @brief The size of the file
             size_t _size;
@@ -93,8 +94,8 @@ namespace scanpp {
             /// @brief Where we are in the buffer
             long long bufferPos; //because the buffers are 1024 bytes, a long long is fine to use (don't need size_t)
 
-            size_t tokenStart = 0;
-            size_t tokenEnd = 0;
+            size_t tokenStart;
+            size_t tokenEnd;
 
             std::ifstream file;
 

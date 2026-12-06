@@ -156,10 +156,10 @@ namespace scanpp {
             std::reference_wrapper<std::istream> stream;
             std::string buffer;
 
-            bool readForward = true;
+            bool readForward;
 
-            size_t tokenStart = 0;
-            size_t tokenEnd = 0;
+            size_t tokenStart;
+            size_t tokenEnd;
 
             long long curPos;
 

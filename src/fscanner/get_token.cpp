@@ -4,6 +4,11 @@
 
 namespace scanpp {
     std::string fscanner::getNext() {
+        std::cout << "CALLING GET NEXT" << std::endl;
+        if (curPos == _size) {
+            return "";
+        }
+
         if (bufferPos == -1) {
             if (after.empty()) {
                 std::swap(before, current);
@@ -36,57 +41,59 @@ namespace scanpp {
         while (bufferPos < current.size() && std::iswspace(current[bufferPos])) {
             bufferPos++;
             curPos++;
-        }
+        
+            //accounts for needing to shift buffers while reading a ton of whitespace
+            if (bufferPos == current.size() && curPos < _size) { //need to shift buffers over
+                std::cout << "SWAPPING BUFFERS1" << std::endl;
+                std::swap(before, current);
+                std::swap(current, after);
 
-        if (bufferPos == current.size() && curPos < _size) { //need to shift buffers over
-            std::cout << "SWAPPING BUFFERS1" << std::endl;
-            std::swap(before, current);
-            std::swap(current, after);
+                //if the current buffer is empty, it needs to read
+                if (current.empty()) {
+                    size_t numBytes = std::min(_size - curPos, BUFFERSIZE);
+                    current.resize(numBytes);
+                    file.read(current.data(), numBytes);
 
-            //if the current buffer is empty, it needs to read
-            if (current.empty()) {
-                size_t numBytes = std::min(_size - curPos, BUFFERSIZE);
-                current.resize(numBytes);
-                file.read(current.data(), numBytes);
+                    std::cout << "READING" << std::endl;
+                    std::cout << "CURRENT BUFFER SIZE:" << current.size() << std::endl;
+                }
+                after.clear();
+                bufferPos = 0;
 
-                std::cout << "READING" << std::endl;
-                std::cout << "CURRENT BUFFER SIZE:" << current.size() << std::endl;
+                std::cout << "CURPOS: " << curPos << std::endl;
             }
-            after.clear();
-            bufferPos = 0;
         }
 
         while (bufferPos < current.size() && !std::iswspace(current[bufferPos])) {
             token.push_back(current[bufferPos]);
             bufferPos++;
             curPos++;
-        }
 
-        if (bufferPos == current.size() && curPos < _size) { //need to shift buffers over
-            std::cout << "SWAPPING BUFFERS2" << std::endl;
-            std::swap(before, current);
-            std::swap(current, after);
-            //if the current buffer is empty, it needs to read
-            if (current.empty()) {
-                size_t numBytes = std::min(_size - curPos, BUFFERSIZE);
-                current.resize(numBytes);
-                file.read(current.data(), numBytes);
+            //accounts for needing to switch buffers while reading a ton of non-whitespace characters
+            if (bufferPos == current.size() && curPos < _size) { //need to shift buffers over
+                std::cout << "SWAPPING BUFFERS2" << std::endl;
+                std::swap(before, current);
+                std::swap(current, after);
+                //if the current buffer is empty, it needs to read
+                if (current.empty()) {
+                    size_t numBytes = std::min(_size - curPos, BUFFERSIZE);
+                    current.resize(numBytes);
+                    file.read(current.data(), numBytes);
 
-                std::cout << "READING" << std::endl;
+                    std::cout << "READING" << std::endl;
+                }
+                after.clear();
+                bufferPos = 0;
             }
-            after.clear();
-            bufferPos = 0;
-        }
-
-        while (bufferPos < current.size() && !std::iswspace(current[bufferPos])) {
-            token.push_back(current[bufferPos]);
-            bufferPos++;
-            curPos++;
         }
 
         std::cout << "BEFORE BUFFER: \"" << before << "\"\n";
         std::cout << "CURRENT BUFFER: \"" << current << "\"\n";
         std::cout << "AFTER BUFFER: \"" << after << "\"\n";
+        std::cout << "CURPOS: " << curPos << std::endl;
+        std::cout << "BUFFERPOS: " << bufferPos << std::endl << std::endl;
+
+        tokenEnd = curPos;
 
         return token;
     }

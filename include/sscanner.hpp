@@ -163,12 +163,13 @@ namespace scanpp {
             /// @brief This value is either true or false.
             /// A value of true means that the scanner continue reading forwards
             /// A value of false means that scanner is reading backwards
-            bool readForward = true;
-
-            size_t tokenStart = 0;
-            size_t tokenEnd = 0;
+            bool readForward;
 
             size_t _size;
+
+            size_t tokenStart;
+            size_t tokenEnd;
+
             long long curPos;
             std::string buffer;
 
