@@ -52,13 +52,13 @@ TEST(fscanner, getNext_1026Char) {
     ASSERT_EQ(scanner.getNext(), "");
 }
 
-TEST(fscanner, 2048whitespace_txt) {
+TEST(fscanner, getNext_2048whitespace_txt) {
     scanpp::fscanner scanner("tests/fscanner/files/2048whitespace.txt");
 
     ASSERT_EQ(scanner.getNext(), "");
 }
 
-TEST(fscanner, chaoticbuffer_txt) {
+TEST(fscanner, getNext_chaoticbuffer_txt) {
     scanpp::fscanner scanner("tests/fscanner/files/chaoticbuffering.txt");
 
     std::ifstream stream("tests/fscanner/files/chaoticbuffering.txt");
@@ -83,14 +83,37 @@ TEST(fscanner, chaoticbuffer_txt) {
     ASSERT_EQ(scanner.getNext(), "");
 }
 
-TEST(fscanner, oneLongWord) {
+TEST(fscanner, getNext_oneLongWord) {
     //onelongword.txt should contain the letter 'a' 1986 times
     scanpp::fscanner scanner("tests/fscanner/files/onelongword.txt");
     ASSERT_EQ(scanner.getNext(), std::string(1986, 'a'));
 }
 
-TEST(fscanner, oneReallyLongWord) {
+TEST(fscanner, getNext_oneReallyLongWord) {
     //onereallylongword.txt should contain the letter 'a' 5958 times
     scanpp::fscanner scanner("tests/fscanner/files/onereallylongword.txt");
     ASSERT_EQ(scanner.getNext(), std::string(5958, 'a'));
+}
+
+TEST(fscanner, getFirst) {
+    scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");
+    ASSERT_EQ(scanner.getFirst(), "Lorem");
+
+    scanner.swap("tests/fscanner/files/1026buffer.txt");
+    ASSERT_EQ(scanner.getFirst(), "hi");
+
+    scanner.swap("tests/fscanner/files/2048whitespace.txt");
+    ASSERT_EQ(scanner.getFirst(), "");
+
+    scanner.swap("tests/fscanner/files/4112loremipsum.txt");
+    ASSERT_EQ(scanner.getFirst(), "Lorem");
+
+    scanner.swap("tests/fscanner/files/chaoticbuffering.txt");
+    ASSERT_EQ(scanner.getFirst(), "cuckoo");
+
+    scanner.swap("tests/fscanner/files/onelongword.txt");
+    ASSERT_EQ(scanner.getFirst(), std::string(1986, 'a'));
+
+    scanner.swap("tests/fscanner/files/onereallylongword.txt");
+    ASSERT_EQ(scanner.getFirst(), std::string(5958, 'a'));
 }
