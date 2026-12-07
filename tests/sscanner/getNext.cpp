@@ -72,11 +72,10 @@ TEST(sscanner, getNextHandlesAllWhiteSpace) {
     ASSERT_EQ(sscanner.getNext(), "");
 }
 
-//This fails because getLast() sets the position before the start of the last token
-// TEST(sscanner, readPastEndReturnsEmpty) {
-//     std::string str1 = "     Lorem        ipsum       dolor sit amet, consectetur adipiscing elit. Integer egestas.";
-//     scanpp::sscanner scan1(str1);
-//     ASSERT_EQ(scan1.getLast(), "egestas.");
-//     ASSERT_EQ(scan1.getNext(), "");
-//     ASSERT_EQ(scan1.getNext(), "");
-// }
+TEST(sscanner, readPastEndReturnsEmpty) {
+    std::string str1 = "     Lorem        ipsum       dolor sit amet, consectetur adipiscing elit. Integer egestas.";
+    scanpp::sscanner scan1(str1);
+    ASSERT_EQ(scan1.getLast(), "egestas.");
+    ASSERT_EQ(scan1.getNext(), "");
+    ASSERT_EQ(scan1.getNext(), "");
+}
