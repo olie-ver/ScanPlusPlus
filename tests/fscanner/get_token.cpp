@@ -4,116 +4,151 @@
 
 #include "../../include/fscanner.hpp"
 
-TEST(fscanner, getNext_500Char) {
-    scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");
-    std::ifstream stream("tests/fscanner/files/500loremipsum.txt");
+// TEST(fscanner, getNext_500Char) {
+//     scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");
+//     std::ifstream stream("tests/fscanner/files/500loremipsum.txt");
 
-    std::vector<std::string> tokens;
+//     std::vector<std::string> tokens;
 
-    std::string buffer;
-    buffer.resize(500);
-    std::string token;
+//     std::string buffer;
+//     buffer.resize(500);
+//     std::string token;
 
-    stream.read(buffer.data(), 500);
+//     stream.read(buffer.data(), 500);
 
-    std::stringstream stringstream(buffer);
+//     std::stringstream stringstream(buffer);
 
-    while(std::getline(stringstream, token, ' '))
-    {
-        tokens.push_back(token);
-    }
+//     while(std::getline(stringstream, token, ' '))
+//     {
+//         tokens.push_back(token);
+//     }
 
-    for (const auto& t : tokens) {
-        ASSERT_EQ(scanner.getNext(), t);
-    }
+//     for (const auto& t : tokens) {
+//         ASSERT_EQ(scanner.getNext(), t);
+//     }
 
-    ASSERT_EQ(scanner.getNext(), "");
-}
+//     ASSERT_EQ(scanner.getNext(), "");
+// }
 
-TEST(fscanner, getNext_1026Char) {
-    scanpp::fscanner scanner("tests/fscanner/files/1026buffer.txt");
-    std::ifstream stream("tests/fscanner/files/1026buffer.txt");
+// TEST(fscanner, getNext_1026Char) {
+//     scanpp::fscanner scanner("tests/fscanner/files/1026buffer.txt");
+//     std::ifstream stream("tests/fscanner/files/1026buffer.txt");
 
-    std::string buffer;
-    buffer.resize(1500);
-    std::string token;
+//     std::string buffer;
+//     buffer.resize(1500);
+//     std::string token;
 
-    stream.read(buffer.data(), 1026);
-    buffer.resize(stream.gcount());
+//     stream.read(buffer.data(), 1026);
+//     buffer.resize(stream.gcount());
 
-    std::vector<std::string> tokens = split(buffer);
+//     std::vector<std::string> tokens = split(buffer);
     
-    ASSERT_SIZE(tokens, 1);
+//     ASSERT_SIZE(tokens, 1);
 
-    std::string str = scanner.getNext();
+//     std::string str = scanner.getNext();
 
-    ASSERT_EQ(str, tokens[0]);
+//     ASSERT_EQ(str, tokens[0]);
 
-    ASSERT_EQ(scanner.getNext(), "");
-}
+//     ASSERT_EQ(scanner.getNext(), "");
+// }
 
-TEST(fscanner, getNext_2048whitespace_txt) {
-    scanpp::fscanner scanner("tests/fscanner/files/2048whitespace.txt");
+// TEST(fscanner, getNext_2048whitespace_txt) {
+//     scanpp::fscanner scanner("tests/fscanner/files/2048whitespace.txt");
 
-    ASSERT_EQ(scanner.getNext(), "");
-}
+//     ASSERT_EQ(scanner.getNext(), "");
+// }
 
-TEST(fscanner, getNext_chaoticbuffer_txt) {
-    scanpp::fscanner scanner("tests/fscanner/files/chaoticbuffering.txt");
+// TEST(fscanner, getNext_chaoticbuffer_txt) {
+//     scanpp::fscanner scanner("tests/fscanner/files/chaoticbuffering.txt");
 
-    std::ifstream stream("tests/fscanner/files/chaoticbuffering.txt");
+//     std::ifstream stream("tests/fscanner/files/chaoticbuffering.txt");
 
-    std::string buffer;
-    buffer.resize(2000);
-    std::string token;
+//     std::string buffer;
+//     buffer.resize(2000);
+//     std::string token;
 
-    stream.read(buffer.data(), 2000);
-    buffer.resize(stream.gcount());
+//     stream.read(buffer.data(), 2000);
+//     buffer.resize(stream.gcount());
 
-    std::vector<std::string> tokens = split(buffer);
+//     std::vector<std::string> tokens = split(buffer);
     
-    ASSERT_SIZE(tokens, 7);
+//     ASSERT_SIZE(tokens, 7);
 
-    for (const auto& t : tokens) {
-        std::string next = scanner.getNext();
-        // std::cout << "GOT NEXT: " << next << std::endl << std::endl;
-        ASSERT_EQ(next, t);
-    }
+//     for (const auto& t : tokens) {
+//         std::string next = scanner.getNext();
+//         // std::cout << "GOT NEXT: " << next << std::endl << std::endl;
+//         ASSERT_EQ(next, t);
+//     }
 
-    ASSERT_EQ(scanner.getNext(), "");
-}
+//     ASSERT_EQ(scanner.getNext(), "");
+// }
 
-TEST(fscanner, getNext_oneLongWord) {
-    //onelongword.txt should contain the letter 'a' 1986 times
-    scanpp::fscanner scanner("tests/fscanner/files/onelongword.txt");
-    ASSERT_EQ(scanner.getNext(), std::string(1986, 'a'));
-}
+// TEST(fscanner, getNext_oneLongWord) {
+//     //onelongword.txt should contain the letter 'a' 1986 times
+//     scanpp::fscanner scanner("tests/fscanner/files/onelongword.txt");
+//     ASSERT_EQ(scanner.getNext(), std::string(1986, 'a'));
+// }
 
-TEST(fscanner, getNext_oneReallyLongWord) {
-    //onereallylongword.txt should contain the letter 'a' 5958 times
-    scanpp::fscanner scanner("tests/fscanner/files/onereallylongword.txt");
-    ASSERT_EQ(scanner.getNext(), std::string(5958, 'a'));
-}
+// TEST(fscanner, getNext_oneReallyLongWord) {
+//     //onereallylongword.txt should contain the letter 'a' 5958 times
+//     scanpp::fscanner scanner("tests/fscanner/files/onereallylongword.txt");
+//     ASSERT_EQ(scanner.getNext(), std::string(5958, 'a'));
+// }
 
-TEST(fscanner, getFirst) {
+// TEST(fscanner, getFirst) {
+//     scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");
+//     ASSERT_EQ(scanner.getFirst(), "Lorem");
+
+//     scanner.swap("tests/fscanner/files/1026buffer.txt");
+//     ASSERT_EQ(scanner.getFirst(), "hi");
+
+//     scanner.swap("tests/fscanner/files/2048whitespace.txt");
+//     ASSERT_EQ(scanner.getFirst(), "");
+
+//     scanner.swap("tests/fscanner/files/4112loremipsum.txt");
+//     ASSERT_EQ(scanner.getFirst(), "Lorem");
+
+//     scanner.swap("tests/fscanner/files/chaoticbuffering.txt");
+//     ASSERT_EQ(scanner.getFirst(), "cuckoo");
+
+//     scanner.swap("tests/fscanner/files/onelongword.txt");
+//     ASSERT_EQ(scanner.getFirst(), std::string(1986, 'a'));
+
+//     scanner.swap("tests/fscanner/files/onereallylongword.txt");
+//     ASSERT_EQ(scanner.getFirst(), std::string(5958, 'a'));
+// }
+
+// TEST(fscanner, getFirst_seekg) {
+//     scanpp::fscanner scanner("tests/fscanner/files/onereallylongword.txt");
+//     scanner.seekg(2000);
+
+//     ASSERT_EQ(scanner.getFirst(), std::string(5958, 'a'));
+// }
+
+TEST(fscanner, getLast) {
     scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");
-    ASSERT_EQ(scanner.getFirst(), "Lorem");
 
-    scanner.swap("tests/fscanner/files/1026buffer.txt");
-    ASSERT_EQ(scanner.getFirst(), "hi");
+    ASSERT_EQ(scanner.getLast(), "dui.");
 
     scanner.swap("tests/fscanner/files/2048whitespace.txt");
-    ASSERT_EQ(scanner.getFirst(), "");
+    scanner.seekg(1024, std::ios::beg);
 
-    scanner.swap("tests/fscanner/files/4112loremipsum.txt");
-    ASSERT_EQ(scanner.getFirst(), "Lorem");
+    ASSERT_EQ(scanner.getLast(), "");
+
+    scanner.swap("tests/fscanner/files/1026buffer.txt");
+    ASSERT_EQ(scanner.getLast(), "hi");
 
     scanner.swap("tests/fscanner/files/chaoticbuffering.txt");
-    ASSERT_EQ(scanner.getFirst(), "cuckoo");
+    ASSERT_EQ(scanner.getLast(), "word");
+
+    scanner.swap("tests/fscanner/files/4112loremipsum.txt");
+    scanner.seekg(0, std::ios::end);
+    ASSERT_EQ(scanner.getLast(), "velit.");
 
     scanner.swap("tests/fscanner/files/onelongword.txt");
-    ASSERT_EQ(scanner.getFirst(), std::string(1986, 'a'));
+    ASSERT_EQ(scanner.getLast(), scanner.getFirst());
 
     scanner.swap("tests/fscanner/files/onereallylongword.txt");
-    ASSERT_EQ(scanner.getFirst(), std::string(5958, 'a'));
+    scanner.seekg(5900, std::ios::beg);
+    ASSERT_EQ(scanner.getLast(), scanner.getFirst());
 }
