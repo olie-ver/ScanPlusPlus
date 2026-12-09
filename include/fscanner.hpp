@@ -81,27 +81,44 @@ namespace scanpp {
             size_t getNextLinePosition(size_t pos) const;
             size_t getPrevLinePosition(size_t pos) const;
 
+            /// @brief Used when you want to make current point at the after buffer
+            void shiftBufferForwards();
+
+            /// @brief Used when you want to make the current buffer point at the before buffer
+            void shiftBufferBackwards();
+
             inline static const size_t BUFFERSIZE = 1024;
 
+            struct Buffer {
+                std::string buf;
+                size_t start = 0;
+
+                constexpr void clear() noexcept { buf.clear(); start = 0; }
+                constexpr bool empty() const noexcept { return buf.empty(); }
+                constexpr size_t size() const noexcept { return buf.size(); }
+                constexpr void resize(size_t size) { buf.resize(size); }
+                constexpr char* data() noexcept { return buf.data(); }
+                constexpr char& operator[](size_t pos) noexcept { return buf[pos]; }
+                constexpr friend std::ostream& operator<<(std::ostream& stream, const Buffer& buf) noexcept { return stream << buf.buf; }
+            };
+
             bool readForward;
+            bool needsRead;
 
             /// @brief The size of the file
             size_t _size;
             
             /// @brief Where we are in the file
             size_t curPos;
-            
-            /// @brief Where we are in the buffer
-            long long bufferPos; //because the buffers are 1024 bytes, a long long is fine to use (don't need size_t)
 
             size_t tokenStart;
             size_t tokenEnd;
 
             std::ifstream file;
 
-            std::string before;
-            std::string current;
-            std::string after;
+            Buffer before;
+            Buffer current;
+            Buffer after;
 
             internal::Token next;
             internal::Token prev;

@@ -3,8 +3,8 @@
 #include <iostream>
 
 namespace scanpp {
-    fscanner::fscanner(std::filesystem::path path) : readForward(true), _size(-1), curPos(0), bufferPos(-1), 
-        tokenStart(0), tokenEnd(0), file(path, std::ios::ate), before(), current(), after(), next({}), prev({}), 
+    fscanner::fscanner(std::filesystem::path path) : readForward(true), needsRead(true), _size(-1), curPos(0), 
+        tokenStart(0), tokenEnd(0), file(path, std::ios::ate), before({}), current({}), after({}), next({}), prev({}), 
         nextLine({}), prevLine({})
     {
         if (!file.is_open()) {
@@ -16,8 +16,6 @@ namespace scanpp {
 
         _size = file.tellg();
         file.seekg(0, std::ios::beg);
-
-        std::cout << "CONSTRUCTED FSCANNER FROM PATH: " << path << std::endl;
     }
 
     void fscanner::swap(std::filesystem::path path) {
@@ -35,9 +33,7 @@ namespace scanpp {
         file.seekg(0, std::ios::beg);
 
         curPos = -1;
-        bufferPos = -1;
-
-        std::cout << "SWAPPED TO: " << path << std::endl;
+        needsRead = true;
     }
 
     size_t fscanner::tellg() {
@@ -74,100 +70,45 @@ namespace scanpp {
         nextLine.invalidate();
         prevLine.invalidate();
 
-        size_t currentBufferStart = curPos - bufferPos;
-        size_t beforeBufferStart = currentBufferStart - before.size();
-        size_t afterBufferStart = currentBufferStart + current.size();
+        std::cout << before.start << std::endl;
+        std::cout << current.start << std::endl;
+        std::cout << after.start << std::endl;
+        std::cout << seekTo << std::endl;
 
-        std::cout << "SEEKTO: " << seekTo << std::endl;
-        std::cout << "CURPOS: " << curPos << std::endl;
-        std::cout << "BUFFERPOS: " << bufferPos << std::endl;
-        std::cout << "CURRENTBUFFERSTART: " << currentBufferStart << std::endl;
-        std::cout << "BEFOREBUFFERSTART: " << beforeBufferStart << std::endl;
-        std::cout << "AFTERBUFFERSTART: " << afterBufferStart << std::endl;
-
-        if (beforeBufferStart <= seekTo && seekTo < currentBufferStart) { //if need to go into backwards buffer
-            std::swap(before, current);
-            std::swap(before, after);
-            before.clear();
-
-            std::cout << "Swapping to before buffer" << std::endl;
-
-            bufferPos = seekTo - beforeBufferStart;
-        } else if (afterBufferStart <= seekTo && seekTo <= afterBufferStart + after.size()) { //if need to go into after buffer
-            std::swap(before, current);
-            std::swap(current, after);
-            after.clear();
-
-            std::cout << "Swapping to after buffer" << std::endl;
-
-            bufferPos = seekTo - afterBufferStart;
-        } else if (!(currentBufferStart <= seekTo && seekTo < afterBufferStart)){ //if not inside current buffer
+        if (before.start <= seekTo && seekTo < current.start) { //if need to go into backwards buffer
+            shiftBufferBackwards();
+        } else if (after.start <= seekTo && seekTo <= after.start + after.size()) { //if need to go into after buffer
+            shiftBufferForwards();
+        } else if (!(current.start <= seekTo && seekTo < after.start)){ //if not inside current buffer
             before.clear();
             current.clear();
             after.clear();
 
             std::cout << "clearing all buffers" << std::endl;
 
-            bufferPos = -1; //it will need to read on the next operation
+            needsRead = true;
         } else {
-            bufferPos = seekTo - currentBufferStart;
-
             std::cout << "Not swapping buffers" << std::endl;
         }
 
         curPos = seekTo;
-
-        //if the position to seek to is between currentBufferStart and afterBufferStart
-        //  set curPos to that position, and bufferPos to be that position in the buffer
-        //if the position to seek to is between beforeBufferStart and currentBufferStart
-        //  swap before and current and then swap before and after, then clear before
-        //  original:
-        //      before -> before.data()
-        //      current -> current.data()
-        //      after -> after.data()
-        //  want (because I'm supposed to seek backwards into the before buffer,
-        //  ie, current points to what came before it, and after points to what was originally being pointed at):
-        //      before -> cleared
-        //      current -> before.data()
-        //      after -> current.data()
-        //  swap before and current: 
-        //      before -> current.data()
-        //      current -> before.data()
-        //      after -> after.data()
-        //  swap before and after:
-        //      before -> after.data()
-        //      current -> before.data()
-        //      after -> current.data()
-        //  clear before:
-        //      before -> cleared
-        //      current -> before.data()
-        //      after -> current.data()
-
-        //if the position to seek to is between afterBufferStart and afterBufferStart + after.size()
-        // swap before and current, current and after, then clear after
-        //  original:
-        //      before -> before.data()
-        //      current -> current.data()
-        //      after -> after.data()
-        //  want:
-        //      before -> current.data()
-        //      current -> after.data()
-        //      after -> cleared
-        //  swap before and current:
-        //      before -> current.data()
-        //      current -> before.data()
-        //      after -> after.data()
-        //  swap current and after:
-        //      before -> current.data()
-        //      current -> after.data()
-        //      after -> before.data()
-        //  clear after:
-        //      before -> current.data()
-        //      current -> after.data()
-        //      after -> cleared
     }
 
     size_t fscanner::size() {
         return _size;
+    }
+
+    void fscanner::shiftBufferBackwards() { // before -> b.data, cur -> c.data, after -> a.data
+        std::cout << "Swapping to before buffer" << std::endl;
+        std::swap(before, current); // before -> c.data, cur -> b.data, after -> a.data
+        std::swap(before, after); // before -> a.data, cur -> b.data, after -> c.data
+        before.clear(); // before -> cleared, cur -> b.data, after -> c.data
+    }
+
+    void fscanner::shiftBufferForwards() { // before -> b.data, cur -> c.data, after -> a.data
+        std::cout << "Swapping to after buffer" << std::endl;
+        std::swap(before, current); // before -> c.data, cur -> b.data, after -> a.data
+        std::swap(current, after);  // before -> c.data, cur -> a.data, after -> b.data
+        after.clear();              // before -> c.data, cur -> a.data, after -> cleared
     }
 }

@@ -12,8 +12,8 @@ namespace scanpp::internal {
         std::string token = "";
 
         constexpr bool empty() noexcept { return token.empty(); }
-
         constexpr void clear() noexcept { token.clear(); }
+        constexpr void push_back(char c) { token.push_back(c); }
     };
 
     struct Line {
@@ -23,6 +23,7 @@ namespace scanpp::internal {
         std::string line = "";
 
         constexpr void invalidate() noexcept { valid = false; line.clear(); }
+        constexpr void push_back(char c) { line.push_back(c); }
     };
 }
 
