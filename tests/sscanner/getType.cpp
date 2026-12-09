@@ -1,49 +1,53 @@
 #include <testpp/testpp.hpp>
 
 #include "../../include/sscanner.hpp"
+#include <iostream>
 
-TEST(sscanner, getChar) {
+TEST(sscanner, getNextByte) {
     std::string str = "Hi hi";
     scanpp::sscanner scanner(str);
 
-    ASSERT_EQ(*scanner.getFirstChar(), 'H');
-    ASSERT_EQ(*scanner.getNextChar(), 'i');
-    ASSERT_EQ(*scanner.getNextChar(), ' ');
-    ASSERT_EQ(*scanner.getNextChar(), 'h');
-    ASSERT_EQ(*scanner.getNextChar(), 'i');
-    ASSERT_EQ(scanner.getNextChar(), std::nullopt);
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'H'});
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'i'});
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{' '});
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'h'});
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'i'});
+    ASSERT_EQ(scanner.getNextByte(), std::nullopt);
 
-    scanner.seekg(0);
+    scanner.seekg(0, std::ios::beg);
 
-    scanner.getFirstChar();
-    ASSERT_EQ(scanner.getNext(), "Hi");
-    ASSERT_EQ(scanner.getNextChar(), 'h');
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'H'});
+    EXPECT_EQ(scanner.getNext(), "Hi");
+    ASSERT_EQ(scanner.getNextByte(), std::byte{' '});
+    ASSERT_EQ(scanner.getNextByte(), std::byte{'h'});
     ASSERT_EQ(scanner.getNext(), "hi");
 
-    ASSERT_EQ(*scanner.getLastChar(), 'i');
-    ASSERT_EQ(*scanner.getPrevChar(), 'h');
-    ASSERT_EQ(*scanner.getPrevChar(), ' ');
-    ASSERT_EQ(*scanner.getPrevChar(), 'i');
-    ASSERT_EQ(*scanner.getPrevChar(), 'H');
-    ASSERT_EQ(scanner.getPrevChar(), std::nullopt);
+    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'i'});
+    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'h'});
+    ASSERT_EQ(*scanner.getPrevByte(), std::byte{' '});
+    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'i'});
+    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'H'});
+    ASSERT_EQ(scanner.getPrevByte(), std::nullopt);
 
-    scanner.getLastChar();
+    ASSERT_EQ(scanner.getNext(), "Hi");
+    ASSERT_EQ(scanner.getNext(), "hi");
+    ASSERT_EQ(scanner.getNext(), "");
 
     ASSERT_EQ(scanner.getPrev(), "hi");
-    ASSERT_EQ(scanner.getPrevChar(), ' ');
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{' '});
     ASSERT_EQ(scanner.getPrev(), "Hi");
 
-    scanner.getFirstChar();
-    ASSERT_EQ(scanner.getPrev(), "");
-    scanner.getFirstChar();
-    scanner.getNextChar();
+    scanner.getNextByte();
+    ASSERT_EQ(scanner.getPrev(), "Hi");
+    scanner.getNextByte();
+    scanner.getNextByte();
     ASSERT_EQ(scanner.getPrev(), "Hi");
 
-    char f = *scanner.getFirstChar();
-    char c = *scanner.getNextChar();
-    scanner.getNextChar();
-    ASSERT_EQ(*scanner.getPrevChar(), c);
-    ASSERT_EQ(*scanner.getPrevChar(), f);
+    std::byte f = *scanner.getNextByte();
+    std::byte c = *scanner.getNextByte();
+
+    ASSERT_EQ(*scanner.getPrevByte(), c);
+    ASSERT_EQ(*scanner.getPrevByte(), f);
 }
 
 TEST(sscanner, getBool) {

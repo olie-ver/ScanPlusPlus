@@ -1,6 +1,8 @@
 #include <testpp/testpp.hpp>
 
+#include <iostream>
 #include "../../include/sscanner.hpp"
+#include "../split.hpp"
 
 TEST(sscanner, getNext) {
     std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
@@ -78,4 +80,22 @@ TEST(sscanner, readPastEndReturnsEmpty) {
     ASSERT_EQ(scan1.getLast(), "egestas.");
     ASSERT_EQ(scan1.getNext(), "");
     ASSERT_EQ(scan1.getNext(), "");
+}
+
+TEST(sscanner, getNextMiddleWhiteSpace) {
+    std::string str = "Lorem                              ipsum";
+    scanpp::sscanner scan(str);
+
+    scan.seekg(10, std::ios::beg);
+    ASSERT_EQ(scan.getNext(), "ipsum");
+}
+
+TEST(sscanner, getNextHandlesCharTokens) {
+    std::string str = " a b c d e f g h i j k l m n o p q r s t u v w x y z ";
+    scanpp::sscanner scanner(str);
+
+    std::vector<std::string> tokens = split(str);
+    for (const auto& l : tokens) {
+        ASSERT_EQ(scanner.getNext(), l);
+    }
 }

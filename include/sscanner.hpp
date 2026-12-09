@@ -23,31 +23,57 @@ namespace scanpp {
 
             /// @brief Allows you to randomly access the buffer.
             ///     Does not allow you to seek outside buffer boundaries
-            void seekg(long long pos, std::ios::seekdir dir = std::ios::cur);
+            // void seekg(long long pos, std::ios::seekdir dir = std::ios::cur);
+
+            /// @brief Allows you to seek within the buffer.
+            ///     Clamps out of boundary positions to within the buffer
+            /// @param pos the position in the buffer
+            void seekg(std::streampos pos);
+
+            /// @brief Allows you to seek within the buffer.
+            ///     Clamps out of boundary positions to within the buffer
+            /// @param off the offset of how much you want to move in
+            /// @param dir the direction within the buffer
+            void seekg(std::streamoff off, std::ios::seekdir dir);
 
             /// @brief Gets the current position of the buffer
-            size_t tellg();
+            std::streampos tellg() const;
 
             /// @brief gets the size of the underlying contents
-            size_t size();
+            size_t size() const;
 
             /// @brief Allows you to change the contents of the sscanner
             void swap(std::string_view view);
 
-            /// @brief returns true if there's another token that can be consumed from the back
+            /// @brief returns true if there's another token ahead of the current position
             bool hasNext();
 
-            /// @brief returns true if there's another token that can be consumed from the front
+            /// @brief returns true if there's another token before the current position
             bool hasPrev();
 
+            /// @brief Returns true if there's another line ahead of the current position
             bool hasNextLine();
+
+            /// @brief Returns true if there's another line before the current position
             bool hasPrevLine();
 
+            /// @brief Gets the first line in the buffer. Returns "" if there's not a first line
             std::string getFirstLine();
+
+            /// @brief Gets the next line in the buffer. Returns "" if there's not another line
             std::string getNextLine();
+
+            /// @brief Gets the previous line in the buffer. Returns "" if there's not a previous line
             std::string getPrevLine();
+
+            /// @brief Gets the last line in the buffer. Returns "" if there's not a last line
             std::string getLastLine();
 
+
+            /// @brief Checks if the next token is of the passed in type
+            /// @tparam T the type that you want to check for. Must be a primitive type excluding char and unsigned char
+            /// @param base the base of the type you want to check for. Has no effect if the type does not allow bases such as floats and bools
+            /// @return true if the next token can be interpreted as the asked type
             template <typename T>
             requires requires (T val) { std::is_fundamental_v<T>; }
             inline bool nextIs(size_t base = 0) {
@@ -58,6 +84,10 @@ namespace scanpp {
                 return internal::getAs<T>(next.token, base).has_value();
             }
 
+            /// @brief Checks if the prev token is of the passed in type
+            /// @tparam T the type that you want to check for. Must be a primitive type excluding char and unsigned char
+            /// @param base the base of the type you want to check for. Has no effect if the type does not allow bases such as floats and bools
+            /// @return true if the prev token can be interpreted as the asked type
             template <typename T>
             requires requires (T val) { std::is_fundamental_v<T>; }
             inline bool prevIs(size_t base = 0) {
@@ -68,6 +98,10 @@ namespace scanpp {
                 return internal::getAs<T>(prev.token, base).has_value();
             }
 
+            /// @brief Gets the next token as the passed in type
+            /// @tparam T the type that you want to check for. Must be a primitive type excluding char and unsigned char
+            /// @param base the base of the type you want to check for. Has no effect if the type does not allow bases such as floats and bools
+            /// @return an optional containing the value if the next token is that passed in type, std::nullopt otherwise
             template <typename T>
             requires requires (T val) { std::is_fundamental_v<T>; }
             inline std::optional<T> getNextAs(size_t base = 0) {
@@ -87,6 +121,10 @@ namespace scanpp {
                 return val;
             }
 
+            /// @brief Gets the prev token as the passed in type
+            /// @tparam T the type that you want to check for. Must be a primitive type excluding char and unsigned char
+            /// @param base the base of the type you want to check for. Has no effect if the type does not allow bases such as floats and bools
+            /// @return an optional containing the value if the prev token is that passed in type, std::nullopt otherwise
             template <typename T>
             requires requires (T val) { std::is_fundamental_v<T>; }
             inline std::optional<T> getPrevAs(size_t base = 0) {
@@ -106,55 +144,65 @@ namespace scanpp {
                 return val;
             }
 
-            bool hasFirstChar();
-            bool hasNextChar();
-            bool hasPrevChar();
-            bool hasLastChar();
+            /// @brief checks if there's another byte in the buffer
+            bool hasNextByte();
 
-            std::optional<char> getFirstChar();
-            std::optional<char> getNextChar();
-            std::optional<char> getPrevChar();
-            std::optional<char> getLastChar();
+            /// @brief checks if there's a previous byte in the buffer
+            bool hasPrevByte();
 
-            bool hasFirstUChar();
-            bool hasNextUChar();
-            bool hasPrevUChar();
-            bool hasLastUChar();
+            /// @brief returns the next byte if there is one
+            std::optional<std::byte> getNextByte();
 
-            std::optional<unsigned char> getFirstUChar();
-            std::optional<unsigned char> getNextUChar();
-            std::optional<unsigned char> getPrevUChar();
-            std::optional<unsigned char> getLastUChar();
+            /// @brief returns the previous byte if there is one
+            std::optional<std::byte> getPrevByte();
 
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.
             std::string getFirst();
 
+            /// @brief gets the first token in the buffer.
+            /// This does not modify the position in the buffer
             std::string peekFirst();
 
             /// @brief gets the next token in the buffer
             /// @return returns the empty string if you read past the buffer
             std::string getNext();
 
+            /// @brief gets the next token in the buffer.
+            /// This does not modify the position in the buffer
             std::string peekNext();
 
             /// @brief gets the last token in the buffer
             /// This modifies curPos to point before the last token in the buffer.
             std::string getLast();
 
+            /// @brief gets the last token in the buffer.
+            /// This does not modify the position in the buffer
             std::string peekLast();
 
             /// @brief gets the previous token in the buffer
             /// @return returns the empty string if you read past the buffer
             std::string getPrev();
 
+            /// @brief gets the previous token in the buffer.
+            /// This does not modify the position in the buffer
             std::string peekPrev();
 
         private:
+            /// @brief Finds the next token from a given offset
+            /// if 'from' is inside of a token, it will return that whole token
             internal::Token findNext(long long from);
+
+            /// @brief Finds the prev token from a given offset
+            /// if 'from' is inside of a token, it will return that whole token
             internal::Token findPrev(long long from);
 
+            /// @brief Finds the next line from a given offset
+            /// if 'from' is inside of a line, it will return that whole line
             internal::Line findNextLine(long long from);
+
+            /// @brief Finds the prev line from a given offset
+            /// if 'from' is inside of a line, it will return that whole line
             internal::Line findPrevLine(long long from);
 
             size_t getNextLinePosition(size_t pos) const;

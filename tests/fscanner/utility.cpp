@@ -91,7 +91,7 @@ TEST(fscanner, seekg) {
     scanner.seekg(2000, std::ios::cur); //seeking into the after buffer
     ASSERT_EQ(scanner.tellg(), 2005);
 
-    std::cout << "MAMEEMAMOW" << std::endl;
+    // std::cout << "MAMEEMAMOW" << std::endl;
     // std::cout << std::string(buffer.begin() + 2005, buffer.end()) << std::endl;
     ASSERT_EQ(scanner.getNext(), "maximus.");
 
@@ -108,7 +108,7 @@ TEST(fscanner, seekg) {
     ASSERT_EQ(scanner.getNext(), "tellus");
 
     // std::cout << std::string(buffer.begin(), buffer.begin() + 981) << std::endl;
-    std::cout << "SEEKING TO 981" << std::endl;
+    // std::cout << "SEEKING TO 981" << std::endl;
     scanner.seekg(981, std::ios::beg); //seek onto the edge of the before buffer
     ASSERT_EQ(scanner.getNext(), "malesuada");
 }

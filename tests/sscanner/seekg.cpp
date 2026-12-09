@@ -45,11 +45,11 @@ TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartNext) {
     scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getPrev(), "hello");
 
-    scanner.seekg(pos, std::ios::beg);
-    ASSERT_EQ(scanner.getNextChar(), 'w');
+    scanner.seekg(pos + 1, std::ios::beg);
+    ASSERT_EQ(scanner.getNextByte(), std::byte{'w'});
 
     scanner.seekg(pos, std::ios::beg);
-    ASSERT_EQ(scanner.getPrevChar(), 'o');
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{'o'});
 }
 
 TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartPrev) {
@@ -64,8 +64,8 @@ TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartPrev) {
     ASSERT_EQ(scanner.getNext(), "world");
 
     scanner.seekg(pos, std::ios::beg);
-    ASSERT_EQ(scanner.getPrevChar(), 'o');
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{'o'});
 
-    scanner.seekg(pos, std::ios::beg);
-    ASSERT_EQ(scanner.getNextChar(), 'w');
+    scanner.seekg(pos + 1, std::ios::beg);
+    ASSERT_EQ(scanner.getNextByte(), std::byte{'w'});
 }

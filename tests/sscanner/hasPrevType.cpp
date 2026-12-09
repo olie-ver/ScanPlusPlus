@@ -2,23 +2,14 @@
 
 #include "../../include/sscanner.hpp"
 
-TEST(sscanner, hasPrevChar) {
+TEST(sscanner, hasPrevByte) {
     std::string str = "hi there";
     scanpp::sscanner scanner(str);
 
-    ASSERT_FALSE(scanner.hasPrevChar());
+    ASSERT_FALSE(scanner.hasPrevByte());
     scanner.seekg(str.size());
-    ASSERT_TRUE(scanner.hasPrevChar());
+    ASSERT_TRUE(scanner.hasPrevByte());
 } 
-
-TEST(sscanner, hasPrevUChar) {
-    std::string str = "hi there";
-    scanpp::sscanner scanner(str);
-
-    ASSERT_FALSE(scanner.hasPrevUChar());
-    scanner.seekg(str.size());
-    ASSERT_TRUE(scanner.hasPrevUChar());
-}
 
 TEST(sscanner, hasPrevBool) {
     std::string str = "TRUE TrUe FALSE fAlSe T F 0 1 what's up 001 .";

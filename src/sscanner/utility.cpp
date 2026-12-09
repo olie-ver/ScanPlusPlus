@@ -20,29 +20,12 @@ namespace scanpp {
         prevLine.invalidate();
     }
 
-    size_t sscanner::size() {
+    size_t sscanner::size() const {
         return _size;
     }
 
-    void sscanner::seekg(long long pos, std::ios::seekdir dir) {
-        long long seekTo;
-        switch (dir) {
-            case std::ios::cur:
-                seekTo = curPos + pos;
-                break;
-            case std::ios::beg:
-                seekTo = pos;
-                break;
-            case std::ios::end:
-                seekTo = _size + pos;
-                break;
-        }
-
-        curPos = std::clamp(seekTo, static_cast<long long>(0), static_cast<long long>(_size));
-        tokenStart = curPos;
-        tokenEnd = curPos;
-
-        // readForward = true; //Not sure if I should reset it to true every time you seek
+    void sscanner::seekg(std::streampos pos) {
+        curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
 
         next.clear();
         prev.clear();
@@ -51,7 +34,32 @@ namespace scanpp {
         prevLine.invalidate();
     }
 
-    size_t sscanner::tellg() {
-        return curPos;
+    void sscanner::seekg(std::streamoff off, std::ios::seekdir dir) {
+        std::streampos pos;
+        switch (dir) {
+            case std::ios::cur:
+                pos = curPos + off;
+                break;
+            case std::ios::beg:
+                pos = off;
+                break;
+            case std::ios::end:
+                pos = off + _size;
+                break;
+        }
+
+        curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
+        tokenStart = curPos;
+        tokenEnd = curPos;
+
+        next.clear();
+        prev.clear();
+
+        nextLine.invalidate();
+        prevLine.invalidate();
+    }
+
+    std::streampos sscanner::tellg() const {
+        return static_cast<std::streampos>(curPos);
     }
 }

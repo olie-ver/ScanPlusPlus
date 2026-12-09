@@ -3,123 +3,30 @@
 #include <iostream>
 
 namespace scanpp {
-    std::optional<char> sscanner::getFirstChar() {
-        if (_size > 0) {
-            curPos = 0;
-            tokenStart = 0;
-            tokenEnd = 0;
-            readForward = true;
-            
-            next.clear();
-            prev.clear();
-
-            return buffer[0];
-        }
-
-        return std::nullopt;
+    bool sscanner::hasNextByte() {
+        return curPos < _size;
     }
 
-    std::optional<char> sscanner::getNextChar() {
-        if (hasNextChar()) {
+    bool sscanner::hasPrevByte() {
+        return curPos > 0;
+    }
+
+    std::optional<std::byte> sscanner::getNextByte() {
+        if (curPos < _size) {
+            std::byte byte{std::bit_cast<unsigned char>(buffer[curPos])};
             curPos++;
-            tokenStart = curPos;
-            tokenEnd = curPos;
-            readForward = true;
-
-            next.clear();
-            prev.clear();
-            return buffer[curPos];
+            return byte;
         }
-
         return std::nullopt;
     }
 
-    std::optional<char> sscanner::getPrevChar() {
-        if (hasPrevChar()) {
+    std::optional<std::byte> sscanner::getPrevByte() {
+        if (curPos > 0) {
             curPos--;
-            tokenStart = curPos;
-            tokenEnd = curPos;
-            readForward = false;
-
-            next.clear();
-            prev.clear();
-            return buffer[curPos];
+            std::byte byte{std::bit_cast<unsigned char>(buffer[curPos])};
+            return byte;
         }
 
-        return std::nullopt;
-    }
-    
-    std::optional<char> sscanner::getLastChar() {
-        if (_size > 0) {
-            curPos = _size - 1;
-            tokenStart = _size;
-            tokenEnd = _size;
-            readForward = false;
-
-            next.clear();
-            prev.clear();
-            return buffer[_size - 1];
-        }
-        return std::nullopt;
-    }
-
-    std::optional<unsigned char> sscanner::getFirstUChar() {
-        if (_size > 0) {
-            curPos = 0;
-            tokenStart = 0;
-            tokenEnd = 0;
-            readForward = true;
-            
-            next.clear();
-            prev.clear();
-
-            return std::bit_cast<unsigned char>(buffer[0]);
-        }
-
-        return std::nullopt;
-    }
-
-    std::optional<unsigned char> sscanner::getNextUChar() {
-        if (hasNextUChar()) {
-            curPos++;
-            tokenStart = curPos;
-            tokenEnd = curPos;
-            readForward = true;
-
-            next.clear();
-            prev.clear();
-            return std::bit_cast<unsigned char>(buffer[curPos]);
-        }
-
-        return std::nullopt;
-    }
-
-    std::optional<unsigned char> sscanner::getPrevUChar() {
-        if (hasPrevUChar()) {
-            curPos--;
-            tokenStart = curPos;
-            tokenEnd = curPos;
-            readForward = false;
-
-            next.clear();
-            prev.clear();
-            return std::bit_cast<unsigned char>(buffer[curPos]);
-        }
-
-        return std::nullopt;
-    }
-    
-    std::optional<unsigned char> sscanner::getLastUChar() {
-        if (_size > 0) {
-            curPos = _size - 1;
-            tokenStart = _size;
-            tokenEnd = _size;
-            readForward = false;
-
-            next.clear();
-            prev.clear();
-            return std::bit_cast<unsigned char>(buffer[_size - 1]);
-        }
         return std::nullopt;
     }
 }

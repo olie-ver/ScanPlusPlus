@@ -265,7 +265,7 @@ TEST(sscanner, mixNextLine_PrevLine) {
     EXPECT_EQ(scanner.getPrevLine(), "");
     EXPECT_EQ(scanner.tellg(), 0);
     EXPECT_EQ(scanner.getNextLine(), "");
-    EXPECT_EQ(scanner.tellg(), 1); //Failed, scanner.tellg() = 2
+    EXPECT_EQ(scanner.tellg(), 1); 
 
     str = "\r\n";
     scanner.swap(str);
@@ -281,7 +281,7 @@ TEST(sscanner, mixNextLine_PrevLine) {
     EXPECT_EQ(scanner.getNextLine(), "");
     EXPECT_EQ(scanner.tellg(), 4);
     EXPECT_EQ(scanner.getPrevLine(), "");
-    EXPECT_EQ(scanner.tellg(), 2); //Failed, scanner.tellg() = 0
+    EXPECT_EQ(scanner.tellg(), 2); 
     
     str = "This string is all on one line";
     scanner.swap(str);
@@ -293,7 +293,7 @@ TEST(sscanner, mixNextLine_PrevLine) {
 
     EXPECT_EQ(scanner.getFirstLine(), "This string has two lines.");
     EXPECT_EQ(scanner.getNextLine(), " This is the second line");
-    EXPECT_EQ(scanner.getPrevLine(), "This string has two lines."); //Failed, scanner.getPrevLine() = ""
+    EXPECT_EQ(scanner.getPrevLine(), "This string has two lines.");
 
     str = "This string has two lines.\r\n But the first line has the carriage return character";
     scanner.swap(str);
@@ -308,7 +308,7 @@ TEST(sscanner, mixNextLine_PrevLine) {
     EXPECT_EQ(scanner.getLastLine(), "");
     EXPECT_EQ(scanner.getPrevLine(), " so there's a lot to keep track of");
     EXPECT_EQ(scanner.getPrevLine(), "as well as newline characters");
-    EXPECT_EQ(scanner.getNextLine(), " so there's a lot to keep track of"); //Failed, scanner.getNextLine() = ""
+    EXPECT_EQ(scanner.getNextLine(), " so there's a lot to keep track of"); 
 }
 
 TEST(sscanner, mixNextLine_PrevLine_CRLF) {
@@ -318,10 +318,10 @@ TEST(sscanner, mixNextLine_PrevLine_CRLF) {
     EXPECT_EQ(scanner.getFirstLine(), "First");
     EXPECT_EQ(scanner.getNextLine(), "Second");
     EXPECT_EQ(scanner.getPrevLine(), "First");
-    EXPECT_EQ(scanner.getNextLine(), "Second"); //Failed, scanner.getNextLine() = ""
-    EXPECT_EQ(scanner.getNextLine(), "Third"); //Failed, scanner.getNextLine() = "Second"
-    EXPECT_EQ(scanner.getPrevLine(), "Second"); //Failed, scanner.getPrevLine() = "First"
-    EXPECT_EQ(scanner.getPrevLine(), "First"); //Failed, scanner.getPrevLine() = ""
+    EXPECT_EQ(scanner.getNextLine(), "Second"); 
+    EXPECT_EQ(scanner.getNextLine(), "Third");
+    EXPECT_EQ(scanner.getPrevLine(), "Second");
+    EXPECT_EQ(scanner.getPrevLine(), "First");
 }
 
 TEST(sscanner, mixNextLine_PrevLine_SingleLine) {
@@ -341,5 +341,5 @@ TEST(sscanner, mixNextLine_PrevLine_EmptyLines) {
     EXPECT_EQ(scanner.getNextLine(), "");
     EXPECT_EQ(scanner.getPrevLine(), "First");
     EXPECT_EQ(scanner.getNextLine(), "");
-    EXPECT_EQ(scanner.getNextLine(), "Third"); //Failed, scanner.getNextLine() = ""
+    EXPECT_EQ(scanner.getNextLine(), "Third");
 }

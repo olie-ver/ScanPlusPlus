@@ -5,7 +5,7 @@ namespace scanpp {
         internal::Token token;
         readForward = true;
 
-        if (from >= _size - 1) {
+        if (from > _size - 1) {
             token.tokenStart = from;
             token.tokenEnd = from;
             token.token = "";

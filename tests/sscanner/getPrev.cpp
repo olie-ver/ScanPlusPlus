@@ -1,6 +1,7 @@
 #include <testpp/testpp.hpp>
 
 #include "../../include/sscanner.hpp"
+#include "../split.hpp"
 
 TEST(sscanner, getPrev) {
     std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
@@ -77,4 +78,25 @@ TEST(sscanner, getPrevHandlesAllWhiteSpace) {
     scanpp::sscanner sscanner(str);
     ASSERT_EQ(sscanner.getLast(), "");
     ASSERT_EQ(sscanner.getPrev(), "");
+}
+
+TEST(sscanner, getPrevMiddleWhiteSpace) {
+    std::string str = "Lorem                              ipsum";
+    scanpp::sscanner scan(str);
+
+    scan.seekg(28, std::ios::beg);
+    ASSERT_EQ(scan.getPrev(), "Lorem");
+}
+
+TEST(sscanner, getPrevHandlesCharTokens) {
+    std::string str = " a b c d e f g h i j k l m n o p q r s t u v w x y z ";
+    scanpp::sscanner scanner(str);
+
+    std::vector<std::string> tokens = split(str);
+    std::reverse(tokens.begin(), tokens.end());
+    scanner.seekg(0, std::ios::end);
+
+    for (const auto& l : tokens) {
+        ASSERT_EQ(scanner.getPrev(), l);
+    }
 }

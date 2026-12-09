@@ -32,6 +32,10 @@ namespace scanpp {
         _size = file.tellg();
         file.seekg(0, std::ios::beg);
 
+        before.clear();
+        current.clear();
+        after.clear();
+
         curPos = -1;
         needsRead = true;
     }
@@ -69,11 +73,6 @@ namespace scanpp {
 
         nextLine.invalidate();
         prevLine.invalidate();
-
-        std::cout << before.start << std::endl;
-        std::cout << current.start << std::endl;
-        std::cout << after.start << std::endl;
-        std::cout << seekTo << std::endl;
 
         if (before.start <= seekTo && seekTo < current.start) { //if need to go into backwards buffer
             shiftBufferBackwards();

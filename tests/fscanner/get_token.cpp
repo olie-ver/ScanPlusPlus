@@ -128,9 +128,28 @@ TEST(fscanner, getNext_oneReallyLongWord) {
     ASSERT_EQ(scanner.getNext(), std::string(5958, 'a'));
 }
 
+TEST(fscanner, getNext_largeWhitespaceCenter) {
+    scanpp::fscanner scanner("tests/fscanner/files/largewhitespacecenter.txt");
+    scanner.seekg(20, std::ios::beg);
 
+    ASSERT_EQ(scanner.getNext(), "ipsum");
+}
 
+TEST(fscanner, getNext_OneCharTokens) {
+    scanpp::fscanner scanner("tests/fscanner/files/alphabet.txt");
+    std::ifstream stream("tests/fscanner/files/alphabet.txt");
 
+    std::string str;
+    str.resize(100);
+    stream.read(str.data(), 100);
+    str.resize(stream.gcount());
+
+    std::vector<std::string> letters = split(str);
+
+    for (const auto& t : letters) {
+        ASSERT_EQ(scanner.getNext(), t);
+    }
+}
 
 // TEST(fscanner, getLast) {
 //     scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");
@@ -153,11 +172,23 @@ TEST(fscanner, getNext_oneReallyLongWord) {
 //     ASSERT_EQ(scanner.getLast(), "velit.");
 
 //     scanner.swap("tests/fscanner/files/onelongword.txt");
+//     ASSERT_EQ(scanner.getLast(), std::string(1986, 'a'));
+
+//     scanner.swap("tests/fscanner/files/onereallylongword.txt");
+//     scanner.seekg(5900, std::ios::beg);
+//     ASSERT_EQ(scanner.getLast(), std::string(5958, 'a'));
+// }
+
+// TEST(fscanner, getLast_getFirstAgree) {
+//     scanpp::fscanner scanner("tests/fscanner/files/onelongword.txt");
 //     ASSERT_EQ(scanner.getLast(), scanner.getFirst());
 
 //     scanner.swap("tests/fscanner/files/onereallylongword.txt");
 //     scanner.seekg(5900, std::ios::beg);
-//     ASSERT_EQ(scanner.getLast(), scanner.getFirst());
+//     std::string last = scanner.getLast();
+//     scanner.seekg(5900, std::ios::beg);
+//     std::string first = scanner.getFirst();
+//     ASSERT_EQ(last, first);
 // }
 
 // TEST(fscanner, getPrev_500loremipsum) {
@@ -186,4 +217,42 @@ TEST(fscanner, getNext_oneReallyLongWord) {
 //     ASSERT_EQ(scanner.getLast(), "hi");
 
 //     ASSERT_EQ(scanner.getPrev(), "");
+// }
+
+// TEST(fscanner, getPrev_OneCharTokens) {
+//     scanpp::fscanner scanner("tests/fscanner/files/alphabet.txt");
+//     std::ifstream stream("tests/fscanner/files/alphabet.txt");
+
+//     std::string str;
+//     str.resize(100);
+//     stream.read(str.data(), 100);
+//     str.resize(stream.gcount());
+
+//     std::vector<std::string> letters = split(str);
+//     std::reverse(letters.begin(), letters.end());
+
+//     scanner.seekg(0, std::ios::end);
+
+//     for (const auto& t : letters) {
+//         ASSERT_EQ(scanner.getPrev(), t);
+//     }
+// }
+
+// TEST(fscanner, getPrev_4112loremipsum) {
+//     scanpp::fscanner scanner("tests/fscanner/files/4112loremipsum.txt");
+//     std::ifstream stream("tests/fscanner/files/4112loremipsum.txt");
+
+//     std::string buffer;
+//     buffer.resize(4112);
+//     stream.read(buffer.data(), 4112);
+//     std::vector<std::string> tokens = split(buffer);
+
+//     ASSERT_EQ(scanner.getPrev(), "");
+//     ASSERT_EQ(scanner.getLast(), "velit.");
+
+//     for (size_t i = tokens.size() - 2; i != -1; i--) {
+//         std::string token = scanner.getPrev();
+//         std::cout << "GOT: " << token << std::endl;
+//         ASSERT_EQ(token, tokens[i]);
+//     }
 // }
