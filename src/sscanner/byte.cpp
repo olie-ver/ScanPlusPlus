@@ -15,6 +15,12 @@ namespace scanpp {
         if (curPos < _size) {
             std::byte byte{std::bit_cast<unsigned char>(buffer[curPos])};
             curPos++;
+
+            next.clear();
+            prev.clear();
+            nextLine.invalidate();
+            prevLine.invalidate();
+            
             return byte;
         }
         return std::nullopt;
@@ -24,6 +30,12 @@ namespace scanpp {
         if (curPos > 0) {
             curPos--;
             std::byte byte{std::bit_cast<unsigned char>(buffer[curPos])};
+
+            next.clear();
+            prev.clear();
+            nextLine.invalidate();
+            prevLine.invalidate();
+
             return byte;
         }
 

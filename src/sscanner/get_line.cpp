@@ -18,6 +18,8 @@ namespace scanpp {
 
         readForward = true;
 
+        next.clear();
+        prev.clear();
         nextLine.invalidate();
         prevLine.invalidate();
 
@@ -48,6 +50,8 @@ namespace scanpp {
 
         readForward = false;
 
+        next.clear();
+        prev.clear();
         nextLine.invalidate();
         prevLine.invalidate();
 
@@ -80,6 +84,8 @@ namespace scanpp {
 
         readForward = true;
 
+        next.clear();
+        prev.clear();
         nextLine.invalidate();
         prevLine.invalidate();
 
@@ -117,6 +123,8 @@ namespace scanpp {
 
         readForward = false;
 
+        next.clear();
+        prev.clear();
         nextLine.invalidate();
         prevLine.invalidate();
 

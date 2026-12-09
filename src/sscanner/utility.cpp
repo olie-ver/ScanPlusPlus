@@ -60,6 +60,6 @@ namespace scanpp {
     }
 
     std::streampos sscanner::tellg() const {
-        return static_cast<std::streampos>(curPos);
+        return std::streampos{curPos};
     }
 }

@@ -21,10 +21,6 @@ namespace scanpp {
             inline sscanner(std::array<char, T> view) : tokenStart(0), tokenEnd(0), _size(T), curPos(0),
                 buffer(view.begin(), view.end()), readForward(true) {};
 
-            /// @brief Allows you to randomly access the buffer.
-            ///     Does not allow you to seek outside buffer boundaries
-            // void seekg(long long pos, std::ios::seekdir dir = std::ios::cur);
-
             /// @brief Allows you to seek within the buffer.
             ///     Clamps out of boundary positions to within the buffer
             /// @param pos the position in the buffer
@@ -68,7 +64,6 @@ namespace scanpp {
 
             /// @brief Gets the last line in the buffer. Returns "" if there's not a last line
             std::string getLastLine();
-
 
             /// @brief Checks if the next token is of the passed in type
             /// @tparam T the type that you want to check for. Must be a primitive type excluding char and unsigned char

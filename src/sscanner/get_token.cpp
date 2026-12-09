@@ -8,6 +8,11 @@ namespace scanpp {
         tokenEnd = token.tokenEnd;
         tokenStart = token.tokenStart;
 
+        next.clear();
+        prev.clear();
+        nextLine.invalidate();
+        prevLine.invalidate();
+
         return token.token;
     }
 
@@ -18,12 +23,17 @@ namespace scanpp {
 
         if (!next.empty()) {
             std::string token = std::move(next.token);
-            next.clear();
-            prev.clear();
 
             curPos = next.tokenEnd;
             tokenEnd = next.tokenEnd;
             tokenStart = next.tokenStart;
+
+
+
+            next.clear();
+            prev.clear();
+            nextLine.invalidate();
+            prevLine.invalidate();
 
             return token;
         }
@@ -35,6 +45,9 @@ namespace scanpp {
 
         next.clear();
         prev.clear();
+        nextLine.invalidate();
+        prevLine.invalidate();
+
         return token.token;
     }
 
@@ -44,6 +57,11 @@ namespace scanpp {
         curPos = token.tokenStart;
         tokenStart = token.tokenStart;
         tokenEnd = token.tokenEnd;
+
+        next.clear();
+        prev.clear();
+        nextLine.invalidate();
+        prevLine.invalidate();
 
         return token.token;
     }
@@ -55,12 +73,15 @@ namespace scanpp {
 
         if (!prev.empty()) {
             std::string token = std::move(prev.token);
-            prev.clear();
-            next.clear();
 
             curPos = prev.tokenStart;
             tokenStart = prev.tokenStart;
             tokenEnd = prev.tokenEnd;
+
+            next.clear();
+            prev.clear();
+            nextLine.invalidate();
+            prevLine.invalidate();
 
             return token;
         }
@@ -70,8 +91,11 @@ namespace scanpp {
         tokenStart = token.tokenStart;
         tokenEnd = token.tokenEnd;
 
-        prev.clear();
         next.clear();
+        prev.clear();
+        nextLine.invalidate();
+        prevLine.invalidate();
+
         return token.token;
     }
 }
