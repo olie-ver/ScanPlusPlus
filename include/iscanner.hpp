@@ -163,26 +163,6 @@ namespace scanpp {
             /// @brief returns the previous byte if there is one
             std::optional<std::byte> getPrevByte();
 
-            // bool hasFirstChar();
-            // bool hasNextChar();
-            // bool hasPrevChar();
-            // bool hasLastChar();
-
-            // std::optional<char> getFirstChar();
-            // std::optional<char> getNextChar();
-            // std::optional<char> getPrevChar();
-            // std::optional<char> getLastChar();
-
-            // bool hasFirstUChar();
-            // bool hasNextUChar();
-            // bool hasPrevUChar();
-            // bool hasLastUChar();
-
-            // std::optional<unsigned char> getFirstUChar();
-            // std::optional<unsigned char> getNextUChar();
-            // std::optional<unsigned char> getPrevUChar();
-            // std::optional<unsigned char> getLastUChar();
-
             /// @brief gets the first token in the buffer.
             /// This modifies curPos to point after the first token in the buffer.
             std::string getFirst();

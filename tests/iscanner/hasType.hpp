@@ -26,33 +26,29 @@
 
 
 
-TEST(iscanner, hasChar) {
+TEST(iscanner, hasByte) {
     scanner.clear();
-    ASSERT_FALSE(scanner.hasFirstChar());
-    ASSERT_FALSE(scanner.hasNextChar());
-    ASSERT_FALSE(scanner.hasPrevChar());
-    ASSERT_FALSE(scanner.hasLastChar());
+    ASSERT_FALSE(scanner.hasNextByte());
+    ASSERT_FALSE(scanner.hasPrevByte());
 
     ASSERT_EQ(scanner.getNext(), "Woohoo");
     scanner.seekg(0, std::ios::beg);
 
-    ASSERT_TRUE(scanner.hasFirstChar());
-    ASSERT_TRUE(scanner.hasNextChar());
-    ASSERT_TRUE(scanner.hasLastChar());
+    ASSERT_TRUE(scanner.hasNextByte());
+    scanner.seekg(0, std::ios::end);
+    ASSERT_TRUE(scanner.hasPrevByte());
 
     scanner.seekg(2, std::ios::beg);
-    ASSERT_TRUE(scanner.hasPrevChar());
+    ASSERT_TRUE(scanner.hasPrevByte());
 
     scanner.clear();
     ASSERT_EQ(scanner.getNext(), "a");
     scanner.seekg(0, std::ios::beg);
-    ASSERT_TRUE(scanner.hasFirstChar());
-    ASSERT_TRUE(scanner.hasNextChar());
-    ASSERT_TRUE(scanner.hasLastChar());
-    ASSERT_FALSE(scanner.hasPrevChar());
+    ASSERT_TRUE(scanner.hasNextByte());
+    ASSERT_FALSE(scanner.hasPrevByte());
 
     scanner.seekg(0, std::ios::end);
-    ASSERT_TRUE(scanner.hasPrevChar());
+    ASSERT_TRUE(scanner.hasPrevByte());
 }
 
 TEST(iscanner, hasBool) {

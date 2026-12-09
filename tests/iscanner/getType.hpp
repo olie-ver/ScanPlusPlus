@@ -28,27 +28,25 @@
 
 
 
-TEST(iscanner, getChar) {
+TEST(iscanner, getByte) {
     scanner.clear();
-    ASSERT_FALSE(scanner.hasFirstChar());
-    ASSERT_FALSE(scanner.hasNextChar());
-    ASSERT_FALSE(scanner.hasPrevChar());
-    ASSERT_FALSE(scanner.hasLastChar());
+    ASSERT_FALSE(scanner.hasNextByte());
+    ASSERT_FALSE(scanner.hasPrevByte());
 
     ASSERT_EQ(scanner.getNext(), "Woohoo");
     scanner.seekg(0, std::ios::beg);
 
-    ASSERT_EQ(scanner.getFirstChar(), 'W');
-    ASSERT_EQ(scanner.getNextChar(), 'o');
-    ASSERT_EQ(scanner.getPrevChar(), 'W');
-    ASSERT_EQ(scanner.getLastChar(), 'o');
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'W'});
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'o'});
+    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'o'});
+    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'W'});
 
     scanner.clear();
     ASSERT_EQ(scanner.getNext(), "a");
     scanner.seekg(0, std::ios::beg);
-    ASSERT_EQ(scanner.getFirstChar(), 'a');
-    ASSERT_EQ(scanner.getLastChar(), 'a');
-    ASSERT_EQ(scanner.getPrevChar(), std::nullopt);
+    ASSERT_EQ(scanner.getNextByte(), std::byte{'a'});
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{'a'});
+    ASSERT_EQ(scanner.getPrevByte(), std::nullopt);
 }
 
 TEST(iscanner, getBool) {

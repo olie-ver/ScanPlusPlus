@@ -31,7 +31,7 @@ S_TEST(
     SEQ(iscanner, peekLast), //peekToken.hpp
     SEQ(iscanner, peekPrev), //peekToken.hpp
     SEQ(iscanner, peekPrev_NextMix), //peekToken.hpp
-    SEQ(iscanner, hasChar), //hasType.hpp
+    SEQ(iscanner, hasByte), //hasType.hpp
     SEQ(iscanner, hasBool), //hasType.hpp
     SEQ(iscanner, hasShort), //hasType.hpp
     SEQ(iscanner, hasUShort), //hasType.hpp
@@ -42,7 +42,7 @@ S_TEST(
     SEQ(iscanner, hasFloat), //hasType.hpp
     SEQ(iscanner, hasDouble), //hasType.hpp
     SEQ(iscanner, hasLongDouble), //hasType.hpp
-    SEQ(iscanner, getChar), //getType.hpp
+    SEQ(iscanner, getByte), //getType.hpp
     SEQ(iscanner, getBool), //getType.hpp
     SEQ(iscanner, getShort), //getType.hpp
     SEQ(iscanner, getUShort), //getType.hpp

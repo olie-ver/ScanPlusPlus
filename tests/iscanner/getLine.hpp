@@ -128,6 +128,7 @@ TEST(iscanner, mixGetLineToken) {
     ASSERT_EQ(scanner.getPrevLine(), "Here's another line to make it worse");
 }
 
+
 TEST(iscanner, emptyLine) {
     scanner.clear();
 
