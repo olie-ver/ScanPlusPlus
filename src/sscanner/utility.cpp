@@ -1,13 +1,14 @@
 #include "../../include/sscanner.hpp"
+#include <iostream>
 
 namespace scanpp {
     sscanner::sscanner(std::string_view view) : readForward(true), _size(view.size()), tokenStart(0), 
-        tokenEnd(0), curPos(0), buffer(view), next({}), prev({}), nextLine({}), prevLine({}) {}
+        tokenEnd(0), curPos(-1), buffer(view), next({}), prev({}), nextLine({}), prevLine({}) {}
 
     void sscanner::swap(std::string_view view) {
         tokenStart = 0;
         tokenEnd = 0;
-        curPos = 0;
+        curPos = -1;
         _size = view.size();
         buffer = view;
 
@@ -25,30 +26,14 @@ namespace scanpp {
     }
 
     void sscanner::seekg(std::streampos pos) {
-        curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
+        const auto offset = static_cast<std::streamoff>(pos);
 
-        next.clear();
-        prev.clear();
+        curPos = std::clamp(
+            offset - 1,
+            std::streamoff{-1},
+            static_cast<std::streamoff>(_size)
+        );
 
-        nextLine.invalidate();
-        prevLine.invalidate();
-    }
-
-    void sscanner::seekg(std::streamoff off, std::ios::seekdir dir) {
-        std::streampos pos;
-        switch (dir) {
-            case std::ios::cur:
-                pos = curPos + off;
-                break;
-            case std::ios::beg:
-                pos = off;
-                break;
-            case std::ios::end:
-                pos = off + _size;
-                break;
-        }
-
-        curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
         tokenStart = curPos;
         tokenEnd = curPos;
 
@@ -59,7 +44,30 @@ namespace scanpp {
         prevLine.invalidate();
     }
 
+    void sscanner::seekg(std::streamoff off, std::ios::seekdir dir) {
+        std::streamoff pos;
+
+        switch (dir) {
+            case std::ios::beg:
+                pos = off;
+                break;
+
+            case std::ios::cur:
+                pos = static_cast<std::streamoff>(curPos) + 1 + off;
+                break;
+
+            case std::ios::end:
+                pos = static_cast<std::streamoff>(_size) + off + 1;
+                break;
+
+            default:
+                return;
+        }
+
+        seekg(std::streampos(pos));
+    }
+
     std::streampos sscanner::tellg() const {
-        return std::streampos{curPos};
+        return static_cast<std::streampos>(curPos + readForward - (curPos == _size));
     }
 }

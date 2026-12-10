@@ -18,7 +18,7 @@ namespace scanpp {
 
             /// @brief Consstructor for std::array<char>
             template <size_t T>
-            inline sscanner(std::array<char, T> view) : tokenStart(0), tokenEnd(0), _size(T), curPos(0),
+            inline sscanner(std::array<char, T> view) : tokenStart(0), tokenEnd(0), _size(T), curPos(-1),
                 buffer(view.begin(), view.end()), readForward(true) {};
 
             /// @brief Allows you to seek within the buffer.
@@ -186,19 +186,19 @@ namespace scanpp {
         private:
             /// @brief Finds the next token from a given offset
             /// if 'from' is inside of a token, it will return that whole token
-            internal::Token findNext(long long from);
+            internal::Token findNext(size_t from);
 
             /// @brief Finds the prev token from a given offset
             /// if 'from' is inside of a token, it will return that whole token
-            internal::Token findPrev(long long from);
+            internal::Token findPrev(size_t from);
 
             /// @brief Finds the next line from a given offset
             /// if 'from' is inside of a line, it will return that whole line
-            internal::Line findNextLine(long long from);
+            internal::Line findNextLine(size_t from);
 
             /// @brief Finds the prev line from a given offset
             /// if 'from' is inside of a line, it will return that whole line
-            internal::Line findPrevLine(long long from);
+            internal::Line findPrevLine(size_t from);
 
             size_t getNextLinePosition(size_t pos) const;
             size_t getPrevLinePosition(size_t pos) const;
@@ -213,7 +213,7 @@ namespace scanpp {
             size_t tokenStart;
             size_t tokenEnd;
 
-            long long curPos;
+            size_t curPos;
             std::string buffer;
 
             internal::Token next;

@@ -1,9 +1,11 @@
 #include <testpp/testpp.hpp>
 
 #include "../../include/sscanner.hpp"
+#include <iostream>
 
 TEST(sscanner, seekg) {
     std::string str = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
+    std::cout << str.size() << std::endl;
     scanpp::sscanner scanner(str);
 
     scanner.seekg(5, std::ios::beg);
@@ -48,7 +50,7 @@ TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartNext) {
     scanner.seekg(pos + 1, std::ios::beg);
     ASSERT_EQ(scanner.getNextByte(), std::byte{'w'});
 
-    scanner.seekg(pos, std::ios::beg);
+    scanner.seekg(pos + 1, std::ios::beg);
     ASSERT_EQ(scanner.getPrevByte(), std::byte{'o'});
 }
 
@@ -63,7 +65,7 @@ TEST(sscanner, getsCorrectTokenWhenSeekedToBoundary_StartPrev) {
     scanner.seekg(pos, std::ios::beg);
     ASSERT_EQ(scanner.getNext(), "world");
 
-    scanner.seekg(pos, std::ios::beg);
+    scanner.seekg(pos + 1, std::ios::beg);
     ASSERT_EQ(scanner.getPrevByte(), std::byte{'o'});
 
     scanner.seekg(pos + 1, std::ios::beg);

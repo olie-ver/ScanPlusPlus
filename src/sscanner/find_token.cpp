@@ -1,9 +1,15 @@
 #include "../../include/sscanner.hpp"
 
+#include <iostream>
+
 namespace scanpp {
-    scanpp::internal::Token sscanner::findNext(long long from) {
+    scanpp::internal::Token sscanner::findNext(size_t from) {
         internal::Token token;
         readForward = true;
+
+        if (from == -1 || !std::iswspace(buffer[from])) {
+            from++;
+        }
 
         if (from > _size - 1) {
             token.tokenStart = from;
@@ -27,13 +33,20 @@ namespace scanpp {
             from++;
         }
 
-        token.tokenEnd = from;
+        token.tokenEnd = from - 1;
         return token;
     }
 
-    scanpp::internal::Token sscanner::findPrev(long long from) {
+    scanpp::internal::Token sscanner::findPrev(size_t from) {
         internal::Token token;
         readForward = false;
+
+        if (from == 0) {
+            token.tokenStart = from;
+            token.tokenEnd = from;
+            token.token = "";
+            return token;
+        }
 
         from--;
 
@@ -63,7 +76,7 @@ namespace scanpp {
             from++;
         }
 
-        token.tokenEnd = from;
+        token.tokenEnd = from - 1;
         return token;
     }
 }

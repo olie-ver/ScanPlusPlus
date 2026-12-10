@@ -1,18 +1,16 @@
 #include "../../include/sscanner.hpp"
 
-#include <iostream>
-
 namespace scanpp {
-    scanpp::internal::Line sscanner::findNextLine(long long from) {
+
+    internal::Line sscanner::findNextLine(std::size_t from) {
         internal::Line line;
 
-        if (from < 0) {
-            from = 0;
+        if (from > _size) {
+            return line;
         }
 
-        size_t start = std::min(static_cast<size_t>(from), _size);
-
-        if (start == _size) {
+        // A trailing newline creates a final empty line.
+        if (from == _size) {
             if (_size == 0 || buffer[_size - 1] != '\n') {
                 return line;
             }
@@ -25,34 +23,37 @@ namespace scanpp {
             return line;
         }
 
-        size_t end = start;
+        std::size_t end = from;
 
+        // Find the next newline.
         while (end < _size && buffer[end] != '\n') {
             ++end;
         }
 
-        if (end > start && buffer[end - 1] == '\r') {
+        // Exclude the carriage return in CRLF.
+        if (end > from && end < _size && buffer[end - 1] == '\r') {
             --end;
         }
 
-        line.lineStart = start;
+        line.lineStart = from;
         line.lineEnd = end;
-        line.line = std::string(buffer.substr(start, end - start));
+        line.line = std::string(buffer.substr(from, end - from));
         line.valid = true;
 
         return line;
     }
 
-    scanpp::internal::Line sscanner::findPrevLine(long long from) {
+
+    internal::Line sscanner::findPrevLine(std::size_t from) {
         internal::Line line;
 
-        if (from <= 0) {
+        if (from == 0 || from > _size) {
             return line;
         }
 
-        size_t end = std::min(static_cast<size_t>(from), _size);
+        std::size_t end = from;
 
-        // Skip the delimiter immediately preceding the search position.
+        // Skip the delimiter immediately preceding this line.
         if (end > 0 && buffer[end - 1] == '\n') {
             --end;
 
@@ -61,8 +62,9 @@ namespace scanpp {
             }
         }
 
-        size_t start = end;
+        std::size_t start = end;
 
+        // Find the preceding newline.
         while (start > 0 && buffer[start - 1] != '\n') {
             --start;
         }
@@ -74,10 +76,9 @@ namespace scanpp {
 
         return line;
     }
-}
 
-namespace scanpp {
-    size_t sscanner::getNextLinePosition(size_t pos) const {
+
+    std::size_t sscanner::getNextLinePosition(std::size_t pos) const {
         if (pos < _size && buffer[pos] == '\r') {
             ++pos;
         }
@@ -89,7 +90,8 @@ namespace scanpp {
         return pos;
     }
 
-    size_t sscanner::getPrevLinePosition(size_t pos) const {
+
+    std::size_t sscanner::getPrevLinePosition(std::size_t pos) const {
         if (pos > 0 && buffer[pos - 1] == '\n') {
             --pos;
         }
@@ -100,4 +102,5 @@ namespace scanpp {
 
         return pos;
     }
+
 }

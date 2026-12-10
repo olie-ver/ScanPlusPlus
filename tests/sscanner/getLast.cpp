@@ -1,6 +1,7 @@
 #include <testpp/testpp.hpp>
 
 #include "../../include/sscanner.hpp"
+#include <iostream>
 
 TEST(sscanner, getLast) {
     std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";

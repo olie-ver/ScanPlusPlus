@@ -1,17 +1,19 @@
 #include "../../include/sscanner.hpp"
 
+#include <iostream>
+
 namespace scanpp {
     bool sscanner::hasNext() {
         if (!next.empty()) {
             return true;
         }
 
-        long long from = curPos;
+        size_t from = curPos;
         if (!readForward) {
             from = tokenEnd;
         }
 
-        if (from >= _size) {
+        if (from >= _size && from != -1) {
             next.clear();
             return false;
         }
@@ -25,7 +27,7 @@ namespace scanpp {
             return true;
         }
 
-        long long from = curPos;
+        size_t from = curPos;
         if (readForward) {
             from = tokenStart;
         }

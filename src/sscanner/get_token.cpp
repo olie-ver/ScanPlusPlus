@@ -1,5 +1,7 @@
 #include "../../include/sscanner.hpp"
 
+#include <iostream>
+
 namespace scanpp {
     std::string sscanner::getFirst() {
         internal::Token token = findNext(0);
@@ -27,8 +29,6 @@ namespace scanpp {
             curPos = next.tokenEnd;
             tokenEnd = next.tokenEnd;
             tokenStart = next.tokenStart;
-
-
 
             next.clear();
             prev.clear();

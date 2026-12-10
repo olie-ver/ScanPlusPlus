@@ -1,6 +1,7 @@
 #include <testpp/testpp.hpp>
 
 #include "../../include/sscanner.hpp"
+#include <iostream>
 
 TEST(scanner, mixGetFirst_GetPrev) {
     std::string str1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer egestas.";
@@ -23,7 +24,9 @@ TEST(scanner, mixGetNext_GetPrev) {
     ASSERT_EQ(scan1.getFirst(), "Lorem");
     ASSERT_EQ(scan1.getNext(), "ipsum");
     ASSERT_EQ(scan1.getPrev(), "Lorem");
+    // std::cout << "GETPREV" << std::endl;
     ASSERT_EQ(scan1.getPrev(), "");
+    // std::cout << scan1.tellg() << std::endl;
     ASSERT_EQ(scan1.getNext(), "Lorem");
 }
 

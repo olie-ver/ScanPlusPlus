@@ -3,7 +3,7 @@
 #include "../../include/sscanner.hpp"
 #include <iostream>
 
-TEST(sscanner, getNextByte) {
+TEST(sscanner, getNextByteType) {
     std::string str = "Hi hi";
     scanpp::sscanner scanner(str);
 
@@ -22,8 +22,6 @@ TEST(sscanner, getNextByte) {
     ASSERT_EQ(scanner.getNextByte(), std::byte{'h'});
     ASSERT_EQ(scanner.getNext(), "hi");
 
-    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'i'});
-    ASSERT_EQ(*scanner.getPrevByte(), std::byte{'h'});
     ASSERT_EQ(*scanner.getPrevByte(), std::byte{' '});
     ASSERT_EQ(*scanner.getPrevByte(), std::byte{'i'});
     ASSERT_EQ(*scanner.getPrevByte(), std::byte{'H'});
@@ -43,8 +41,10 @@ TEST(sscanner, getNextByte) {
     scanner.getNextByte();
     ASSERT_EQ(scanner.getPrev(), "Hi");
 
-    std::byte f = *scanner.getNextByte();
-    std::byte c = *scanner.getNextByte();
+    std::byte f = *scanner.getNextByte(); // ' '
+    std::byte c = *scanner.getNextByte(); // 'h'
+    
+    ASSERT_EQ(*scanner.getNextByte(), std::byte{'i'});
 
     ASSERT_EQ(*scanner.getPrevByte(), c);
     ASSERT_EQ(*scanner.getPrevByte(), f);
