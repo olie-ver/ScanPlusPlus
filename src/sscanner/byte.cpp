@@ -1,64 +1,51 @@
 #include "../../include/sscanner.hpp"
 
-#include <iostream>
-
 namespace scanpp {
     bool sscanner::hasNextByte() {
-        if (!readForward) {
-            return tokenEnd + 1 < _size;
-        }
-        return curPos + 1 < _size;
+        if (!readForward) { return cMax != _size; }
+        return curPos != _size;
     }
 
     bool sscanner::hasPrevByte() {
-        if (readForward) {
-            return tokenStart - 1 != -1 && tokenStart - 1 >= 0;
-        }
-        return curPos != -1 && curPos - 1 != -1;
+        if (readForward) { return cMin != 0; }
+        return curPos != 0;
     }
 
     std::optional<std::byte> sscanner::getNextByte() {
-        if (hasNextByte()) {
-            if (!readForward) {
-                curPos = tokenEnd;
-            }
+        if (!readForward) { curPos = cMax; }
+
+        readForward = true;
+
+        cMin = curPos;
+        cMax = curPos;
+        
+        if (curPos != _size) {
+            std::byte retVal = std::byte(static_cast<unsigned char>(buffer[curPos]));
 
             curPos++;
-            std::byte byte{std::bit_cast<unsigned char>(buffer[curPos])};
+            cMax = curPos;
 
-            tokenStart = curPos;
-            tokenEnd = curPos;
-
-            // std::cout << "buffer[curPos]: " << buffer[curPos] << std::endl;
-
-            next.clear();
-            prev.clear();
-            nextLine.invalidate();
-            prevLine.invalidate();
-        
-            return byte;
+            return retVal;
         }
+
         return std::nullopt;
     }
 
     std::optional<std::byte> sscanner::getPrevByte() {
-        if (hasPrevByte()) {
-            if (readForward) {
-                curPos = tokenStart;
-            }
+        if (readForward) { curPos = cMin; }
 
+        readForward = false;
+
+        cMax = curPos;
+        cMin = curPos;
+
+        if (curPos != 0) {
+            std::byte retVal = std::byte(static_cast<unsigned char>(buffer[curPos - 1]));
+            
             curPos--;
-            std::byte byte{std::bit_cast<unsigned char>(buffer[curPos])};
+            cMin = curPos;
 
-            tokenStart = curPos;
-            tokenEnd = curPos;
-
-            next.clear();
-            prev.clear();
-            nextLine.invalidate();
-            prevLine.invalidate();
-
-            return byte;
+            return retVal;
         }
 
         return std::nullopt;
