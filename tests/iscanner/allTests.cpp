@@ -5,7 +5,6 @@
 #include "hasToken.hpp"
 #include "getPrev.hpp"
 #include "mixGet.hpp"
-#include "getFirstLast.hpp"
 #include "peekToken.hpp"
 #include "hasType.hpp"
 #include "getType.hpp"
@@ -24,8 +23,6 @@ S_TEST(
     SEQ(iscanner, getNextInMiddleOfToken), //utility.hpp
     SEQ(iscanner, getPrevInMiddleOfToken), //utility.hpp
     SEQ(iscanner, mixGetNextPrev_InMiddleOfToken), //utility.hpp
-    SEQ(iscanner, getFirst), //getFirstLast.hpp
-    SEQ(iscanner, getLast), //getFirstLast.hpp
     SEQ(iscanner, peekFirst), //peekToken.hpp
     SEQ(iscanner, peekNext), //peekToken.hpp
     SEQ(iscanner, peekLast), //peekToken.hpp

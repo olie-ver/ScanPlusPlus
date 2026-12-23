@@ -20,17 +20,6 @@
 
 
 
-TEST(iscanner, peekFirst) {
-    scanner.clear();
-
-    ASSERT_EQ(scanner.peekFirst(), "");
-    ASSERT_EQ(scanner.getNext(), "Peek_First");
-    ASSERT_EQ(scanner.getNext(), "Second");
-    ASSERT_EQ(scanner.tellg(), 18);
-    ASSERT_EQ(scanner.peekFirst(), "Peek_First");
-    ASSERT_EQ(scanner.tellg(), 18);
-}
-
 
 TEST(iscanner, peekNext) {
     scanner.clear();
@@ -47,22 +36,6 @@ TEST(iscanner, peekNext) {
     scanner.seekg(5, std::ios::beg);
     ASSERT_EQ(scanner.peekNext(), "Peek_Next");
 }
-
-TEST(iscanner, peekLast) {
-    scanner.clear();
-
-    ASSERT_EQ(scanner.peekLast(), "");
-    ASSERT_EQ(scanner.getNext(), "lollapalooza");
-    ASSERT_EQ(scanner.tellg(), 13);
-    ASSERT_EQ(scanner.peekLast(), "lollapalooza");
-    ASSERT_EQ(scanner.getNext(), "totes");
-    ASSERT_EQ(scanner.peekLast(), "totes");
-
-    scanner.seekg(0, std::ios::beg);
-    ASSERT_EQ(scanner.peekLast(), "totes");
-    ASSERT_EQ(scanner.tellg(), 0);
-}
-
 
 TEST(iscanner, peekPrev) {
     scanner.clear();

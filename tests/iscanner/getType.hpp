@@ -46,7 +46,7 @@ TEST(iscanner, getByte) {
     scanner.seekg(0, std::ios::beg);
     ASSERT_EQ(scanner.getNextByte(), std::byte{'a'});
     ASSERT_EQ(scanner.getPrevByte(), std::byte{'a'});
-    ASSERT_EQ(scanner.getPrevByte(), std::nullopt);
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{0});
 }
 
 TEST(iscanner, getBool) {

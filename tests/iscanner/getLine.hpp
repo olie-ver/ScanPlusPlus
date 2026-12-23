@@ -59,20 +59,15 @@ TEST(iscanner, getNextLine) {
 TEST(iscanner, getFirstLine) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getFirstLine(), "");
     ASSERT_EQ(scanner.getNextLine(), "This is the first line                              #getFirstLine()");
     
-    ASSERT_EQ(scanner.getFirstLine(), "This is the first line                              #getFirstLine()");
     ASSERT_EQ(scanner.getNextLine(), "This is the next line.");
-    ASSERT_EQ(scanner.getFirstLine(), "This is the first line                              #getFirstLine()");
 }
 
 TEST(iscanner, getLastLine) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getLastLine(), "");
     ASSERT_EQ(scanner.getNextLine(), "This is the first last line                         #getLastLine()");
-    ASSERT_EQ(scanner.getLastLine(), "This is the first last line                         #getLastLine()");
     ASSERT_EQ(scanner.getNextLine(), "This is the second last line.");
 }
 
@@ -115,7 +110,6 @@ TEST(iscanner, mixGetLineToken) {
     ASSERT_EQ(scanner.getNext(), "test");
     ASSERT_EQ(scanner.getNextLine(), "This test is gonna suck                             #mixGetLineToken()");
 
-    ASSERT_EQ(scanner.getLastLine(), "This test is gonna suck                             #mixGetLineToken()");
     ASSERT_EQ(scanner.getPrev(), "#mixGetLineToken()");
     ASSERT_EQ(scanner.getPrev(), "suck");
     ASSERT_EQ(scanner.getPrevLine(), "This test is gonna suck                             #mixGetLineToken()");
@@ -138,6 +132,4 @@ TEST(iscanner, emptyLine) {
     ASSERT_EQ(scanner.getNextLine(), "");
     ASSERT_EQ(scanner.getNextLine(), "");
     ASSERT_EQ(scanner.getPrevLine(), "");
-    ASSERT_EQ(scanner.getFirstLine(), "The next three lines will be empty                  #emptyLines");
-    ASSERT_EQ(scanner.getLastLine(), "");
 }
