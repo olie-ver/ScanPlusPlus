@@ -8,7 +8,7 @@ TEST(sscanner, getNextByte_Line) {
     scanpp::sscanner scanner(str);
 
     EXPECT_EQ(scanner.getNextLine(), "Mameemamow");
-    EXPECT_EQ(scanner.getNextByte(), std::nullopt);
+    EXPECT_EQ(scanner.getNextByte(), std::byte{0});
 
     str = "Line1\nLine2\r\n";
     scanner.swap(str);

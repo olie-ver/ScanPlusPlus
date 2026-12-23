@@ -3,84 +3,84 @@
 
 #include "../../include/sscanner.hpp"
 
-// TEST(sscanner, getNextLineEmpty) {
-//     std::string str = "";
-//     scanpp::sscanner scanner(str);
+TEST(sscanner, getNextLineEmpty) {
+    std::string str = "";
+    scanpp::sscanner scanner(str);
 
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 0);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 0);
 
-//     str = "\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 1);
+    str = "\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 1);
 
-//     str = "\n\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 1);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 2);
+    str = "\n\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 1);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
 
-//     str = "\r\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 2);
+    str = "\r\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
 
-//     str = "\r\n\r\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 2);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 4);
+    str = "\r\n\r\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 4);
 
-//     str = "\n\r\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 1);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 3);
+    str = "\n\r\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 1);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 3);
 
-//     str = "\r\n\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 2);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 3);
-// }
+    str = "\r\n\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 3);
+}
 
-// TEST(sscanner, getNextLine) {
-//     std::string str = "Oh hi Rarity, what can I do for you?";
-//     scanpp::sscanner scanner(str);
+TEST(sscanner, getNextLine) {
+    std::string str = "Oh hi Rarity, what can I do for you?";
+    scanpp::sscanner scanner(str);
 
-//     EXPECT_EQ(scanner.getNextLine(), str);
-//     EXPECT_EQ(scanner.tellg(), scanner.size());
+    EXPECT_EQ(scanner.getNextLine(), str);
+    EXPECT_EQ(scanner.tellg(), scanner.size());
 
-//     str = "Oh hi Rarity, what can I do for you?\r\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "Oh hi Rarity, what can I do for you?");
-//     EXPECT_EQ(scanner.tellg(), scanner.size());
+    str = "Oh hi Rarity, what can I do for you?\r\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "Oh hi Rarity, what can I do for you?");
+    EXPECT_EQ(scanner.tellg(), scanner.size());
 
-//     str = "\nPonyville is in trouble again";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 1);
-//     EXPECT_EQ(scanner.getNextLine(), "Ponyville is in trouble again");
-//     EXPECT_EQ(scanner.tellg(), str.size());
+    str = "\nPonyville is in trouble again";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 1);
+    EXPECT_EQ(scanner.getNextLine(), "Ponyville is in trouble again");
+    EXPECT_EQ(scanner.tellg(), str.size());
 
-//     str = "\r\n Princess Twilight Sparkle \n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "");
-//     EXPECT_EQ(scanner.tellg(), 2);
-//     EXPECT_EQ(scanner.getNextLine(), " Princess Twilight Sparkle ");
-//     EXPECT_EQ(scanner.tellg(), str.size());
+    str = "\r\n Princess Twilight Sparkle \n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getNextLine(), " Princess Twilight Sparkle ");
+    EXPECT_EQ(scanner.tellg(), str.size());
 
-//     str = "You might think it's cringe for me to be a brony\nHowever, MLP G4 is such a good show\r\n#notsponsored\n";
-//     scanner.swap(str);
-//     EXPECT_EQ(scanner.getNextLine(), "You might think it's cringe for me to be a brony");
-//     EXPECT_EQ(scanner.getNextLine(), "However, MLP G4 is such a good show");
-//     EXPECT_EQ(scanner.getNextLine(), "#notsponsored");
-// }
+    str = "You might think it's cringe for me to be a brony\nHowever, MLP G4 is such a good show\r\n#notsponsored\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "You might think it's cringe for me to be a brony");
+    EXPECT_EQ(scanner.getNextLine(), "However, MLP G4 is such a good show");
+    EXPECT_EQ(scanner.getNextLine(), "#notsponsored");
+}
 
 TEST(sscanner, getPrevLineEmpty) {
     std::string str = "";

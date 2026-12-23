@@ -3,26 +3,6 @@
 #include <iostream>
 
 namespace scanpp {
-    std::string iscanner::getFirstLine() {
-        if (buffer.size() == 0) {
-            return "";
-        }
-
-        readForward = true;
-
-        std::string line;
-        tokenStart = 0;
-        curPos = 0;
-        while (curPos < buffer.size() && buffer[curPos] != '\n') {
-            line.push_back(buffer[curPos]);
-            curPos++;
-        }
-
-        tokenEnd = curPos;
-
-        return line;
-    }
-
     std::string iscanner::getNextLine() {
         if (buffer.size() != 0 && buffer[curPos] == '\n') {
             curPos++;
@@ -110,29 +90,5 @@ namespace scanpp {
 
         readForward = false;
         return std::string(buffer.begin() + from, buffer.begin() + to);
-    }
-
-    std::string iscanner::getLastLine() {
-        if (buffer.size() == 0) {
-            return "";
-        }
-        
-        readForward = false;
-
-        tokenEnd = buffer.size() - 1;
-        curPos = buffer.size() - 2;
-
-        while (curPos > 0 && buffer[curPos] != '\n') {
-            curPos--;
-        }
-
-        if (buffer[curPos] == '\n') {
-            curPos++;
-        }
-
-        tokenStart = curPos;
-        curPos = buffer.size();
-
-        return std::string(buffer.begin() + tokenStart, buffer.begin() + tokenEnd);
     }
 }

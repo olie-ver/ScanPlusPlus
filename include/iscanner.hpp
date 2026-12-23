@@ -49,17 +49,11 @@ namespace scanpp {
             // bool hasNextLine();
             // bool hasPrevLine();
 
-            /// @brief Gets the first line in the buffer. Returns "" if there's not a first line
-            std::string getFirstLine();
-
             /// @brief Gets the next line in the buffer. Returns "" if there's not another line
             std::string getNextLine();
 
             /// @brief Gets the previous line in the buffer. Returns "" if there's not a previous line
             std::string getPrevLine();
-
-            /// @brief Gets the last line in the buffer. Returns "" if there's not a last line
-            std::string getLastLine();
 
             /// @brief Checks if the next token is of the passed in type
             /// @tparam T the type that you want to check for. Must be a primitive type excluding char and unsigned char
@@ -163,14 +157,6 @@ namespace scanpp {
             /// @brief returns the previous byte if there is one
             std::optional<std::byte> getPrevByte();
 
-            /// @brief gets the first token in the buffer.
-            /// This modifies curPos to point after the first token in the buffer.
-            std::string getFirst();
-
-            /// @brief gets the first token in the buffer.
-            /// This does not modify the position in the buffer
-            std::string peekFirst();
-
             /// @brief gets the next token in the buffer
             /// @return returns the empty string if you read past the buffer
             std::string getNext();
@@ -178,14 +164,6 @@ namespace scanpp {
             /// @brief gets the next token in the buffer.
             /// This does not modify the position in the buffer
             std::string peekNext();
-
-            /// @brief gets the last token in the buffer
-            /// This modifies curPos to point before the last token in the buffer.
-            std::string getLast();
-
-            /// @brief gets the last token in the buffer.
-            /// This does not modify the position in the buffer
-            std::string peekLast();
 
             /// @brief gets the previous token in the buffer
             /// @return returns the empty string if you read past the buffer

@@ -9,8 +9,8 @@ namespace scanpp {
         readForward = true;
 
         if (from < 0) {
-            token.tokenStart = 0;
-            token.tokenEnd = 0;
+            token.first = 0;
+            token.last = 0;
             token.token = "";
             return token;
         }
@@ -30,14 +30,14 @@ namespace scanpp {
                 }
             }
 
-            token.tokenStart = from;
+            token.first = from;
 
             while (from < buffer.size() && !std::iswspace(buffer[from])) {
                 token.token.push_back(buffer[from]);
                 from++;
             }
 
-            token.tokenEnd = from + 1;
+            token.last = from + 1;
         } else {
             stream.get() >> token.token;
             stream.get().clear();
@@ -46,13 +46,13 @@ namespace scanpp {
             buffer.append(token.token);
             buffer.push_back('\n');
 
-            token.tokenStart = from;
+            token.first = from;
 
             if (std::iswspace(buffer[from])) {
-                token.tokenStart++;
+                token.first++;
             }
 
-            token.tokenEnd = buffer.size();
+            token.last = buffer.size();
         }
 
         return token;
@@ -64,8 +64,8 @@ namespace scanpp {
         readForward = false;
 
         if (from <= 0) {
-            token.tokenStart = 0;
-            token.tokenEnd = 0;
+            token.first = 0;
+            token.last = 0;
             token.token = "";
             return token;
         }
@@ -82,14 +82,14 @@ namespace scanpp {
             from--;
         }
 
-        token.tokenStart = from;
+        token.first = from;
         
         while (from < buffer.size() && !std::iswspace(buffer[from])) {
             token.token.push_back(buffer[from]);
             from++;
         }
 
-        token.tokenEnd = from;
+        token.last = from;
 
         return token;
     }

@@ -1,13 +1,16 @@
 #include "../../include/sscanner.hpp"
 
-#include <testpp/testpp.hpp>
-#include <iostream>
-
 namespace scanpp {
     internal::Line sscanner::findNextLine(size_t from) {
         internal::Line line;
 
         line.valid = from != _size;
+
+        if (from == _size) {
+            line.lineStart = _size;
+            line.lineEnd = _size;
+            return line;
+        }
 
         if (from == 0 && buffer[from] == '\n') {
             line.lineStart = 0;
@@ -38,7 +41,7 @@ namespace scanpp {
             from++;
         }
 
-        from += buffer[from] == '\n';
+        from += from != _size && buffer[from] == '\n';
 
         line.lineEnd = from;
 
@@ -61,7 +64,7 @@ namespace scanpp {
         }
 
         // If we're not directly ahead of '\n', increase from until we reach the end of the line or buffer
-        if (from > 0 && buffer[from - 1] != '\n') {
+        if (from > 0 && from != _size && buffer[from - 1] != '\n') {
             while (from != _size && buffer[from] != '\n') {
                 from++;
             }

@@ -1,27 +1,6 @@
 #include "../../include/iscanner.hpp"
 
 namespace scanpp {
-    std::string iscanner::getFirst() {
-        internal::Token token;
-
-        int from = 0;
-
-        if (buffer.empty()) {
-            from = -1;
-        }
-
-        token = findNext(from);
-
-        tokenStart = token.tokenStart;
-        tokenEnd = token.tokenEnd;
-        curPos = token.tokenEnd;
-
-        prev.clear();
-        next.clear();
-
-        return token.token;
-    }
-
     std::string iscanner::getNext() {
         internal::Token token;
 
@@ -35,9 +14,9 @@ namespace scanpp {
             token = findNext(curPos);
         }
 
-        tokenStart = token.tokenStart;
-        tokenEnd = token.tokenEnd;
-        curPos = token.tokenEnd;
+        tokenStart = token.first;
+        tokenEnd = token.last;
+        curPos = token.last;
 
         next.clear();
         prev.clear();
@@ -58,25 +37,12 @@ namespace scanpp {
             token = findPrev(curPos);
         }
 
-        curPos = token.tokenStart;
-        tokenStart = token.tokenStart;
-        tokenEnd = token.tokenEnd;
+        curPos = token.first;
+        tokenStart = token.first;
+        tokenEnd = token.last;
 
         next.clear();
         prev.clear();
-
-        return token.token;
-    }
-
-    std::string iscanner::getLast() {
-        internal::Token token = findPrev(buffer.size() - 2);
-
-        curPos = token.tokenStart;
-        tokenStart = token.tokenStart;
-        tokenEnd = token.tokenEnd;
-
-        prev.clear();
-        next.clear();
 
         return token.token;
     }

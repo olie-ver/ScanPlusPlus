@@ -22,7 +22,7 @@ TEST(sscanner, hasNextByte) {
 TEST(sscanner, getNextByte) {
     std::string str = "";
     scanpp::sscanner scanner(str);
-    ASSERT_EQ(scanner.getNextByte(), std::nullopt);
+    ASSERT_EQ(scanner.getNextByte(), std::byte{0});
 
     str = "hello there my friend";
     scanner.swap(str);
@@ -30,7 +30,7 @@ TEST(sscanner, getNextByte) {
         ASSERT_EQ(scanner.getNextByte(), std::byte{static_cast<unsigned char>(str[i])});
         ASSERT_EQ(scanner.tellg(), i + 1);
     }
-    ASSERT_EQ(scanner.getNextByte(), std::nullopt);
+    ASSERT_EQ(scanner.getNextByte(), std::byte{0});
 }
 
 TEST(sscanner, hasPrevByte) {
@@ -51,7 +51,7 @@ TEST(sscanner, hasPrevByte) {
 TEST(sscanner, getPrevByte) {
     std::string str = "";
     scanpp::sscanner scanner(str);
-    ASSERT_EQ(scanner.getPrevByte(), std::nullopt);
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{0});
 
     str = "hello there my friend";
     scanner.swap(str);
@@ -60,7 +60,7 @@ TEST(sscanner, getPrevByte) {
         ASSERT_EQ(scanner.getPrevByte(), std::byte{static_cast<unsigned char>(str[i - 1])});
         ASSERT_EQ(scanner.tellg(), i - 1);
     }
-    ASSERT_EQ(scanner.getPrevByte(), std::nullopt);
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{0});
 }
 
 TEST(sscanner, mixByte) {
@@ -87,13 +87,13 @@ TEST(sscanner, mixByte) {
         if (i != str.size()) {
             ASSERT_EQ(scanner.getNextByte(), std::byte{static_cast<unsigned char>(str[i])});
         } else {
-            ASSERT_EQ(scanner.getNextByte(), std::nullopt);
+            ASSERT_EQ(scanner.getNextByte(), std::byte{0});
         }
 
         scanner.seekg(i);
 
         if (i == 0) {
-            ASSERT_EQ(scanner.getPrevByte(), std::nullopt);
+            ASSERT_EQ(scanner.getPrevByte(), std::byte{0});
         } else {
             ASSERT_EQ(scanner.getPrevByte(), std::byte{static_cast<unsigned char>(str[i - 1])});
         }
@@ -103,7 +103,7 @@ TEST(sscanner, mixByte) {
         if (i != str.size()) {
             ASSERT_EQ(scanner.getNextByte(), std::byte{static_cast<unsigned char>(str[i])});
         } else {
-            ASSERT_EQ(scanner.getNextByte(), std::nullopt);
+            ASSERT_EQ(scanner.getNextByte(), std::byte{0});
         }
     }
 }

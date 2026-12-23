@@ -11,9 +11,9 @@
 
 namespace scanpp::internal {
     template <typename T>
-    requires requires (T val) { std::is_fundamental_v<T>; }
+    requires requires (T val) { std::is_fundamental_v<T> && !std::is_same_v<T, char> && !std::is_same_v<T, unsigned char>; }
     inline std::optional<T> getAs(const std::string& token, const size_t base = 0) {
-        if (typeid(T) == typeid(bool)) {
+        if constexpr (std::is_same_v<T, bool>) {
             size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
 
             std::string tokenCopy(token.begin(), token.begin() + size);
