@@ -551,4 +551,13 @@ namespace scanpp::internal {
     };
 }
 
+namespace scanpp {
+    //Concept so that you can pass any type of scanner into a function that takes a scanner
+    template <typename T>
+    concept scanner = std::derived_from<std::remove_cvref_t<T>,
+        internal::scanner_base<std::remove_cvref_t<T>>
+    >;
+}
+
+
 #endif

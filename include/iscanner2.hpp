@@ -35,6 +35,11 @@ namespace scanpp {
 
             inline internal::Token findNext(size_t from) {
                 size_t oldSize = size();
+
+                while (from < oldSize && std::isspace(static_cast<unsigned char>(buffer[from]))) {
+                    from++;
+                }
+                
                 if (from >= oldSize) {
                     internal::Token token;
                     stream.get() >> token.token;
