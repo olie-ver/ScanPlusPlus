@@ -2,7 +2,7 @@
 
 #include <testpp/testpp.hpp>
 
-#include "../../include/iscanner2.hpp"
+#include "../../include/iscanner.hpp"
 #include "global.hpp"
 
 inline TEST(iscanner, getNext) {

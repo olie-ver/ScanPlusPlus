@@ -8,6 +8,8 @@
 #include <filesystem>
 #include <fstream>
 
+//Removed the _size field from the other implementations, so this one needs it 
+
 namespace scanpp {
     class fscanner : public internal::scanner_base<fscanner> {
         friend class internal::scanner_base<fscanner>;
@@ -38,7 +40,7 @@ namespace scanpp {
             }
 
             inline void seekg(std::streampos pos) {
-                curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
+                // curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
                 cMin = curPos;
                 cMax = curPos;
 
@@ -71,7 +73,7 @@ namespace scanpp {
             };
 
             inline void reset(size_t newSize) {
-                internal::scanner_base<fscanner>::reset(newSize);
+                // internal::scanner_base<fscanner>::reset(newSize);
                 curPos = -1;
             }
 
@@ -122,10 +124,10 @@ namespace scanpp {
  
             /// @brief reads the file into the current buffer from the current position
             inline void readForwards() {
-                size_t numBytes = std::min(_size - curPos, BUFFERSIZE);
-                current.resize(numBytes);
+                // size_t numBytes = std::min(_size - curPos, BUFFERSIZE);
+                // current.resize(numBytes);
                 file.seekg(curPos);
-                file.read(current.data(), numBytes);
+                // file.read(current.data(), numBytes);
                 current.start = curPos;
             }
 
@@ -136,9 +138,9 @@ namespace scanpp {
                 file.seekg(readFrom, std::ios::beg);
 
                 //If I'm swapping buffers and curPos < BUFFERSIZE, don't want to read BUFFERSIZE, want to read curPos + 1
-                size_t numBytes = std::min(curPos + 1, std::min(_size - readFrom, BUFFERSIZE));
-                current.resize(numBytes);
-                file.read(current.data(), numBytes);
+                // size_t numBytes = std::min(curPos + 1, std::min(_size - readFrom, BUFFERSIZE));
+                // current.resize(numBytes);
+                // file.read(current.data(), numBytes);
                 current.start = readFrom;
             }
 

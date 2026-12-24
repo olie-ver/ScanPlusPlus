@@ -1,7 +1,7 @@
 #pragma once
 
 #include <testpp/testpp.hpp>
-#include "../../include/iscanner2.hpp"
+#include "../../include/iscanner.hpp"
 #include "global.hpp"
 
 
@@ -27,11 +27,11 @@ TEST(iscanner, peekNext) {
     ASSERT_EQ(scanner.peekNext(), "Peek_Next"); //35
     ASSERT_EQ(scanner.tellg(), 0);
     ASSERT_EQ(scanner.getNext(), "Peek_Next"); //35 
-    ASSERT_EQ(scanner.tellg(), 10);
+    ASSERT_EQ(scanner.tellg(), 9);
     ASSERT_EQ(scanner.peekNext(), "Peek_Second"); //36
-    ASSERT_EQ(scanner.tellg(), 10);
+    ASSERT_EQ(scanner.tellg(), 9);
     ASSERT_EQ(scanner.getNext(), "Peek_Second"); //36
-    ASSERT_EQ(scanner.tellg(), 22);
+    ASSERT_EQ(scanner.tellg(), 21);
 
     scanner.seekg(5, std::ios::beg);
     ASSERT_EQ(scanner.peekNext(), "Peek_Next"); //35

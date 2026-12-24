@@ -8,6 +8,7 @@ I love My Little Pony   #clear()
 Ignore the fact that
 I'm almost 20 years old
 Okie dokie lokie        #hasNext()
+BUFFER
 mameemamow              #hasPrev()
 Everyone                #getPrev()
 Here                    
