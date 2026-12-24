@@ -1,6 +1,6 @@
 #include <testpp/testpp.hpp>
 #include <iostream>
-#include "../../include/sscanner.hpp"
+#include "../../include/sscanner2.hpp"
 
 TEST(sscanner, peekNext) {
     std::string str = "Super duper puper luper";

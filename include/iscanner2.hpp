@@ -27,7 +27,7 @@ namespace scanpp {
             std::reference_wrapper<std::istream> stream;
             std::string buffer;
 
-        protected:
+        protected: //what if I make this private?
             inline internal::Token findNext(size_t from) {
                 size_t oldSize = buffer.size();
                 if (from >= oldSize) {
