@@ -18,6 +18,7 @@ namespace scanpp {
 
             inline void clear() {
                 buffer.clear();
+                stream.get().clear();
                 reset();
             }
 

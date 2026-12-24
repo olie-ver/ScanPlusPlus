@@ -32,17 +32,8 @@ Role
 4_meowwwwww
 5_hippopotomonstrosesquippedaliophobia                #mixGetNextPrev_InMiddleOfToken()
 6_meowwwwww
-FIRST!!!                                            #getFirst()
-SECOND!!!
-FIRST_TOKEN                                         #getLast()
-SECOND_TOKEN 
-LAST_TOKEN
-Peek_First                                          #peekFirst()
-Second
 Peek_Next                                           #peekNext()
 Peek_Second
-lollapalooza                                        #peekLast()
-totes
 pawn                                                #peekPrev()
 knight
 rook
@@ -55,7 +46,7 @@ queen
 4
 5
 6
-Woohoo                                              #hasChar()
+Woohoo                                              #hasByte()
 a
 true                                                #hasBool()
 T
@@ -120,7 +111,7 @@ longdoubly                                          #hasLongDouble()
 484705.88404289
 3474.1193464539
 BUFFER
-Woohoo                                              #getChar()
+Woohoo                                              #getByte()
 a
 true                                                #getBool()
 T
@@ -187,10 +178,6 @@ longdoubly                                          #getLongDouble()
 BUFFER
 Wowee we're getting an entire line                  #getNextLine()
 And this is another line we're getting what what
-This is the first line                              #getFirstLine()
-This is the next line.
-This is the first last line                         #getLastLine()
-This is the second last line.
 This will be the prev line after I get the next one #getPrevLine()
 The previous line is the previous line
 This test is gonna suck                             #mixGetLineToken()

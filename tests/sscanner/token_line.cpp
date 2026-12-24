@@ -74,3 +74,16 @@ TEST(sscanner, getPrevToken_Line) {
     scanner.seekg(1);
     ASSERT_EQ(scanner.getPrevLine(), "This is gonna be a hard test");
 }
+
+TEST(sscanner, test) {
+    std::string str = "There are three lines\nThis is the second line\nThis is the third line";
+    scanpp::sscanner scanner(str);
+    ASSERT_EQ(scanner.getNextLine(), "There are three lines");
+    ASSERT_EQ(scanner.getNextLine(), "This is the second line");
+    ASSERT_EQ(scanner.getPrev(), "lines");
+
+    scanner.seekg(0);
+    ASSERT_EQ(scanner.getNextLine(), "There are three lines");
+    ASSERT_EQ(scanner.getNextLine(), "This is the second line");
+    ASSERT_EQ(scanner.getNext(), "This");
+}

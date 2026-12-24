@@ -43,37 +43,37 @@ inline TEST(iscanner, clear) {
 TEST(iscanner, getNextInMiddleOfToken) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getNext(), "1_hippopotomonstrosesquippedaliophobia");
+    ASSERT_EQ(scanner.getNext(), "1_hippopotomonstrosesquippedaliophobia"); //29
     ASSERT_EQ(scanner.tellg(), 39);
 
     scanner.seekg(12, std::ios::beg);
-    ASSERT_EQ(scanner.getNext(), "1_hippopotomonstrosesquippedaliophobia");
+    ASSERT_EQ(scanner.getNext(), "1_hippopotomonstrosesquippedaliophobia"); //29
 
-    ASSERT_EQ(scanner.getNext(), "2_meowwwwww");
+    ASSERT_EQ(scanner.getNext(), "2_meowwwwww"); //30
 }
 
 TEST(iscanner, getPrevInMiddleOfToken) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getNext(), "3_hippopotomonstrosesquippedaliophobia");
+    ASSERT_EQ(scanner.getNext(), "3_hippopotomonstrosesquippedaliophobia"); //31
     ASSERT_EQ(scanner.tellg(), 39);
-    ASSERT_EQ(scanner.getNext(), "4_meowwwwww");
+    ASSERT_EQ(scanner.getNext(), "4_meowwwwww"); //32
 
     scanner.seekg(12, std::ios::beg);
-    ASSERT_EQ(scanner.getPrev(), "3_hippopotomonstrosesquippedaliophobia");
+    ASSERT_EQ(scanner.getPrev(), "3_hippopotomonstrosesquippedaliophobia"); //31
 }
 
 TEST(iscanner, mixGetNextPrev_InMiddleOfToken) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getNext(), "5_hippopotomonstrosesquippedaliophobia");
-    ASSERT_EQ(scanner.getNext(), "6_meowwwwww");
+    ASSERT_EQ(scanner.getNext(), "5_hippopotomonstrosesquippedaliophobia"); //33
+    ASSERT_EQ(scanner.getNext(), "6_meowwwwww"); //34
     ASSERT_EQ(scanner.tellg(), 51);
 
     scanner.seekg(1, std::ios::beg);
-    ASSERT_EQ(scanner.getPrev(), "5_hippopotomonstrosesquippedaliophobia");
-    ASSERT_EQ(scanner.getNext(), "6_meowwwwww");
+    ASSERT_EQ(scanner.getPrev(), "5_hippopotomonstrosesquippedaliophobia"); //33
+    ASSERT_EQ(scanner.getNext(), "6_meowwwwww"); //34
 
     scanner.seekg(45, std::ios::beg);
-    ASSERT_EQ(scanner.getPrev(), "6_meowwwwww");
+    ASSERT_EQ(scanner.getPrev(), "6_meowwwwww"); //34
 }
