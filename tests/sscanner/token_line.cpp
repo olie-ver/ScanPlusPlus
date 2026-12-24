@@ -1,7 +1,7 @@
 #include <testpp/testpp.hpp>
 #include <iostream>
 
-#include "../../include/sscanner2.hpp"
+#include "../../include/sscanner.hpp"
 
 TEST(sscanner, getNextToken_Line) {
     std::string str = "\nThese tokens are on the first line\n";

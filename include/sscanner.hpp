@@ -12,14 +12,14 @@ namespace scanpp {
         friend class internal::scanner_base<sscanner>;
 
         public:
-            inline explicit sscanner(std::string_view view) : buffer(view) {
-                reset(view.size());
-            };
+            inline explicit sscanner(std::string_view view) : buffer(view) { reset(); };
 
             inline void swap(std::string_view view) {
                 buffer = view;
-                reset(view.size());
+                reset();
             }
+
+            inline size_t size() const { return buffer.size(); }
 
         private:
             inline char charAt(size_t pos) { return buffer[pos]; }

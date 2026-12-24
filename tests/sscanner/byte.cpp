@@ -2,7 +2,7 @@
 #include <iostream>
 
 #define SCANPP_DEBUG
-#include "../../include/sscanner2.hpp"
+#include "../../include/sscanner.hpp"
 
 TEST(sscanner, hasNextByte) {
     std::string str = "";

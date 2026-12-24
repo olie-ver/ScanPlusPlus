@@ -1,0 +1,200 @@
+Hi there                #getNext()
+My name is Jeff
+And I need a job!
+Ok                      #seekg()
+So
+Bob
+I love My Little Pony   #clear()
+Ignore the fact that
+I'm almost 20 years old
+Okie dokie lokie        #hasNext()
+mameemamow              #hasPrev()
+Everyone                #getPrev()
+Here                    
+Is
+All
+The 
+Same
+Playing                 #getNext_PrevMix()
+Their
+Own
+Little
+Games
+Everyone                #getPrev_NextMix()
+Here
+Has
+Their
+Own
+Role
+1_hippopotomonstrosesquippedaliophobia                #getNextInMiddleOfToken()
+2_meowwwwww
+3_hippopotomonstrosesquippedaliophobia                #getPrevInMiddleOfToken()
+4_meowwwwww
+5_hippopotomonstrosesquippedaliophobia                #mixGetNextPrev_InMiddleOfToken()
+6_meowwwwww
+FIRST!!!                                            #getFirst()
+SECOND!!!
+FIRST_TOKEN                                         #getLast()
+SECOND_TOKEN 
+LAST_TOKEN
+Peek_First                                          #peekFirst()
+Second
+Peek_Next                                           #peekNext()
+Peek_Second
+lollapalooza                                        #peekLast()
+totes
+pawn                                                #peekPrev()
+knight
+rook
+bishop
+king 
+queen
+1                                                   #peekPrev_NextMix()
+2
+3
+4
+5
+6
+Woohoo                                              #hasChar()
+a
+true                                                #hasBool()
+T
+F
+falSE
+1
+0
+1235
+-135
+notABool
+BUFFER
+shawty                                              #hasShort()
+-32768
+32767
+0
+-99999
+99999
+BUFFER
+ushorty                                             #hasUShort()
+-32768
+65535
+0
+-99999
+99999
+BUFFER
+inty                                                #hasInt()
+-2147483648 
+2147483647
+-9999999999
+9999999999
+BUFFER
+uinty                                                #hasUInt()
+-2147483648 
+4294967295
+-9999999999
+9999999999
+BUFFER
+longy                                                #hasLong()
+-9223372036854775808 
+9223372036854775807
+-9999999999999999999
+9999999999999999999
+BUFFER
+ulongy                                                #hasULong()
+-9223372036854775808 
+18446744073709551615
+-9999999999999999999
+99999999999999999999
+BUFFER
+floaty                                              #hasFloat()
+235.295
+4033.084
+34.93469
+BUFFER
+doubly                                              #hasDouble()
+9.2287681742749
+484705.88404289
+3474.1193464539
+BUFFER
+longdoubly                                          #hasLongDouble()
+9.2287681742749
+484705.88404289
+3474.1193464539
+BUFFER
+Woohoo                                              #getChar()
+a
+true                                                #getBool()
+T
+F
+falSE
+1
+0
+1235
+-135
+notABool
+BUFFER
+shawty                                              #getShort()
+-32768
+32767
+0
+-99999
+99999
+BUFFER
+ushorty                                             #getUShort()
+-32768
+65535
+0
+-99999
+99999
+BUFFER
+inty                                                #getInt()
+-2147483648 
+2147483647
+-9999999999
+9999999999
+BUFFER
+uinty                                                #getUInt()
+-2147483648 
+4294967295
+-9999999999
+9999999999
+BUFFER
+longy                                                #getLong()
+-9223372036854775808 
+9223372036854775807
+-9999999999999999999
+9999999999999999999
+BUFFER
+ulongy                                                #getULong()
+-9223372036854775808 
+18446744073709551615
+-9999999999999999999
+99999999999999999999
+BUFFER
+floaty                                              #getFloat()
+235.295
+4033.084
+34.93469
+BUFFER
+doubly                                              #getDouble()
+9.2287681742749
+484705.88404289
+3474.1193464539
+BUFFER
+longdoubly                                          #getLongDouble()
+9.2287681742749
+484705.88404289
+3474.1193464539
+BUFFER
+Wowee we're getting an entire line                  #getNextLine()
+And this is another line we're getting what what
+This is the first line                              #getFirstLine()
+This is the next line.
+This is the first last line                         #getLastLine()
+This is the second last line.
+This will be the prev line after I get the next one #getPrevLine()
+The previous line is the previous line
+This test is gonna suck                             #mixGetLineToken()
+Here's another line to make it worse
+The next three lines will be empty                  #emptyLines
+
+

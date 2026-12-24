@@ -21,15 +21,20 @@ namespace scanpp {
                 reset();
             }
 
+            inline size_t size() const { return buffer.size(); }
+
+            //if there's stuff in the buffer, then there's a next token
+            //we can still get more tokens as long as the stream hasn't reached eof
+            inline bool hasNext() { return curPos < buffer.size() || !stream.get().eof(); }
+
+            //as long as the current position isn't at the beginning of the buffer, there's something behind it
+            inline bool hasPrev() { return curPos > 0; }
+
         private:
             inline char charAt(size_t from) { return buffer[from]; }
 
-            std::reference_wrapper<std::istream> stream;
-            std::string buffer;
-
-        protected: //what if I make this private?
             inline internal::Token findNext(size_t from) {
-                size_t oldSize = buffer.size();
+                size_t oldSize = size();
                 if (from >= oldSize) {
                     internal::Token token;
                     stream.get() >> token.token;
@@ -51,20 +56,25 @@ namespace scanpp {
             }
 
             inline internal::Line findNextLine(size_t from) {
+                size_t oldSize = size();
                 //If from is past the buffer size or if it's on a (CR)LF
-                if (from >= buffer.size() || buffer[from] == '\r' || buffer[from] == '\n') {
-                    internal::Line line{true, buffer.size()}; //only line.valid and line.lineStart are initialized
+                if (from >= oldSize || buffer[from] == '\r' || buffer[from] == '\n') {
+                    internal::Line line{true, oldSize}; //only line.valid and line.lineStart are initialized
                     std::getline(stream.get(), line.line);
                     stream.get().clear();
                     buffer.append(line.line);
                     buffer.push_back('\n');
 
                     line.lineEnd = buffer.size();
+                    oldSize = buffer.size();
                     return line;
                 } else {
                     return internal::scanner_base<iscanner>::findNextLine(from);
                 }
             }
+
+            std::reference_wrapper<std::istream> stream;
+            std::string buffer;
     };
 }
 

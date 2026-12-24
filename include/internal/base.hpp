@@ -24,7 +24,7 @@ namespace scanpp::internal {
             ///     Clamps out of boundary positions to within the buffer
             /// @param pos the position in the buffer
             inline void seekg(std::streampos pos) {
-                curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
+                curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(size()));
 
                 cMin = curPos;
                 cMax = curPos;
@@ -47,7 +47,7 @@ namespace scanpp::internal {
                         pos = curPos + off;
                         break;
                     case std::ios::end:
-                        pos = _size + off;
+                        pos = size() + off;
                         break;
                 }
 
@@ -58,14 +58,14 @@ namespace scanpp::internal {
             inline std::streampos tellg() const {  return static_cast<std::streampos>(curPos); }
 
             /// @brief Gets the size of the underlying contents
-            inline size_t size() const { return _size; }
+            inline size_t size() const { return self().size(); }
 
             //////////////////////////////////////
             //////////////// BYTE ////////////////
             //////////////////////////////////////
 
             /// @brief Checks if there's another byte in the buffer
-            inline bool hasNextByte() { return readForward ? curPos != _size : cMax != _size; }
+            inline bool hasNextByte() { return readForward ? curPos != size() : cMax != size(); }
 
             /// @brief Checks if there's a previous byte in the buffer
             inline bool hasPrevByte() { return readForward ? cMin != 0 : curPos != 0; }
@@ -78,7 +78,7 @@ namespace scanpp::internal {
                 cMin = curPos;
                 cMax = curPos;
 
-                if (curPos == _size) { return std::byte{0}; }
+                if (curPos == size()) { return std::byte{0}; }
                 std::byte retVal = std::byte{static_cast<unsigned char>(self().charAt(curPos))};
                 curPos++;
                 cMax = curPos;
@@ -104,7 +104,7 @@ namespace scanpp::internal {
             /// Does not modify the cursor position
             inline std::byte peekNextbyte() {
                 const size_t from = readForward ? curPos : cMax;
-                if (from == _size) { return std::byte{0}; }
+                if (from == size()) { return std::byte{0}; }
                 return std::byte{static_cast<unsigned char>(self().charAt(from))};
             }
 
@@ -125,7 +125,7 @@ namespace scanpp::internal {
             inline bool hasNext() {
                 if (!next.empty()) { return true; }
                 const size_t from = readForward ? curPos : cMax;
-                next = findNext(from);
+                next = self().findNext(from);
                 return !next.empty();
             }
 
@@ -133,7 +133,7 @@ namespace scanpp::internal {
             inline bool hasPrev() {
                 if (!prev.empty()) { return true; }
                 const size_t from = readForward ? cMin : curPos;
-                prev = findPrev(from);
+                prev = self().findPrev(from);
                 return !prev.empty();
             }
 
@@ -143,7 +143,7 @@ namespace scanpp::internal {
             inline std::string getNext() {
                 if (next.empty()) {
                     const size_t from = readForward ? curPos : cMax;
-                    next = findNext(from);
+                    next = self().findNext(from);
                 }
 
                 readForward = true;
@@ -161,7 +161,7 @@ namespace scanpp::internal {
             inline std::string getPrev() {
                 if (prev.empty()) {
                     const size_t from = readForward ? cMin : curPos;
-                    prev = findPrev(from);
+                    prev = self().findPrev(from);
                 }
                 
                 readForward = false;
@@ -177,18 +177,18 @@ namespace scanpp::internal {
             /// @brief gets the next token in the buffer.
             /// This does not modify the position in the buffer
             inline std::string peekNext() {
-                if (!hasNext()) { return ""; }
+                if (!self().hasNext()) { return ""; }
                 const size_t from = readForward ? curPos : cMax;
-                next = findNext(from);
+                next = self().findNext(from);
                 return next.token;
             }
             
             /// @brief gets the previous token in the buffer.
             /// This does not modify the position in the buffer
             inline std::string peekPrev() {
-                if (!hasPrev()) { return ""; }
+                if (!self().hasPrev()) { return ""; }
                 const size_t from = readForward ? cMin : curPos;
-                prev = findPrev(from);
+                prev = self().findPrev(from);
                 return prev.token;
             }
 
@@ -200,7 +200,7 @@ namespace scanpp::internal {
             inline bool hasNextLine() {
                 if (nextLine.valid) { return true; }
                 const size_t from = readForward ? curPos : cMax;
-                nextLine = findNextLine(from);
+                nextLine = self().findNextLine(from);
                 return nextLine.valid;
             }
 
@@ -208,7 +208,7 @@ namespace scanpp::internal {
             inline bool hasPrevLine() {
                 if (prevLine.valid) { return true; }
                 const size_t from = readForward ? cMin : curPos;
-                prevLine = findPrevLine(from);
+                prevLine = self().findPrevLine(from);
                 return prevLine.valid;
             }
 
@@ -218,7 +218,7 @@ namespace scanpp::internal {
             inline std::string getNextLine() {
                 if (!nextLine.valid) {
                     const size_t from = readForward ? curPos : cMax;
-                    nextLine = findNextLine(from);
+                    nextLine = self().findNextLine(from);
                 }
 
                 readForward = true;
@@ -237,7 +237,7 @@ namespace scanpp::internal {
             inline std::string getPrevLine() {
                 if (!prevLine.valid) {
                     const size_t from = readForward ? cMin : curPos;
-                    prevLine = findPrevLine(from);
+                    prevLine = self().findPrevLine(from);
                 }
                 
                 readForward = false;
@@ -255,7 +255,7 @@ namespace scanpp::internal {
             /// But does not return any newline or carriage return characters.
             /// This does not modify the position in the buffer
             inline std::string peekNextLine() {
-                if (!hasNextLine()) { return ""; }
+                if (!self().hasNextLine()) { return ""; }
                 return nextLine.line;
             }
 
@@ -264,7 +264,7 @@ namespace scanpp::internal {
             /// But does not return any newline or carriage return characters.
             /// This does not modify the position in the buffer
             inline std::string peekPrevLine() {
-                if (!hasPrevLine()) { return ""; }
+                if (!self().hasPrevLine()) { return ""; }
                 return prevLine.line;
             }
 
@@ -274,22 +274,22 @@ namespace scanpp::internal {
 
             template <ScannableType T>
             inline bool nextIs(size_t base = 0) {
-                if (!hasNext()) { return false; }
+                if (!self().hasNext()) { return false; }
                 return getAs<T>(next.token, base).has_value();
             }
 
             template <ScannableType T>
             inline bool prevIs(size_t base = 0) {
-                if (!hasPrev()) { return false; }
+                if (!self().hasPrev()) { return false; }
                 return getAs<T>(prev.token, base).has_value();
             }
 
             template <ScannableType T>
             inline std::optional<T> getNextAs(size_t base = 0) {
-                if (!hasNext()) {
-                    curPos = _size;
-                    cMax = _size;
-                    cMin = _size;
+                if (!self().hasNext()) {
+                    curPos = size();
+                    cMax = size();
+                    cMin = size();
                     return std::nullopt;
                 }
 
@@ -305,7 +305,7 @@ namespace scanpp::internal {
 
             template <ScannableType T>
             inline std::optional<T> getPrevAs(size_t base = 0) {
-                if (!hasPrev()) {
+                if (!self().hasPrev()) {
                     curPos = 0;
                     cMin = 0;
                     cMax = 0;
@@ -341,28 +341,26 @@ namespace scanpp::internal {
             }
 
             /// @brief Resets scanner state with a new size
-            /// @param newSize the size of the buffer
-            inline void reset(const size_t newSize = 0) {
+            inline void reset() {
                 readForward = true;
                 curPos = 0;
                 cMin = 0;
                 cMax = 0;
-                _size = newSize;
                 clearCache();
             }
 
             inline Token findNext(size_t from) {
-                Token token{_size, _size};
-                if (from >= _size) {
+                Token token{size(), size()};
+                if (from >= size()) {
                     return token;
                 }
 
                 if (std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
-                    while (from != _size && std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
+                    while (from != size() && std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
                         from++;
                     }
 
-                    if (from == _size) {
+                    if (from == size()) {
                         return token;
                     }
                 } else {
@@ -373,7 +371,7 @@ namespace scanpp::internal {
                 }   
 
                 token.first = from;
-                while (from != _size && !std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
+                while (from != size() && !std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
                     token.push_back(self().charAt(from));
                     from++;
                 }
@@ -389,7 +387,7 @@ namespace scanpp::internal {
                     return token;
                 }
 
-                from -= from >= _size;
+                from -= from >= size();
                 //For compatibility reasons with getNextByte() => getNext()
                 //  if the previous byte is whitespace, we should decrement from
                 from -= from != 0 && std::isspace(static_cast<unsigned char>(self().charAt(from - 1)));
@@ -408,7 +406,7 @@ namespace scanpp::internal {
                     }
                 } else {
                     //Read to the end of the token's bounds
-                    while (from != _size && !std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
+                    while (from != size() && !std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
                         from++;
                     }
                     //At the end of this loop, we are either at the end of the buffer
@@ -434,11 +432,11 @@ namespace scanpp::internal {
 
             inline Line findNextLine(size_t from) {
                 Line line;
-                line.valid = from != _size;
+                line.valid = from != size();
 
-                if (from == _size) {
-                    line.lineStart = _size;
-                    line.lineEnd = _size;
+                if (from == size()) {
+                    line.lineStart = size();
+                    line.lineEnd = size();
                     return line;
                 }
 
@@ -447,7 +445,7 @@ namespace scanpp::internal {
                     line.lineEnd = 1;
                     return line;
                 } else if (from == 0 && self().charAt(from) == '\r') {
-                    if (from + 1 < _size && self().charAt(from + 1) == '\n') {
+                    if (from + 1 < size() && self().charAt(from + 1) == '\n') {
                         line.lineStart = 0;
                         line.lineEnd = 2;
                         return line;
@@ -463,11 +461,11 @@ namespace scanpp::internal {
                 from += self().charAt(from) == '\n';
                 line.lineStart = from;
 
-                while (from != _size && self().charAt(from) != '\n') {
+                while (from != size() && self().charAt(from) != '\n') {
                     line.push_back(self().charAt(from));
                     from++;
                 }
-                from += from != _size && self().charAt(from) == '\n';
+                from += from != size() && self().charAt(from) == '\n';
                 line.lineEnd = from;
 
                 if (!line.empty() && line.back() == '\r') {
@@ -488,8 +486,8 @@ namespace scanpp::internal {
                 }
 
                 // If we're not directly ahead of '\n', increase from until we reach the end of the line or buffer
-                if (from > 0 && from != _size && self().charAt(from - 1) != '\n') {
-                    while (from != _size && self().charAt(from) != '\n') {
+                if (from > 0 && from != size() && self().charAt(from - 1) != '\n') {
+                    while (from != size() && self().charAt(from) != '\n') {
                         from++;
                     }
                     //Move past the \n, if there is one so the next piece of code will work
@@ -522,8 +520,8 @@ namespace scanpp::internal {
             /// A value of false means that scanner is reading backwards
             bool readForward = true;
 
-            /// @brief The size of the scanner's contents
-            size_t _size = 0;
+            // /// @brief The size of the scanner's contents
+            // size_t size() = 0;
 
             /// @brief The position of the cursor inside the buffer. The index of the cursor 
             /// is the index of the char immediately after the cursor.
