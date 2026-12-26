@@ -24,3 +24,17 @@ inline std::vector<std::string> split(std::string& buffer) {
 
     return tokens;
 }
+
+// Source - https://stackoverflow.com/a/59267272
+// Posted by Oleksandr Kozlov, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-26, License - CC BY-SA 4.0
+inline std::vector<std::string> newline_split(const std::string& str)
+{
+    auto result = std::vector<std::string>{};
+    auto ss = std::stringstream{str};
+
+    for (std::string line; std::getline(ss, line, '\n');)
+        result.push_back(line);
+
+    return result;
+}
