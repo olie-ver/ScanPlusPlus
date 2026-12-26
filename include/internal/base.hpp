@@ -131,7 +131,6 @@ namespace scanpp::internal {
 
             /// @brief returns true if there's another token before the current position
             inline bool hasPrev() {
-                // std::cout << "hasPrev():" << std::endl;
                 if (!prev.empty()) { return true; }
                 const size_t from = readForward ? cMin : curPos;
                 prev = self().findPrev(from);
@@ -160,10 +159,8 @@ namespace scanpp::internal {
             /// @brief gets the previous token in the buffer.
             /// This does not modify the position in the buffer
             inline std::string getPrev() {
-                // std::cout << "getPrev():\n"; 
                 if (prev.empty()) {
                     const size_t from = readForward ? cMin : curPos;
-                    // std::cout << "findingPrev from: " << from << std::endl;
                     prev = self().findPrev(from);
                 }
                 
@@ -392,10 +389,7 @@ namespace scanpp::internal {
 
                 from--;
 
-                // std::cout << "from: " << from << std::endl;
-
                 if (std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
-                    // std::cout << "charAt(from) is space\n";
                     //Read past all that whitespace to the end of the token;
                     while (from != -1 && std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
                         from--;
@@ -436,39 +430,53 @@ namespace scanpp::internal {
             inline Line findNextLine(size_t from) {
                 Line line;
                 line.valid = from != size();
+                line.lineStart = from;
 
                 if (from == size()) {
-                    line.lineStart = size();
-                    line.lineEnd = size();
+                    line.lineEnd = from;
                     return line;
                 }
 
-                if (from == 0 && self().charAt(from) == '\n') {
-                    line.lineStart = 0;
-                    line.lineEnd = 1;
-                    return line;
-                } else if (from == 0 && self().charAt(from) == '\r') {
-                    if (from + 1 < size() && self().charAt(from + 1) == '\n') {
-                        line.lineStart = 0;
+                char start = self().charAt(from);
+                if (start == '\n') {
+                    if (from == 0) { //if starting on a newline, stop
+                        line.lineEnd = 1;
+                        return line;
+                    } else if (self().charAt(from - 1) == '\n') { //if the previous char is a newline, stop
+                        line.lineEnd = from + 1;
+                        return line;
+                    } else { //move past bc the next line is after this delimiter (necessary for when getNext() gets the last token in a line)
+                        from++;
+                        line.lineStart = from;
+                    }
+                } else if (start == '\r' && from + 1 < size() && self().charAt(from + 1) == '\n') { //if on CRLF
+                    if (from == 0) { //if starting on CRLF. stop
                         line.lineEnd = 2;
                         return line;
+                    } else if (self().charAt(from - 1) == '\n') { //if the previous char is a newline, stop
+                        line.lineEnd = from + 2;
+                        return line;
+                    } else { //move past this delimiter
+                        from += 2;
+                        line.lineStart = from;
                     }
-                }
-                from += self().charAt(from) == '\r';
-
-                if (self().charAt(from) != '\n') {
+                } else { //not on delimiter, so search backwards to the beginning this line
                     while (from != 0 && self().charAt(from) != '\n') {
                         from--;
                     }
+                    from += self().charAt(from) == '\n';
+                    line.lineStart = from;
                 }
-                from += self().charAt(from) == '\n';
-                line.lineStart = from;
 
                 while (from != size() && self().charAt(from) != '\n') {
                     line.push_back(self().charAt(from));
                     from++;
                 }
-                from += from != size() && self().charAt(from) == '\n';
+
+                if (from != size() && self().charAt(from) == '\n') {
+                    from++;
+                }
+
                 line.lineEnd = from;
 
                 if (!line.empty() && line.back() == '\r') {

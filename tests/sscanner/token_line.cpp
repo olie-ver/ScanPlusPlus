@@ -12,7 +12,7 @@ TEST(sscanner, getNextToken_Line) {
     ASSERT_EQ(scanner.getNext(), "tokens");
     ASSERT_EQ(scanner.getNextLine(), "These tokens are on the first line");
 
-    str += "These tokens are on the second line";
+    str = "\nThese tokens are on the first line\nThese tokens are on the second line";
     scanner.swap(str);
     ASSERT_EQ(scanner.getNextByte(), std::byte{'\n'});
     ASSERT_EQ(scanner.getNext(), "These");
@@ -22,6 +22,7 @@ TEST(sscanner, getNextToken_Line) {
     ASSERT_EQ(scanner.getNext(), "the");
     ASSERT_EQ(scanner.getNext(), "first");
     ASSERT_EQ(scanner.getNext(), "line");
+    std::cout << "\"" << str[scanner.tellg()] << "\"" << std::endl;
     ASSERT_EQ(scanner.getNextLine(), "These tokens are on the second line");
 
     scanner.seekg(str.find("line\n") + 4);

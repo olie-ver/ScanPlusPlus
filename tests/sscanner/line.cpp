@@ -22,6 +22,15 @@ TEST(sscanner, getNextLineEmpty) {
     EXPECT_EQ(scanner.getNextLine(), "");
     EXPECT_EQ(scanner.tellg(), 2);
 
+    str = "\n\n\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 1);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 3);
+
     str = "\r\n";
     scanner.swap(str);
     EXPECT_EQ(scanner.getNextLine(), "");
@@ -33,6 +42,15 @@ TEST(sscanner, getNextLineEmpty) {
     EXPECT_EQ(scanner.tellg(), 2);
     EXPECT_EQ(scanner.getNextLine(), "");
     EXPECT_EQ(scanner.tellg(), 4);
+
+    str = "\r\n\r\n\r\n";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 4);
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.tellg(), 6);
 
     str = "\n\r\n";
     scanner.swap(str);
@@ -80,6 +98,12 @@ TEST(sscanner, getNextLine) {
     EXPECT_EQ(scanner.getNextLine(), "You might think it's cringe for me to be a brony");
     EXPECT_EQ(scanner.getNextLine(), "However, MLP G4 is such a good show");
     EXPECT_EQ(scanner.getNextLine(), "#notsponsored");
+
+    str = "I was testing out the fscanner\n\nAnd I found this exact bug";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNextLine(), "I was testing out the fscanner");
+    EXPECT_EQ(scanner.getNextLine(), "");
+    EXPECT_EQ(scanner.getNextLine(), "And I found this exact bug");
 }
 
 TEST(sscanner, getPrevLineEmpty) {
