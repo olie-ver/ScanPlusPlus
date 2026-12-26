@@ -1,8 +1,8 @@
 #include <testpp/testpp.hpp>
 #include <iostream>
 
-#include "split.hpp"
-#include "../../include/fscanner.hpp"
+#include "../split.hpp"
+#include "../../include/fscanner2.hpp"
 
 TEST(fscanner, size_and_swap) {
     scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");
@@ -63,7 +63,7 @@ TEST(fscanner, tellg_getNextHard) {
     std::vector<std::string> tokens = split(buffer);
 
     ASSERT_EQ(scanner.tellg(), 0);
-    ASSERT_EQ(scanner.getFirst(), "Lorem");
+    ASSERT_EQ(scanner.getNext(), "Lorem");
     ASSERT_EQ(scanner.tellg(), 5);
 
     size_t curPos = 5;

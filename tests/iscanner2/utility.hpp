@@ -13,6 +13,7 @@ inline TEST(iscanner, seekg) {
     ASSERT_EQ(scanner.getNext(), "Ok"); //4
     ASSERT_EQ(scanner.getNext(), "So"); //5
     ASSERT_EQ(scanner.getNext(), "Bob"); //6
+    ASSERT_EQ(scanner.size(), 10);
 
     scanner.seekg(0, std::ios::beg);
     ASSERT_EQ(scanner.tellg(), 0);
@@ -24,7 +25,6 @@ inline TEST(iscanner, seekg) {
     scanner.seekg(-500);
     ASSERT_EQ(scanner.tellg(), 0);
 }
-
 inline TEST(iscanner, clear) {
     scanner.clear();
 
@@ -33,10 +33,12 @@ inline TEST(iscanner, clear) {
     ASSERT_EQ(scanner.getNext(), "I'm"); //9
     
     ASSERT_NE(scanner.tellg(), 0);
+    ASSERT_NE(scanner.size(), 0);
     ASSERT_EQ(scanner.tellg(), scanner.size());
 
     scanner.clear();
     ASSERT_EQ(scanner.tellg(), 0);
+    ASSERT_EQ(scanner.size(), 0);
     ASSERT_EQ(scanner.tellg(), scanner.size());
 }
 
@@ -52,6 +54,8 @@ TEST(iscanner, getNextInMiddleOfToken) {
     ASSERT_EQ(scanner.getNext(), "2_meowwwwww"); //30
 }
 
+
+
 TEST(iscanner, getPrevInMiddleOfToken) {
     scanner.clear();
 
@@ -62,6 +66,7 @@ TEST(iscanner, getPrevInMiddleOfToken) {
     scanner.seekg(12, std::ios::beg);
     ASSERT_EQ(scanner.getPrev(), "3_hippopotomonstrosesquippedaliophobia"); //31
 }
+
 
 TEST(iscanner, mixGetNextPrev_InMiddleOfToken) {
     scanner.clear();

@@ -8,6 +8,8 @@
 #include <filesystem>
 #include <fstream>
 
+#include <iostream>
+
 //Removed the _size field from the other implementations, so this one needs it 
 
 namespace scanpp {
@@ -15,32 +17,38 @@ namespace scanpp {
         friend class internal::scanner_base<fscanner>;
 
         public:
-            inline explicit fscanner(std::filesystem::path path): file(path, std::ios::ate) {
+            inline explicit fscanner(std::filesystem::path path, std::ios::openmode mode = std::ios::in | std::ios::ate): file(path, mode) {
                 if (!file.is_open()) {
                     std::string message("Couldn't open up the file at the specified path: ");
                     message += path;
                     throw message;
                 }
-                reset(file.tellg());
+                reset();
+                _size = file.tellg();
                 file.seekg(0, std::ios::beg);
             }
 
-            inline void swap(std::filesystem::path path) {
+            inline explicit fscanner() { reset(); }
+
+            inline void swap(std::filesystem::path path, std::ios::openmode mode = std::ios::in | std::ios::ate) {
                 file.close();
                 file.clear();
-                file.open(path, std::ios::ate);
+                file.open(path, mode);
 
                 if (!file.is_open()) {
                     std::string message("Couldn't open up the file at the specified path: ");
                     message += path;
                     throw message;
                 }
-                reset(file.tellg());
+                reset();
+                _size = file.tellg();
                 file.seekg(0, std::ios::beg);
             }
 
+            inline size_t size() const { return _size; }
+
             inline void seekg(std::streampos pos) {
-                // curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
+                curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
                 cMin = curPos;
                 cMax = curPos;
 
@@ -58,10 +66,14 @@ namespace scanpp {
                 } 
             }
 
+            inline void seekg(std::streamoff off, std::ios::seekdir dir) {
+                scanner_base<fscanner>::seekg(off, dir);
+            }
+
         private:
             struct Buffer {
                 std::string buf;
-                size_t start = 0;
+                size_t start = -1;
 
                 constexpr void clear() noexcept { buf.clear(); start = 0; }
                 constexpr bool empty() const noexcept { return buf.empty(); }
@@ -72,9 +84,8 @@ namespace scanpp {
                 constexpr friend std::ostream& operator<<(std::ostream& stream, const Buffer& buf) noexcept { return stream << buf.buf; }
             };
 
-            inline void reset(size_t newSize) {
-                // internal::scanner_base<fscanner>::reset(newSize);
-                curPos = -1;
+            inline void reset() {
+                internal::scanner_base<fscanner>::reset();
             }
 
             inline void clearCache() {
@@ -85,23 +96,27 @@ namespace scanpp {
             }
 
             inline char charAt(size_t from) {
-                if (before.start <= from && from < current.start) { //if need to go into backwards buffer
+                //before bounds: [before.start, before.start + before.size() - 1]
+                //current bounds: [current.start, current.start + current.size() - 1]
+                //after bounds: [after.start, after.start + after.size() - 1]
+                if (before.start <= from && from < before.start + before.size()) {
                     shiftBufferBackwards();
-                    if (current.empty()) { //only read if there's nothing in the buffer
-                        readBackwards();
+                    if (current.empty()) {
+                        readBackwards(from);
                     }
-                } else if (from > current.start + current.size()) { //if need to go into after buffer
+                } else if (after.start <= from && from < after.start + after.size()) {
                     shiftBufferForwards();
-                    if (current.empty()) { //only read if there's nothing in the buffer
-                        readForwards();
+                    if (current.empty()) {
+                        readForwards(from);
                     }
-                } else if (!(current.start <= from && from < after.start)) { //if not inside current buffer
-                    curPos = from;
-                    clearCache();
-                    if (readForward) { //If I'm getting the next thing, it's better to read forwards
-                        readForwards();
+                } else if (!(current.start <= from && from < current.start + current.size())) {
+                    before.clear();
+                    current.clear();
+                    after.clear();
+                    if (readForward) {
+                        readForwards(from);
                     } else {
-                        readBackwards(); //If I'm getting the previous thing, it's better to read backwards
+                        readBackwards(from);
                     }
                 }
                 size_t bufferPos = from - current.start;
@@ -123,36 +138,35 @@ namespace scanpp {
             }
  
             /// @brief reads the file into the current buffer from the current position
-            inline void readForwards() {
-                // size_t numBytes = std::min(_size - curPos, BUFFERSIZE);
-                // current.resize(numBytes);
-                file.seekg(curPos);
-                // file.read(current.data(), numBytes);
-                current.start = curPos;
+            inline void readForwards(size_t from) {
+                size_t numBytes = std::min(_size - from, BUFFERSIZE);
+                current.resize(numBytes);
+                file.seekg(from);
+                file.read(current.data(), numBytes);
+                current.start = from;
             }
 
             /// @brief reads the file into the current buffer from the position that is at most
             /// BUFFERSIZE bytes away from the current position
-            inline void readBackwards() {
-                size_t readFrom = std::clamp(curPos - BUFFERSIZE + 1, static_cast<size_t>(0), curPos);
+            inline void readBackwards(size_t from) {
+                size_t readFrom = std::clamp(from - BUFFERSIZE + 1, static_cast<size_t>(0), from);
                 file.seekg(readFrom, std::ios::beg);
 
-                //If I'm swapping buffers and curPos < BUFFERSIZE, don't want to read BUFFERSIZE, want to read curPos + 1
-                // size_t numBytes = std::min(curPos + 1, std::min(_size - readFrom, BUFFERSIZE));
-                // current.resize(numBytes);
-                // file.read(current.data(), numBytes);
+                //If I'm swapping buffers and from < BUFFERSIZE, don't want to read BUFFERSIZE, want to read from + 1
+                size_t numBytes = std::min(from + 1, std::min(_size - readFrom, BUFFERSIZE));
+                current.resize(numBytes);
+                file.read(current.data(), numBytes);
                 current.start = readFrom;
             }
 
             bool needsRead = true;
+            size_t _size;
             std::ifstream file;
             Buffer before{};
             Buffer current{};
             Buffer after{};
 
             inline static const size_t BUFFERSIZE = 1024;
-        
-        protected:
     };
 }
 

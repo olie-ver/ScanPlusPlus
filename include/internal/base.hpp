@@ -51,7 +51,7 @@ namespace scanpp::internal {
                         break;
                 }
 
-                seekg(pos);
+                self().seekg(pos);
             }
 
             /// @brief Gets the current position of the cursor, see curPos in the protected fields
@@ -102,7 +102,7 @@ namespace scanpp::internal {
             /// @brief Gets the next byte in the buffer
             /// @return The next byte in the buffer. If there is none, it will return a byte of all 0's
             /// Does not modify the cursor position
-            inline std::byte peekNextbyte() {
+            inline std::byte peekNextByte() {
                 const size_t from = readForward ? curPos : cMax;
                 if (from == size()) { return std::byte{0}; }
                 return std::byte{static_cast<unsigned char>(self().charAt(from))};
@@ -131,6 +131,7 @@ namespace scanpp::internal {
 
             /// @brief returns true if there's another token before the current position
             inline bool hasPrev() {
+                // std::cout << "hasPrev():" << std::endl;
                 if (!prev.empty()) { return true; }
                 const size_t from = readForward ? cMin : curPos;
                 prev = self().findPrev(from);
@@ -159,8 +160,10 @@ namespace scanpp::internal {
             /// @brief gets the previous token in the buffer.
             /// This does not modify the position in the buffer
             inline std::string getPrev() {
+                // std::cout << "getPrev():\n"; 
                 if (prev.empty()) {
                     const size_t from = readForward ? cMin : curPos;
+                    // std::cout << "findingPrev from: " << from << std::endl;
                     prev = self().findPrev(from);
                 }
                 
@@ -346,7 +349,7 @@ namespace scanpp::internal {
                 curPos = 0;
                 cMin = 0;
                 cMax = 0;
-                clearCache();
+                self().clearCache();
             }
 
             inline Token findNext(size_t from) {
@@ -387,12 +390,12 @@ namespace scanpp::internal {
                     return token;
                 }
 
-                from -= from >= size();
-                //For compatibility reasons with getNextByte() => getNext()
-                //  if the previous byte is whitespace, we should decrement from
-                from -= from != 0 && std::isspace(static_cast<unsigned char>(self().charAt(from - 1)));
+                from--;
+
+                // std::cout << "from: " << from << std::endl;
 
                 if (std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
+                    // std::cout << "charAt(from) is space\n";
                     //Read past all that whitespace to the end of the token;
                     while (from != -1 && std::isspace(static_cast<unsigned char>(self().charAt(from)))) {
                         from--;
@@ -519,9 +522,6 @@ namespace scanpp::internal {
             /// A value of true means that the scanner continue reading forwards
             /// A value of false means that scanner is reading backwards
             bool readForward = true;
-
-            // /// @brief The size of the scanner's contents
-            // size_t size() = 0;
 
             /// @brief The position of the cursor inside the buffer. The index of the cursor 
             /// is the index of the char immediately after the cursor.

@@ -12,9 +12,7 @@ namespace scanpp {
         friend class internal::scanner_base<iscanner>;
 
         public:
-            inline explicit iscanner(std::istream& stream): stream(stream) {
-                reset();
-            };
+            inline explicit iscanner(std::istream& stream): stream(stream) { reset(); }
 
             inline void clear() {
                 buffer.clear();

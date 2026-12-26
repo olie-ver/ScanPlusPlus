@@ -1,7 +1,6 @@
 #include <testpp/testpp.hpp>
 #include <iostream>
 
-#define SCANPP_DEBUG
 #include "../../include/sscanner.hpp"
 
 TEST(sscanner, hasNextByte) {
@@ -57,6 +56,22 @@ TEST(sscanner, getPrevByte) {
     scanner.swap(str);
     scanner.seekg(0, std::ios::end);
     for (size_t i = str.size(); i != 0; i--) {
+        ASSERT_EQ(scanner.getPrevByte(), std::byte{static_cast<unsigned char>(str[i - 1])});
+        ASSERT_EQ(scanner.tellg(), i - 1);
+    }
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{0});
+}
+
+TEST(sscanner, peekPrevByte) {
+    std::string str = "";
+    scanpp::sscanner scanner(str);
+    ASSERT_EQ(scanner.getPrevByte(), std::byte{0});
+
+    str = "hello there my friend";
+    scanner.swap(str);
+    scanner.seekg(0, std::ios::end);
+    for (size_t i = str.size(); i != 0; i--) {
+        ASSERT_EQ(scanner.peekPrevByte(), std::byte{static_cast<unsigned char>(str[i - 1])});
         ASSERT_EQ(scanner.getPrevByte(), std::byte{static_cast<unsigned char>(str[i - 1])});
         ASSERT_EQ(scanner.tellg(), i - 1);
     }

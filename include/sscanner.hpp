@@ -13,6 +13,7 @@ namespace scanpp {
 
         public:
             inline explicit sscanner(std::string_view view) : buffer(view) { reset(); };
+            inline explicit sscanner() { reset(); }
 
             inline void swap(std::string_view view) {
                 buffer = view;

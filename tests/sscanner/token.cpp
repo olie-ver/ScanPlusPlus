@@ -63,6 +63,11 @@ TEST(sscanner, getNext) {
     scanner.swap(str);
     EXPECT_EQ(scanner.getNext(), "a");
     EXPECT_EQ(scanner.getNext(), "");
+
+    str = "a ";
+    scanner.swap(str);
+    EXPECT_EQ(scanner.getNext(), "a");
+    EXPECT_EQ(scanner.getNext(), "");
 }
 
 TEST(sscanner, getPrev) {
@@ -112,6 +117,14 @@ TEST(sscanner, getPrev) {
     scanner.seekg(0, std::ios::end);
     EXPECT_EQ(scanner.tellg(), 1);
     EXPECT_EQ(scanner.getPrev(), "a");
+    EXPECT_EQ(scanner.getPrev(), "");
+
+    str = " a";
+    scanner.swap(str);
+    scanner.seekg(0, std::ios::end);
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getPrev(), "a");
+    EXPECT_EQ(scanner.tellg(), 1);
     EXPECT_EQ(scanner.getPrev(), "");
 }
 
