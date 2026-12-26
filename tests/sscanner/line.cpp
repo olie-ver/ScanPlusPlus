@@ -129,6 +129,17 @@ TEST(sscanner, getPrevLineEmpty) {
     EXPECT_EQ(scanner.getPrevLine(), "");
     EXPECT_EQ(scanner.tellg(), 0);
 
+    str = "\n\n\n";
+    scanner.swap(str);
+    scanner.seekg(0, std::ios::end);
+    EXPECT_EQ(scanner.tellg(), 3);
+    EXPECT_EQ(scanner.getPrevLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getPrevLine(), "");
+    EXPECT_EQ(scanner.tellg(), 1);
+    EXPECT_EQ(scanner.getPrevLine(), "");
+    EXPECT_EQ(scanner.tellg(), 0);
+
     str = "\r\n";
     scanner.swap(str);
     scanner.seekg(0, std::ios::end);
@@ -138,6 +149,16 @@ TEST(sscanner, getPrevLineEmpty) {
     str = "\r\n\r\n";
     scanner.swap(str);
     scanner.seekg(0, std::ios::end);
+    EXPECT_EQ(scanner.getPrevLine(), "");
+    EXPECT_EQ(scanner.tellg(), 2);
+    EXPECT_EQ(scanner.getPrevLine(), "");
+    EXPECT_EQ(scanner.tellg(), 0);
+
+    str = "\r\n\r\n\r\n";
+    scanner.swap(str);
+    scanner.seekg(0, std::ios::end);
+    EXPECT_EQ(scanner.getPrevLine(), "");
+    EXPECT_EQ(scanner.tellg(), 4);
     EXPECT_EQ(scanner.getPrevLine(), "");
     EXPECT_EQ(scanner.tellg(), 2);
     EXPECT_EQ(scanner.getPrevLine(), "");
