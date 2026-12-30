@@ -24,6 +24,7 @@ namespace scanpp {
 
         private:
             inline char charAt(size_t pos) { return buffer[pos]; }
+            inline std::string stringFrom(size_t begin, size_t end) { return std::string(buffer.begin() + begin, buffer.begin() + end); }
             std::string buffer;
     };
 }

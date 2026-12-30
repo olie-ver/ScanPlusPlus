@@ -70,6 +70,8 @@ namespace scanpp {
                 }
             }
 
+            inline std::string stringFrom(size_t begin, size_t end) { return std::string(buffer.begin() + begin, buffer.begin() + end); }
+
             std::reference_wrapper<std::istream> stream;
             std::string buffer;
     };

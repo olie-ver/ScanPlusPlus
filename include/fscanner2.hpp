@@ -159,6 +159,13 @@ namespace scanpp {
                 current.start = readFrom;
             }
 
+            // inline std::string stringFrom(size_t begin, size_t end) {
+            //     std::string retVal;
+            //     retVal.reserve(end - begin);
+
+
+            // }
+
             bool needsRead = true;
             size_t _size;
             std::ifstream file;
@@ -166,7 +173,7 @@ namespace scanpp {
             Buffer current{};
             Buffer after{};
 
-            inline static const size_t BUFFERSIZE = 1024;
+            inline static constinit size_t BUFFERSIZE = 1024;
     };
 }
 
