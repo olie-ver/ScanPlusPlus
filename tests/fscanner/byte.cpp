@@ -1,7 +1,7 @@
 #include <testpp/testpp.hpp>
 #include <iostream>
 
-#include "../../include/fscanner2.hpp"
+#include "../../include/fscanner.hpp"
 
 TEST(fscanner, getNextByte) {
     std::filesystem::directory_iterator iter("tests/fscanner/files");

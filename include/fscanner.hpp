@@ -1,97 +1,79 @@
 #pragma once
 
-#ifndef SCANPP_FILE_SCANNER_H
-#define SCANPP_FILE_SCANNER_H
+#ifndef SCANPP_FSCANNER_CRTP_H
+#define SCANPP_FSCANNER_CRTP_H
 
-#include "internal/data_structs.hpp"
+#include "internal/base.hpp"
 
 #include <filesystem>
 #include <fstream>
-#include <string>
-#include <ios>
+
+#include <iostream>
+
+//Removed the _size field from the other implementations, so this one needs it 
 
 namespace scanpp {
-    class fscanner {
+    class fscanner : public internal::scanner_base<fscanner> {
+        friend class internal::scanner_base<fscanner>;
+
         public:
-            fscanner(std::filesystem::path path);
+            inline explicit fscanner(std::filesystem::path path, std::ios::openmode mode = std::ios::in | std::ios::ate): file(path, mode) {
+                if (!file.is_open()) {
+                    std::string message("Couldn't open up the file at the specified path: ");
+                    message += path;
+                    throw message;
+                }
+                reset();
+                _size = file.tellg();
+                file.seekg(0, std::ios::beg);
+            }
 
-            void seekg(long long pos, std::ios::seekdir dir = std::ios::cur);
+            inline explicit fscanner() { reset(); }
 
-            size_t tellg();
+            inline void swap(std::filesystem::path path, std::ios::openmode mode = std::ios::in | std::ios::ate) {
+                file.close();
+                file.clear();
+                file.open(path, mode);
 
-            size_t size();
+                if (!file.is_open()) {
+                    std::string message("Couldn't open up the file at the specified path: ");
+                    message += path;
+                    throw message;
+                }
+                reset();
+                _size = file.tellg();
+                file.seekg(0, std::ios::beg);
+            }
 
-            void swap(std::filesystem::path path);
-            void close();
+            inline size_t size() const { return _size; }
 
-            bool hasNext();
-            bool hasPrev();
+            inline void seekg(std::streampos pos) {
+                curPos = std::clamp(pos, static_cast<std::streampos>(0), static_cast<std::streampos>(_size));
+                cMin = curPos;
+                cMax = curPos;
 
-            bool hasNextLine();
-            bool hasPrevLine();
+                file.seekg(pos);
 
-            std::string getFirstLine();
-            std::string getNextLine();
-            std::string getPrevLine();
-            std::string getLastLine();
+                if (before.start <= pos && pos < current.start) { //if need to go into backwards buffer
+                    shiftBufferBackwards();
+                } else if (after.start <= pos && pos <= after.start + after.size()) { //if need to go into after buffer
+                    shiftBufferForwards();
+                } else if (!(current.start <= pos && pos < after.start)){ //if not inside current buffer
+                    before.clear();
+                    current.clear();
+                    after.clear();
+                    needsRead = true;
+                } 
+            }
 
-            bool hasFirstChar();
-            bool hasNextChar();
-            bool hasPrevChar();
-            bool hasLastChar();
-
-            std::optional<char> getFirstChar();
-            std::optional<char> getNextChar();
-            std::optional<char> getPrevChar();
-            std::optional<char> getLastChar();
-
-            bool hasFirstUChar();
-            bool hasNextUChar();
-            bool hasPrevUChar();
-            bool hasLastUChar();
-
-            std::optional<unsigned char> getFirstUChar();
-            std::optional<unsigned char> getNextUChar();
-            std::optional<unsigned char> getPrevUChar();
-            std::optional<unsigned char> getLastUChar();
-
-            std::string getFirst();
-
-            std::string peekFirst();
-
-            std::string getNext();
-
-            std::string peekNext();
-
-            std::string getLast();
-
-            std::string peekLast();
-
-            std::string getPrev();
-
-            std::string peekPrev();
+            inline void seekg(std::streamoff off, std::ios::seekdir dir) {
+                scanner_base<fscanner>::seekg(off, dir);
+            }
 
         private:
-            internal::Token findNext(long long from);
-            internal::Token findPrev(long long from);
-
-            internal::Line findNextLine(long long from);
-            internal::Line findPrevLine(long long from);
-
-            size_t getNextLinePosition(size_t pos) const;
-            size_t getPrevLinePosition(size_t pos) const;
-
-            /// @brief Used when you want to make current point at the after buffer
-            void shiftBufferForwards();
-
-            /// @brief Used when you want to make the current buffer point at the before buffer
-            void shiftBufferBackwards();
-
-            inline static const size_t BUFFERSIZE = 1024;
-
             struct Buffer {
                 std::string buf;
-                size_t start = 0;
+                size_t start = -1;
 
                 constexpr void clear() noexcept { buf.clear(); start = 0; }
                 constexpr bool empty() const noexcept { return buf.empty(); }
@@ -102,29 +84,96 @@ namespace scanpp {
                 constexpr friend std::ostream& operator<<(std::ostream& stream, const Buffer& buf) noexcept { return stream << buf.buf; }
             };
 
-            bool readForward;
-            bool needsRead;
+            inline void reset() {
+                internal::scanner_base<fscanner>::reset();
+            }
 
-            /// @brief The size of the file
+            inline void clearCache() {
+                internal::scanner_base<fscanner>::clearCache();
+                before.clear();
+                current.clear();
+                after.clear();
+            }
+
+            inline char charAt(size_t from) {
+                //before bounds: [before.start, before.start + before.size() - 1]
+                //current bounds: [current.start, current.start + current.size() - 1]
+                //after bounds: [after.start, after.start + after.size() - 1]
+                if (before.start <= from && from < before.start + before.size()) {
+                    shiftBufferBackwards();
+                    if (current.empty()) {
+                        readBackwards(from);
+                    }
+                } else if (after.start <= from && from < after.start + after.size()) {
+                    shiftBufferForwards();
+                    if (current.empty()) {
+                        readForwards(from);
+                    }
+                } else if (!(current.start <= from && from < current.start + current.size())) {
+                    before.clear();
+                    current.clear();
+                    after.clear();
+                    if (readForward) {
+                        readForwards(from);
+                    } else {
+                        readBackwards(from);
+                    }
+                }
+                size_t bufferPos = from - current.start;
+                return current[bufferPos];
+            }
+
+            /// @brief Used when you want to make current point at the after buffer
+            inline void shiftBufferForwards() { // before -> b.data, cur -> c.data, after -> a.data
+                std::swap(before, current);     // before -> c.data, cur -> b.data, after -> a.data
+                std::swap(before, after);       // before -> a.data, cur -> b.data, after -> c.data
+                before.clear();                 // before -> cleared, cur -> b.data, after -> c.data
+            }
+
+            /// @brief Used when you want to make the current buffer point at the before buffer
+            inline void shiftBufferBackwards() {    // before -> b.data, cur -> c.data, after -> a.data
+                std::swap(before, current);         // before -> c.data, cur -> b.data, after -> a.data
+                std::swap(current, after);          // before -> c.data, cur -> a.data, after -> b.data
+                after.clear();                      // before -> c.data, cur -> a.data, after -> cleared
+            }
+ 
+            /// @brief reads the file into the current buffer from the current position
+            inline void readForwards(size_t from) {
+                size_t numBytes = std::min(_size - from, BUFFERSIZE);
+                current.resize(numBytes);
+                file.seekg(from);
+                file.read(current.data(), numBytes);
+                current.start = from;
+            }
+
+            /// @brief reads the file into the current buffer from the position that is at most
+            /// BUFFERSIZE bytes away from the current position
+            inline void readBackwards(size_t from) {
+                size_t readFrom = std::clamp(from - BUFFERSIZE + 1, static_cast<size_t>(0), from);
+                file.seekg(readFrom, std::ios::beg);
+
+                //If I'm swapping buffers and from < BUFFERSIZE, don't want to read BUFFERSIZE, want to read from + 1
+                size_t numBytes = std::min(from + 1, std::min(_size - readFrom, BUFFERSIZE));
+                current.resize(numBytes);
+                file.read(current.data(), numBytes);
+                current.start = readFrom;
+            }
+
+            // inline std::string stringFrom(size_t begin, size_t end) {
+            //     std::string retVal;
+            //     retVal.reserve(end - begin);
+
+
+            // }
+
+            bool needsRead = true;
             size_t _size;
-            
-            /// @brief Where we are in the file
-            size_t curPos;
-
-            size_t tokenStart;
-            size_t tokenEnd;
-
             std::ifstream file;
+            Buffer before{};
+            Buffer current{};
+            Buffer after{};
 
-            Buffer before;
-            Buffer current;
-            Buffer after;
-
-            internal::Token next;
-            internal::Token prev;
-
-            internal::Line nextLine;
-            internal::Line prevLine;
+            inline static constinit size_t BUFFERSIZE = 1024;
     };
 }
 

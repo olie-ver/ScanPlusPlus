@@ -4,7 +4,7 @@
 
 #include <filesystem>
 
-#include "../../include/fscanner2.hpp"
+#include "../../include/fscanner.hpp"
 
 TEST(fscanner, getNext) {
     std::filesystem::directory_iterator iter("tests/fscanner/files");
