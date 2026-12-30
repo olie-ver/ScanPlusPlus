@@ -11,7 +11,7 @@
 
 namespace scanpp::internal {
     template <typename T>
-    requires requires (T val) { std::is_fundamental_v<T> && !std::is_same_v<T, char> && !std::is_same_v<T, unsigned char>; }
+    requires requires (T val) { std::is_fundamental_v<T>; }
     inline std::optional<T> getAs(const std::string& token, const size_t base = 0) {
         if constexpr (std::is_same_v<T, bool>) {
             size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
@@ -59,23 +59,23 @@ namespace scanpp::internal {
                 } catch (...) {
                     return std::nullopt;
                 }
-            }
+            } else if constexpr (std::is_signed_v<T>) {
+                try {
+                    size_t pos = 0;
+                    long long value = std::stoll(token, &pos, base);
 
-            try {
-                size_t pos = 0;
-                long long value = std::stoll(token, &pos, base);
+                    if (pos != token.size()) {
+                        return std::nullopt;
+                    }
 
-                if (pos != token.size()) {
+                    if (value > std::numeric_limits<T>::max() || value < std::numeric_limits<T>::min()) {
+                        return std::nullopt;
+                    }
+
+                    return static_cast<T>(value);
+                } catch (...) {
                     return std::nullopt;
                 }
-
-                if (value > std::numeric_limits<T>::max() || value < std::numeric_limits<T>::min()) {
-                    return std::nullopt;
-                }
-
-                return static_cast<T>(value);
-            } catch (...) {
-                return std::nullopt;
             }
         } else if constexpr (std::is_floating_point_v<T>) {
             try {

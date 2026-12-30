@@ -11,7 +11,7 @@
 
 namespace scanpp::internal {
     template <typename T>
-    concept ScannableType = std::is_fundamental_v<T> && !std::is_same_v<T, char> && !std::is_same_v<T, unsigned char>;
+    concept ScannableType = std::is_fundamental_v<T>;
 
     template <class Derived>
     class scanner_base {
