@@ -10,8 +10,6 @@
 
 #include <iostream>
 
-//Removed the _size field from the other implementations, so this one needs it 
-
 namespace scanpp {
     class fscanner : public internal::scanner_base<fscanner> {
         friend class internal::scanner_base<fscanner>;
@@ -53,22 +51,35 @@ namespace scanpp {
                 cMax = curPos;
 
                 file.seekg(pos);
-
-                if (before.start <= pos && pos < current.start) { //if need to go into backwards buffer
-                    shiftBufferBackwards();
-                } else if (after.start <= pos && pos <= after.start + after.size()) { //if need to go into after buffer
-                    shiftBufferForwards();
-                } else if (!(current.start <= pos && pos < after.start)){ //if not inside current buffer
+                if (before.start <= pos && pos < before.start + before.size()) { shiftBufferBackwards(); } 
+                else if (after.start <= pos && pos < after.start + after.size()) { shiftBufferForwards(); } 
+                else if (!(current.start <= pos && pos < current.start + current.size())) {
                     before.clear();
                     current.clear();
                     after.clear();
-                    needsRead = true;
-                } 
+                }
             }
 
-            inline void seekg(std::streamoff off, std::ios::seekdir dir) {
-                scanner_base<fscanner>::seekg(off, dir);
-            }
+            inline void seekg(std::streamoff off, std::ios::seekdir dir) { scanner_base<fscanner>::seekg(off, dir); }
+
+            inline std::byte getNextByte() { readingForwards = true; return internal::scanner_base<fscanner>::getNextByte(); }
+            inline std::byte getPrevByte() { readingForwards = false; return internal::scanner_base<fscanner>::getPrevByte(); }
+            inline std::byte peekNextByte() { readingForwards = true; return internal::scanner_base<fscanner>::peekNextByte(); }
+            inline std::byte peekPrevByte() { readingForwards = false; return internal::scanner_base<fscanner>::peekPrevByte(); }
+
+            inline bool hasNext() { readingForwards = true; return internal::scanner_base<fscanner>::hasNext(); }
+            inline bool hasPrev() { readingForwards = false; return internal::scanner_base<fscanner>::hasPrev(); }
+            inline std::string getNext() { readingForwards = true; return internal::scanner_base<fscanner>::getNext(); }
+            inline std::string getPrev() { readingForwards = false; return internal::scanner_base<fscanner>::getPrev(); }
+            inline std::string peekNext() { readingForwards = true; return internal::scanner_base<fscanner>::peekNext(); }
+            inline std::string peekPrev() { readingForwards = false; return internal::scanner_base<fscanner>::peekPrev(); }
+
+            inline bool hasNextLine() { readingForwards = true; return internal::scanner_base<fscanner>::hasNextLine(); }
+            inline bool hasPrevLine() { readingForwards = false; return internal::scanner_base<fscanner>::hasPrevLine(); }
+            inline std::string getNextLine() { readingForwards = true; return internal::scanner_base<fscanner>::getNextLine(); }
+            inline std::string getPrevLine() { readingForwards = false; return internal::scanner_base<fscanner>::getPrevLine(); }
+            inline std::string peekNextLine() { readingForwards = true; return internal::scanner_base<fscanner>::peekNextLine(); }
+            inline std::string peekPrevLine() { readingForwards = false; return internal::scanner_base<fscanner>::peekPrevLine(); }
 
         private:
             struct Buffer {
@@ -113,7 +124,7 @@ namespace scanpp {
                     before.clear();
                     current.clear();
                     after.clear();
-                    if (readForward) {
+                    if (readingForwards) {
                         readForwards(from);
                     } else {
                         readBackwards(from);
@@ -159,14 +170,7 @@ namespace scanpp {
                 current.start = readFrom;
             }
 
-            // inline std::string stringFrom(size_t begin, size_t end) {
-            //     std::string retVal;
-            //     retVal.reserve(end - begin);
-
-
-            // }
-
-            bool needsRead = true;
+            bool readingForwards = true;
             size_t _size;
             std::ifstream file;
             Buffer before{};
