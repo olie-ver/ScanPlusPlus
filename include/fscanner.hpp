@@ -8,8 +8,6 @@
 #include <filesystem>
 #include <fstream>
 
-#include <iostream>
-
 namespace scanpp {
     class fscanner : public internal::scanner_base<fscanner> {
         friend class internal::scanner_base<fscanner>;

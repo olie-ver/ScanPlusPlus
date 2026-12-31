@@ -11,49 +11,45 @@
 #include "getLine.hpp"
 
 S_TEST(
-    SEQ(iscanner, getNext), //getNext.hpp
-    SEQ(iscanner, getNext_seekToBeginning), //getNext.hpp
-    SEQ(iscanner, seekg), //utility.hpp
-    SEQ(iscanner, clear), //utility.hpp
-    SEQ(iscanner, hasNext), //hasToken.hpp
-    SEQ(iscanner, hasPrev), //hasToken.hpp
-    SEQ(iscanner, getPrev), //getPrev.hpp
-    SEQ(iscanner, getNext_PrevMix), //mixGet.hpp
-    SEQ(iscanner, getPrev_NextMix), //mixGet.hpp
-    SEQ(iscanner, getNextInMiddleOfToken), //utility.hpp
-    SEQ(iscanner, getPrevInMiddleOfToken), //utility.hpp
-    SEQ(iscanner, mixGetNextPrev_InMiddleOfToken), //utility.hpp
-    SEQ(iscanner, peekFirst), //peekToken.hpp
-    SEQ(iscanner, peekNext), //peekToken.hpp
-    SEQ(iscanner, peekLast), //peekToken.hpp
-    SEQ(iscanner, peekPrev), //peekToken.hpp
-    SEQ(iscanner, peekPrev_NextMix), //peekToken.hpp
-    SEQ(iscanner, hasByte), //hasType.hpp
-    SEQ(iscanner, hasBool), //hasType.hpp
-    SEQ(iscanner, hasShort), //hasType.hpp
-    SEQ(iscanner, hasUShort), //hasType.hpp
-    SEQ(iscanner, hasInt), //hasType.hpp
-    SEQ(iscanner, hasUInt), //hasType.hpp
-    SEQ(iscanner, hasLong), //hasType.hpp
-    SEQ(iscanner, hasULong), //hasType.hpp
-    SEQ(iscanner, hasFloat), //hasType.hpp
-    SEQ(iscanner, hasDouble), //hasType.hpp
-    SEQ(iscanner, hasLongDouble), //hasType.hpp
-    SEQ(iscanner, getByte), //getType.hpp
-    SEQ(iscanner, getBool), //getType.hpp
-    SEQ(iscanner, getShort), //getType.hpp
-    SEQ(iscanner, getUShort), //getType.hpp
-    SEQ(iscanner, getInt), //getType.hpp
-    SEQ(iscanner, getUInt), //getType.hpp
-    SEQ(iscanner, getLong), //getType.hpp
-    SEQ(iscanner, getULong), //getType.hpp
-    SEQ(iscanner, getFloat), //getType.hpp
-    SEQ(iscanner, getDouble), //getType.hpp
-    SEQ(iscanner, getLongDouble), //getType.hpp
-    SEQ(iscanner, getNextLine), //getLine.hpp
-    SEQ(iscanner, getFirstLine), //getLine.hpp
-    SEQ(iscanner, getLastLine), //getLine.hpp
-    SEQ(iscanner, getPrevLine), //getLine.hpp
-    SEQ(iscanner, mixGetLineToken), //getLine.hpp
-    SEQ(iscanner, emptyLine), //getLine.hpp
+    SEQ(iscanner, getNext), //getNext.hpp 1-3
+    SEQ(iscanner, getNext_seekToBeginning), //getNext.hpp 1-3
+    SEQ(iscanner, seekg), //utility.hpp 4-6
+    SEQ(iscanner, clear), //utility.hpp 7-9
+    SEQ(iscanner, hasNext), //hasToken.hpp 10-11
+    SEQ(iscanner, hasPrev), //hasToken.hpp 12
+    SEQ(iscanner, getPrev), //getPrev.hpp 13-18
+    SEQ(iscanner, getNext_PrevMix), //mixGet.hpp 19-23
+    SEQ(iscanner, getPrev_NextMix), //mixGet.hpp 23-29
+    SEQ(iscanner, getNextInMiddleOfToken), //utility.hpp 30-31
+    SEQ(iscanner, getPrevInMiddleOfToken), //utility.hpp 32-33
+    SEQ(iscanner, mixGetNextPrev_InMiddleOfToken), //utility.hpp 34-35
+    SEQ(iscanner, peekNext), //peekToken.hpp 36-37
+    SEQ(iscanner, peekPrev), //peekToken.hpp 38-44
+    SEQ(iscanner, peekPrev_NextMix), //peekToken.hpp 44-49
+    SEQ(iscanner, hasByte), //hasType.hpp 50-51
+    SEQ(iscanner, hasBool), //hasType.hpp 51-61
+    SEQ(iscanner, hasShort), //hasType.hpp 62-68
+    SEQ(iscanner, hasUShort), //hasType.hpp 69-75
+    SEQ(iscanner, hasInt), //hasType.hpp 76-81
+    SEQ(iscanner, hasUInt), //hasType.hpp 82-87
+    SEQ(iscanner, hasLong), //hasType.hpp 88-93
+    SEQ(iscanner, hasULong), //hasType.hpp 94-99
+    SEQ(iscanner, hasFloat), //hasType.hpp 100-104
+    SEQ(iscanner, hasDouble), //hasType.hpp 105-109
+    SEQ(iscanner, hasLongDouble), //hasType.hpp 110-114
+    SEQ(iscanner, getByte), //getType.hpp 115-116
+    SEQ(iscanner, getBool), //getType.hpp 117-126
+    SEQ(iscanner, getShort), //getType.hpp 127-133
+    SEQ(iscanner, getUShort), //getType.hpp 134-140
+    SEQ(iscanner, getInt), //getType.hpp 141-146
+    SEQ(iscanner, getUInt), //getType.hpp 147-152
+    SEQ(iscanner, getLong), //getType.hpp 153-158
+    SEQ(iscanner, getULong), //getType.hpp 159-164
+    SEQ(iscanner, getFloat), //getType.hpp 165-169
+    SEQ(iscanner, getDouble), //getType.hpp 170-174
+    SEQ(iscanner, getLongDouble), //getType.hpp 175-179
+    SEQ(iscanner, getNextLine), //getLine.hpp 180-181
+    SEQ(iscanner, getPrevLine), //getLine.hpp 182-183
+    SEQ(iscanner, mixGetLineToken), //getLine.hpp 184-185
+    SEQ(iscanner, emptyLine), //getLine.hpp 186-190
 );

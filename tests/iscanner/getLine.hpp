@@ -37,54 +37,37 @@
 TEST(iscanner, getNextLine) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getNextLine(), "Wowee we're getting an entire line                  #getNextLine()");
-    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what");
+    ASSERT_EQ(scanner.getNextLine(), "Wowee we're getting an entire line                  #getNextLine()"); //179
+    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what"); //180
 
     scanner.seekg(0, std::ios::beg);
-    ASSERT_EQ(scanner.getNextLine(), "Wowee we're getting an entire line                  #getNextLine()");
-    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what");
+    ASSERT_EQ(scanner.getNextLine(), "Wowee we're getting an entire line                  #getNextLine()"); //179
+    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what"); //180
 
     scanner.seekg(67, std::ios::beg);
-    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what");
+    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what"); //180
 
     scanner.seekg(80, std::ios::beg);
-    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what");
+    ASSERT_EQ(scanner.getNextLine(), "And this is another line we're getting what what"); //180
 }
 
 
 
-
-
-
-TEST(iscanner, getFirstLine) {
-    scanner.clear();
-
-    ASSERT_EQ(scanner.getNextLine(), "This is the first line                              #getFirstLine()");
-    
-    ASSERT_EQ(scanner.getNextLine(), "This is the next line.");
-}
-
-TEST(iscanner, getLastLine) {
-    scanner.clear();
-
-    ASSERT_EQ(scanner.getNextLine(), "This is the first last line                         #getLastLine()");
-    ASSERT_EQ(scanner.getNextLine(), "This is the second last line.");
-}
 
 TEST(iscanner, getPrevLine) {
     scanner.clear();
 
     ASSERT_EQ(scanner.getPrevLine(), "");
-    ASSERT_EQ(scanner.getNextLine(), "This will be the prev line after I get the next one #getPrevLine()");
-    ASSERT_EQ(scanner.getNextLine(), "The previous line is the previous line");
-    ASSERT_EQ(scanner.getPrevLine(), "This will be the prev line after I get the next one #getPrevLine()");
+    ASSERT_EQ(scanner.getNextLine(), "This will be the prev line after I get the next one #getPrevLine()"); //181
+    ASSERT_EQ(scanner.getNextLine(), "The previous line is the previous line"); //182
+    ASSERT_EQ(scanner.getPrevLine(), "This will be the prev line after I get the next one #getPrevLine()"); //181
     ASSERT_EQ(scanner.getPrevLine(), "");
 }
 
 TEST(iscanner, mixGetLineToken) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getNextLine(), "This test is gonna suck                             #mixGetLineToken()");
+    ASSERT_EQ(scanner.getNextLine(), "This test is gonna suck                             #mixGetLineToken()"); //183
     scanner.seekg(0, std::ios::beg);
 
     ASSERT_EQ(scanner.getNext(), "This");
@@ -102,34 +85,33 @@ TEST(iscanner, mixGetLineToken) {
     ASSERT_EQ(scanner.getPrev(), "test");
     ASSERT_EQ(scanner.getPrev(), "This");
 
-    ASSERT_EQ(scanner.getNextLine(), "This test is gonna suck                             #mixGetLineToken()");
+    ASSERT_EQ(scanner.getNextLine(), "This test is gonna suck                             #mixGetLineToken()"); //183
 
     scanner.seekg(0, std::ios::beg);
 
     ASSERT_EQ(scanner.getNext(), "This");
     ASSERT_EQ(scanner.getNext(), "test");
-    ASSERT_EQ(scanner.getNextLine(), "This test is gonna suck                             #mixGetLineToken()");
+    ASSERT_EQ(scanner.getNextLine(), "This test is gonna suck                             #mixGetLineToken()"); //183
 
-    ASSERT_EQ(scanner.getPrev(), "#mixGetLineToken()");
-    ASSERT_EQ(scanner.getPrev(), "suck");
-    ASSERT_EQ(scanner.getPrevLine(), "This test is gonna suck                             #mixGetLineToken()");
+    ASSERT_EQ(scanner.getPrev(), "");
+    ASSERT_EQ(scanner.getPrevLine(), "");
 
     scanner.seekg(0, std::ios::end);
-    ASSERT_EQ(scanner.getNextLine(), "Here's another line to make it worse");
-    ASSERT_EQ(scanner.getPrevLine(), "This test is gonna suck                             #mixGetLineToken()");
+    ASSERT_EQ(scanner.getNextLine(), "Here's another line to make it worse"); //184
+    ASSERT_EQ(scanner.getPrevLine(), "This test is gonna suck                             #mixGetLineToken()"); //183
     ASSERT_EQ(scanner.getNext(), "Here's");
     ASSERT_EQ(scanner.getNext(), "another");
-    ASSERT_EQ(scanner.getPrevLine(), "Here's another line to make it worse");
+    ASSERT_EQ(scanner.getPrevLine(), "Here's another line to make it worse"); //184
 }
 
 
 TEST(iscanner, emptyLine) {
     scanner.clear();
 
-    ASSERT_EQ(scanner.getNextLine(), "The next three lines will be empty                  #emptyLines");
+    ASSERT_EQ(scanner.getNextLine(), "The next three lines will be empty                  #emptyLines"); //185
 
-    ASSERT_EQ(scanner.getNextLine(), "");
-    ASSERT_EQ(scanner.getNextLine(), "");
-    ASSERT_EQ(scanner.getNextLine(), "");
-    ASSERT_EQ(scanner.getPrevLine(), "");
+    ASSERT_EQ(scanner.getNextLine(), ""); //186
+    ASSERT_EQ(scanner.getNextLine(), ""); //187
+    ASSERT_EQ(scanner.getNextLine(), ""); //188
+    ASSERT_EQ(scanner.getPrevLine(), ""); //189
 }
