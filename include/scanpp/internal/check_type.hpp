@@ -17,7 +17,7 @@ namespace scanpp::internal {
             size_t size = std::min(token.size(), 6UL); //6 is the number of characters in "false"
 
             std::string tokenCopy(token.begin(), token.begin() + size);
-            std::transform(tokenCopy.begin(), tokenCopy.begin() + size, tokenCopy.begin(), [](unsigned char c) { return std::towlower(c); });
+            std::transform(tokenCopy.begin(), tokenCopy.begin() + size, tokenCopy.begin(), [](unsigned char c) { return std::tolower(c); });
 
             if (tokenCopy == "t" || tokenCopy == "true") {
                 return true;

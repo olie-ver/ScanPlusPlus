@@ -90,7 +90,7 @@ namespace scanpp {
                 constexpr void resize(size_t size) { buf.resize(size); }
                 constexpr char* data() noexcept { return buf.data(); }
                 constexpr char& operator[](size_t pos) noexcept { return buf[pos]; }
-                constexpr friend std::ostream& operator<<(std::ostream& stream, const Buffer& buf) noexcept { return stream << buf.buf; }
+                friend std::ostream& operator<<(std::ostream& stream, const Buffer& buf) noexcept { return stream << buf.buf; }
             };
 
             inline void reset() {
