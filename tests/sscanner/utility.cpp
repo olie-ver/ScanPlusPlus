@@ -1,8 +1,7 @@
 #include <testpp/testpp.hpp>
 #include <iostream>
 
-#define SCANPP_DEBUG
-#include "../../include/sscanner.hpp"
+#include "../../include/scanpp/sscanner.hpp"
 
 TEST(sscanner, constructor) {
     std::string str = "";

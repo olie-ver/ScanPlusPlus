@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../include/iscanner.hpp"
+#include "../../include/scanpp/iscanner.hpp"
 
 #include <iostream>
 

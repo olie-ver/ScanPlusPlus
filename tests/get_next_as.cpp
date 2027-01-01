@@ -1,5 +1,5 @@
 #include <testpp/testpp.hpp>
-#include "../include/internal/check_type.hpp"
+#include "../include/scanpp/internal/check_type.hpp"
 
 TEST(getAs, BOOL) {
     std::optional<bool> val = scanpp::internal::getAs<bool>("true");

@@ -2,7 +2,7 @@
 #include <iostream>
 #include "../split.hpp"
 
-#include "../../include/fscanner.hpp"
+#include "../../include/scanpp/fscanner.hpp"
 
 TEST(fscanner, peekNextByte_Token) {
     scanpp::fscanner scanner("tests/fscanner/files/500loremipsum.txt");

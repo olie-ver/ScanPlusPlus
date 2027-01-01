@@ -2,7 +2,7 @@
 #include <iostream>
 
 #include "../split.hpp"
-#include "../../include/fscanner.hpp"
+#include "../../include/scanpp/fscanner.hpp"
 
 TEST(fscanner, getNextToken_Line) {
     std::ifstream stream;

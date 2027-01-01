@@ -1,6 +1,6 @@
 #include <testpp/testpp.hpp>
 
-#include "../../include/iscanner.hpp"
+
 #include "global.hpp"
 
 inline TEST(iscanner, hasNext) {

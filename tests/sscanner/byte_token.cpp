@@ -1,7 +1,7 @@
 #include <testpp/testpp.hpp>
 #include <iostream>
 
-#include "../../include/sscanner.hpp"
+#include "../../include/scanpp/sscanner.hpp"
 
 TEST(sscanner, getNextByte_Token) {
     std::string str = "Turtle shell";
